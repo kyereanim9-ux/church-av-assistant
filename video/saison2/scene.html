@@ -138,24 +138,57 @@ function character(c,x,y,sc,shot,lt,t,uid){
   const freeze = shot.freeze && shot.lines.length && lt>shot.lines[shot.lines.length-1].end;
   const tt = freeze ? shot.lines[shot.lines.length-1].end : lt;
   const breath = Math.sin(tt*(isP?1.2:1.6)+(isG?1:isP?2:0))*3;
-  const look = c.look||0;
+  if(c.arms==='hug' && c.look===undefined) c = {...c, look: 0.75*(c.hugDir||1)};
+  const look = c.lookTo!==undefined ? (c.look||0)+((c.lookTo)-(c.look||0))*ease((lt-(c.lookAt||0))/0.6) : (c.look||0);
+  const pose = c.pose||'sit';
   const open = speaking(shot,lt,c.who);
   const phase = isG?1.3:isP?2.1:0;
   const blink = ((t+phase)%3.9)<0.13 && e.m!=='o';
   const sweater = isG?'#e8e0cd':isP?'#5b4636':'#1f2534', sleeve = isG?'#d6ccb6':isP?'#4a382b':'#171c28', collar = isG?'#d9cfb8':isP?'#6f5745':'#2b3247';
   let s = `<g transform="translate(${x},${y}) scale(${sc})">`;
-  // fauteuil
+  // fauteuil (assis) ou jambes (debout, avec pas de marche à l'entrée)
+  if(pose==='sit'){
   s += `<rect x="-265" y="-340" width="530" height="760" rx="95" fill="#4b2a2c"/><rect x="-235" y="-310" width="470" height="700" rx="80" fill="#57302f"/>
         <rect x="-300" y="70" width="120" height="360" rx="55" fill="#43252a"/><rect x="180" y="70" width="120" height="360" rx="55" fill="#43252a"/>`;
+  } else {
+    const walking = c.enter && lt < 1.0;
+    const sw = walking ? Math.sin(lt*14)*14 : 0;
+    const pant = isG ? '#3b3f52' : isP ? '#3a3330' : '#2a2f3d';
+    s += `<g transform="rotate(${sw},-70,390)"><rect x="-150" y="360" width="125" height="440" rx="40" fill="${pant}"/><ellipse cx="-90" cy="805" rx="78" ry="30" fill="#141414"/></g>
+          <g transform="rotate(${-sw},70,390)"><rect x="25" y="360" width="125" height="440" rx="40" fill="${pant}"/><ellipse cx="90" cy="805" rx="78" ry="30" fill="#141414"/></g>`;
+  }
   s += `<g transform="translate(0,${breath})">`;
   // corps
   s += `<path d="M-205,45 C-205,-8 -120,-22 -55,-26 L55,-26 C120,-22 205,-8 205,45 L222,400 L-222,400 Z" fill="${sweater}"/>`;
   s += `<path d="M-60,-24 Q0,30 60,-24" stroke="${collar}" stroke-width="18" fill="none" stroke-linecap="round"/>`;
   const hands = c.hands!=='join' && c.hands!=='none';
-  if(c.prop!=='ear') s += `<path d="M-178,70 C-210,210 -165,305 -45,325" stroke="${sleeve}" stroke-width="92" fill="none" stroke-linecap="round"/>`;
+  const arms = c.arms || (pose==='stand' && c.hands!=='join' ? 'down' : null);
+  const SL = (d)=>`<path d="${d}" stroke="${sleeve}" stroke-width="92" fill="none" stroke-linecap="round"/>`;
+  const HAND = (x,y,r=0,c2=SKIN)=>`<ellipse cx="${x}" cy="${y}" rx="44" ry="34" fill="${c2}" transform="rotate(${r},${x},${y})"/>`;
+  if(arms==='down'){
+    s += SL('M-178,70 C-215,180 -215,300 -205,385') + SL('M178,70 C215,180 215,300 205,385') + HAND(-205,410,80) + HAND(205,410,-80,SKIN_D);
+  } else if(arms==='cross'){
+    s += SL('M-178,70 C-215,200 -60,215 115,175') + HAND(130,170,-10) + SL('M178,70 C215,210 60,240 -115,200') + HAND(-130,195,10,SKIN_D);
+  } else if(arms==='pray'){
+    s += SL('M-178,70 C-215,210 -110,250 -30,170') + SL('M178,70 C215,210 110,250 30,170');
+    s += `<rect x="-34" y="40" width="68" height="140" rx="30" fill="${SKIN}"/><path d="M0,48 L0,175" stroke="${SKIN_D}" stroke-width="5"/>`;
+  } else if(arms==='gesture'){
+    const osc = open>0 ? Math.sin(tt*5.5)*28 : 0, up = open>0 ? 1 : 0.4;
+    s += (pose==='sit' ? SL('M-178,70 C-210,210 -165,305 -45,325') + HAND(-28,330,0) : SL('M-178,70 C-215,180 -215,300 -205,385') + HAND(-205,410,80));
+    const hx = 250+osc*0.4, hy = 120-160*up+osc;
+    s += SL(`M178,70 C240,110 ${hx+20},${hy+120} ${hx},${hy+30}`) + HAND(hx,hy,-20,SKIN_D);
+  } else if(arms==='hug'){
+    const d = c.hugDir||1;
+    s += SL(`M${-178*d},70 C${-120*d},170 ${120*d},190 ${270*d},150`) + SL(`M${178*d},70 C${220*d},120 ${260*d},90 ${300*d},40`) + HAND(290*d,150,0) + HAND(315*d,40,0,SKIN_D);
+  } else if(arms==='face'){
+    s += SL('M-178,70 C-240,-10 -170,-110 -75,-160') + SL('M178,70 C240,-10 170,-110 75,-160');
+  }
+  if(arms){ /* bras dessinés ci-dessus */ }
+  else if(c.prop!=='ear') s += `<path d="M-178,70 C-210,210 -165,305 -45,325" stroke="${sleeve}" stroke-width="92" fill="none" stroke-linecap="round"/>`;
   else s += `<path d="M-178,70 C-210,210 -165,305 -60,325" stroke="${sleeve}" stroke-width="92" fill="none" stroke-linecap="round"/>`;
-  if(c.prop!=='ear') s += `<path d="M178,70 C210,210 165,305 45,325" stroke="${sleeve}" stroke-width="92" fill="none" stroke-linecap="round"/>`;
-  if(c.hands==='join'){ /* bras tendus vers l'autre : dessinés dans la scène */ }
+  if(!arms && c.prop!=='ear') s += `<path d="M178,70 C210,210 165,305 45,325" stroke="${sleeve}" stroke-width="92" fill="none" stroke-linecap="round"/>`;
+  if(arms){}
+  else if(c.hands==='join'){ /* bras tendus vers l'autre : dessinés dans la scène */ }
   else if(hands){
     s += `<ellipse cx="-28" cy="330" rx="52" ry="32" fill="${SKIN}"/><ellipse cx="28" cy="330" rx="52" ry="32" fill="${SKIN_D}"/>
           <path d="M-10,312 L-10,350 M8,312 L8,350 M26,314 L26,348" stroke="#5a3522" stroke-width="3" opacity=".6"/>`;
@@ -207,6 +240,10 @@ function character(c,x,y,sc,shot,lt,t,uid){
       s+=`<path d="M${sx-16},-181 Q${sx},-176 ${sx+16},-181" stroke="#bfe0ff" stroke-width="3" fill="none" opacity=".8"/>`; }
   }
   s += `</g>`;
+  if(arms==='face'){
+    s += `<ellipse cx="-48" cy="-188" rx="54" ry="44" fill="${SKIN}"/><ellipse cx="48" cy="-188" rx="54" ry="44" fill="${SKIN_D}"/>
+          <path d="M-70,-215 L-70,-160 M-48,-222 L-48,-155 M48,-222 L48,-155 M70,-215 L70,-160" stroke="#5a3522" stroke-width="3" opacity=".5"/>`;
+  }
   if(c.prop==='ear'){
     s += `<path d="M178,70 C230,0 190,-90 130,-150" stroke="${sleeve}" stroke-width="80" fill="none" stroke-linecap="round"/>`;
     s += `<rect x="96" y="-250" width="40" height="96" rx="10" fill="#0d0d10" transform="rotate(12,116,-200)"/><ellipse cx="122" cy="-160" rx="34" ry="42" fill="${SKIN}"/>`;
@@ -237,6 +274,15 @@ function roomScene(shot,lt,t){
   let pos;
   if(chars.length===1) pos=[[540,1085,1.0]];
   else pos = join ? [[335,1120,0.78],[745,1120,0.78]] : [[300,1120,0.78],[780,1120,0.78]];
+  const hug = chars.length===2 && chars.some(c=>c.arms==='hug');
+  if(hug) pos = [[455,1120,0.8],[625,1120,0.8]];
+  pos = pos.map(([x,y,sc],i)=>{
+    const c = chars[i]; let yy = y;
+    if((c.pose||'sit')==='stand') yy = 1610 - 805*sc;
+    let xx = x;
+    if(c.enter){ const k = ease(lt/1.0); xx += (c.enter==='left'?-1:1)*(1-k)*820; yy += c.enter ? -Math.abs(Math.sin(lt*7))*10*(1-k) : 0; }
+    return [xx,yy,sc];
+  });
   let suit='';
   chars.forEach((c,i)=>{
     const [x,y,sc]=pos[i];
@@ -245,6 +291,14 @@ function roomScene(shot,lt,t){
   });
   if(join) s += joinedHands(pos[0][0],pos[1][0],pos[0][1]+300*0.78,t);
   s += suit;
+  if(shot.table){
+    s += `<ellipse cx="540" cy="1395" rx="560" ry="70" fill="#3a2418"/><rect x="-20" y="1395" width="1120" height="160" fill="#2e1c13"/>
+          <rect x="-20" y="1395" width="1120" height="40" fill="#f1e7d4" opacity=".9"/>
+          <ellipse cx="300" cy="1385" rx="110" ry="26" fill="#f7f3ea"/><ellipse cx="300" cy="1383" rx="70" ry="15" fill="#c98a4a"/>
+          <ellipse cx="780" cy="1385" rx="110" ry="26" fill="#f7f3ea"/><ellipse cx="780" cy="1383" rx="70" ry="15" fill="#c98a4a"/>
+          <rect x="410" y="1300" width="22" height="80" rx="8" fill="#cfe7f5" opacity=".55"/><rect x="650" y="1300" width="22" height="80" rx="8" fill="#cfe7f5" opacity=".55"/>`;
+    s += candle(540,1350,0.55,t);
+  }
   s += candle(960,1745,0.9,t);
   return s;
 }
