@@ -1,12 +1,12 @@
 [
  {
   "t": "On m'a dit un jour : « Tu aimes trop. »",
-  "pause": 0.7,
+  "pause": 0.35,
   "mood": "dawn"
  },
  {
   "t": "Comme si c'était un défaut.",
-  "pause": 0.5
+  "pause": 0.3
  },
  {
   "t": "Et peut-être que c'est vrai.",
@@ -77,11 +77,15 @@
  {
   "t": "L'amour excuse tout, il croit tout, il espère tout, il supporte tout.",
   "pause": 0.5,
-  "mood": "verse"
+  "mood": "verse",
+  "nocap": true,
+  "verseText": "« [L'amour] excuse tout, il croit tout, il espère tout, il supporte tout. »",
+  "verseRef": "1 Corinthiens 13:7"
  },
  {
   "t": "Première lettre aux Corinthiens, chapitre treize, verset sept.",
   "pause": 2.5,
-  "show": "1 Corinthiens 13:7"
+  "show": "1 Corinthiens 13:7",
+  "nocap": true
  }
 ]

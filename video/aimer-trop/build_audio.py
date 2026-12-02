@@ -48,7 +48,8 @@ chosen = []
 report = []
 for i, s in enumerate(S):
     best = None
-    for f in sorted(glob.glob(os.path.join(TAKES, f's{i:02d}_*.wav'))):
+    forced = os.path.join(TAKES, f's{i:02d}_9.wav')
+    for f in ([forced] if os.path.exists(forced) else sorted(glob.glob(os.path.join(TAKES, f's{i:02d}_*.wav')))):
         x = trim(load(f))
         words = transcribe(x)
         heard = norm(' '.join(w[0] for w in words))
@@ -176,6 +177,8 @@ subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', os.path.join(OUT, 'm
 # ---------- caption pages ----------
 pages = []
 for i in range(len(S)):
+    if S[i].get('nocap'):
+        continue
     ws = [w for w in all_words if w['sent'] == i]
     chunk = []
     for k, w in enumerate(ws):
@@ -189,6 +192,8 @@ for k, p in enumerate(pages):
 pages[0]['start'] = 0.0  # the hook is on screen from the very first frame
 last = len(S) - 1
 tl = {'duration': round(total, 3), 'audio': os.path.abspath(os.path.join(OUT, 'mix.wav')), 'moods': mood_at,
-      'refAt': round(sent_times[last][0], 3), 'refText': S[last].get('show', ''), 'pages': pages}
+      'refAt': None, 'refText': '',
+      'verse': next(({'at': round(sent_times[k][0] - 0.2, 3), 'text': S[k]['verseText'], 'ref': S[k]['verseRef']}
+                     for k in range(len(S)) if S[k].get('verseText')), None), 'pages': pages}
 json.dump(tl, open(os.path.join(OUT, 'timeline.json'), 'w'), ensure_ascii=False)
 print('duration', round(total, 2), 'moods', mood_at)
