@@ -43,20 +43,6 @@ def transcribe(x):
     return words
 
 
-def pitchvar(x):
-    # spread of the voice melody in semitones: flat (robotic) takes score low
-    y = np.interp(np.arange(0, len(x), SR / 16000), np.arange(len(x)), x).astype(np.float32)
-    N = 640; f0 = []
-    for i in range(0, len(y) - N, N // 2):
-        q = y[i:i + N]
-        if np.abs(q).mean() < 0.02: continue
-        q = q - q.mean(); c = np.correlate(q, q, 'full')[N - 1:]; k = 40 + np.argmax(c[40:230])
-        if c[k] > 0.45 * c[0]: f0.append(16000 / k)
-    if len(f0) < 5: return 0.0
-    st = 12 * np.log2(np.array(f0) / np.median(f0)); st = st[np.abs(st) < 8]
-    return float(np.std(st))
-
-
 # ---------- choose takes ----------
 chosen = []
 report = []
@@ -71,15 +57,13 @@ for i, s in enumerate(S):
         # penalise takes that run long for their text (rambling / artefacts)
         dur = len(x) / SR; cps = len(s['t']) / max(dur, 0.1)
         if cps < 9: score -= 0.1
-        pv = pitchvar(x)
-        if score >= 0.96: score += 0.06 * min(pv, 3.5)
         if best is None or score > best[0]:
             best = (score, f, x, words, heard)
     chosen.append(best)
-    report.append({'i': i, 'score': round(best[0], 3), 'file': os.path.basename(best[1]), 'heard': best[4], 'want': s['t'], 'pv': round(pitchvar(best[2]), 2)})
+    report.append({'i': i, 'score': round(best[0], 3), 'file': os.path.basename(best[1]), 'heard': best[4], 'want': s['t']})
 json.dump(report, open(os.path.join(OUT, 'qc.json'), 'w'), ensure_ascii=False, indent=1)
 for r in report:
-    print(f"{r['i']:2d} {r['score']:.2f} pv={r['pv']} {r['file']} | {r['heard']}")
+    print(f"{r['i']:2d} {r['score']:.2f} {r['file']} | {r['heard']}")
 
 # ---------- assemble voice ----------
 LEAD = 0.25
@@ -109,7 +93,6 @@ for i, (s, (score, f, x, words, heard)) in enumerate(zip(S, chosen)):
                 times[j] = (prev + n * step, prev + (n + 1) * step)
     for w, (a, b) in zip(sw, times):
         all_words.append({'w': w.replace('«', '«\u00a0').replace('»', '\u00a0»'), 's': round(start + a, 3), 'e': round(start + b, 3), 'sent': i})
-    fl = int(0.012 * SR); x = x.copy(); x[:fl] *= np.linspace(0, 1, fl); x[-fl:] *= np.linspace(1, 0, fl)
     voice.append(x)
     t += dur
     sent_times.append((start, t))
@@ -129,8 +112,8 @@ save(os.path.join(OUT, 'voice_raw.wav'), voice)
 # polish the voice: gentle EQ, de-ess, compression, a touch of room
 subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', os.path.join(OUT, 'voice_raw.wav'), '-af',
                 'highpass=f=75,equalizer=f=180:t=q:w=1.2:g=2,equalizer=f=3200:t=q:w=1.5:g=1.5,'
-                'deesser=i=0.4,acompressor=threshold=-22dB:ratio=2:attack=15:release=200:makeup=2,'
-                'loudnorm=I=-16:TP=-1.5:LRA=9',
+                'deesser=i=0.35,acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=3,'
+                'aecho=0.8:0.6:38|71:0.10|0.06,loudnorm=I=-16:TP=-1.5:LRA=7',
                 '-ar', str(SR), os.path.join(OUT, 'voice.wav')], check=True)
 voice = load(os.path.join(OUT, 'voice.wav'))
 
@@ -155,8 +138,8 @@ for ci in range(int(total / bar) + 1):
     envl = np.clip(seg / 1.6, 0, 1) * np.clip((bar + 2.0 - seg) / 2.0, 0, 1)
     for k, m in enumerate(ch):
         f = note(m)
-        v = (np.sin(2 * np.pi * f * seg + k) + 0.18 * np.sin(2 * np.pi * f * 2 * seg + k))
-        music[a:b] += (0.035 / len(ch)) * envl * v * (1 + 0.15 * np.sin(2 * np.pi * 0.2 * seg + k))
+        v = (np.sin(2 * np.pi * f * seg + k) + 0.3 * np.sin(2 * np.pi * f * 2.003 * seg) + 0.12 * np.sin(2 * np.pi * f * 3.01 * seg))
+        music[a:b] += (0.05 / len(ch)) * envl * v * (1 + 0.15 * np.sin(2 * np.pi * 0.2 * seg + k))
     # sparse felt-piano notes
     for j in range(3):
         nt = t0 + 0.4 + j * 1.6 + rng.uniform(0, 0.3)
@@ -164,38 +147,24 @@ for ci in range(int(total / bar) + 1):
         pa = int(nt * SR); pb = min(N, pa + int(3.5 * SR))
         if pa >= N: continue
         ps = tt[pa:pb] - nt; f = note(m)
-        pv = np.clip(ps / 0.008, 0, 1) * np.exp(-ps * 1.4) * (np.sin(2 * np.pi * f * ps) + 0.4 * np.sin(2 * np.pi * 2 * f * ps) * np.exp(-ps * 3))
-        music[pa:pb] += 0.022 * pv
+        pv = np.exp(-ps * 1.4) * (np.sin(2 * np.pi * f * ps) + 0.4 * np.sin(2 * np.pi * 2 * f * ps) * np.exp(-ps * 3))
+        music[pa:pb] += 0.035 * pv
 # swell for rise/full, thinner during dim
 def ramp(t0, d): return np.clip((tt - t0) / d, 0, 1) if t0 is not None else np.zeros(N)
 level = 1.0 - 0.35 * ramp(mood_at.get('dim'), 2) * (1 - ramp(mood_at.get('mend'), 3)) + 0.45 * ramp(mood_at.get('rise'), 6)
 music *= level.astype(np.float32)
-# ambience: soft low lapping water (no hiss) + real dawn birdsong if available
+# water: filtered noise with slow wave swells
 wn = rng.standard_normal(N).astype(np.float32)
 from numpy.fft import rfft, irfft
 spec = rfft(wn); fr = np.fft.rfftfreq(N, 1 / SR)
-spec *= (1 / (1 + (fr / 350) ** 8)) * (fr > 50)          # steep low-pass: no high hiss
+spec *= (1 / (1 + (fr / 500) ** 2)) * (fr > 60)
 water = irfft(spec, N).astype(np.float32)
 water /= np.abs(water).max() + 1e-9
-laps = np.zeros(N, np.float32)                            # gentle irregular laps against the pier
-tl_ = 0.0
-while tl_ < total:
-    tl_ += rng.uniform(1.6, 3.2); a = int(tl_ * SR); d = int(rng.uniform(0.8, 1.5) * SR)
-    if a + d >= N: break
-    e = np.sin(np.linspace(0, np.pi, d)) ** 2
-    laps[a:a + d] = np.maximum(laps[a:a + d], e * rng.uniform(0.5, 1.0))
-water *= 0.03 * (0.25 + 0.75 * laps)
-birds_path = os.path.join(HERE, 'amb_birds.wav')
-if os.path.exists(birds_path):
-    b = load(birds_path)
-    b = np.tile(b, int(np.ceil(N / len(b))) + 1)[:N]
-    b = b / (np.sqrt(np.mean(b ** 2)) + 1e-9) * 0.012       # quiet, far away
-    water = water + b.astype(np.float32)
+water *= 0.035 * (0.6 + 0.4 * np.sin(2 * np.pi * tt / 6.5) ** 2)
 # duck music under speech
 venv = np.convolve(np.abs(voice), np.ones(int(0.25 * SR)) / int(0.25 * SR), 'same')
 venv = np.pad(venv, (0, max(0, N - len(venv))))[:N]
-venv = np.convolve(venv, np.ones(int(0.4 * SR)) / int(0.4 * SR), 'same')
-duck = 1 - 0.3 * np.clip(venv / 0.05, 0, 1)
+duck = 1 - 0.45 * np.clip(venv / 0.05, 0, 1)
 bed = music * duck + water
 v = np.pad(voice, (0, max(0, N - len(voice))))[:N]
 mix = v + bed
