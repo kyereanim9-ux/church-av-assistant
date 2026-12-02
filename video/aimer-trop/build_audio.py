@@ -91,7 +91,7 @@ for i, (s, (score, f, x, words, heard)) in enumerate(zip(S, chosen)):
             for n, j in enumerate(gap):
                 times[j] = (prev + n * step, prev + (n + 1) * step)
     for w, (a, b) in zip(sw, times):
-        all_words.append({'w': w, 's': round(start + a, 3), 'e': round(start + b, 3), 'sent': i})
+        all_words.append({'w': w.replace('«', '«\u00a0').replace('»', '\u00a0»'), 's': round(start + a, 3), 'e': round(start + b, 3), 'sent': i})
     voice.append(x)
     t += dur
     sent_times.append((start, t))
@@ -180,7 +180,7 @@ for i in range(len(S)):
     chunk = []
     for k, w in enumerate(ws):
         chunk.append(w)
-        brk = len(chunk) >= 6 or (len(chunk) >= 3 and re.search(r'[,.…?:]$', w['w']) and k < len(ws) - 1)
+        brk = i > 0 and len([c for c in chunk if re.search(r'\w', c['w'])]) >= 6 or i > 0 and (len(chunk) >= 3 and re.search(r'[,.…?]$', w['w']) and k < len(ws) - 1)
         if brk or k == len(ws) - 1:
             pages.append({'start': round(chunk[0]['s'] - 0.08, 3), 'words': chunk}); chunk = []
 for k, p in enumerate(pages):

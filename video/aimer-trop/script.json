@@ -1,21 +1,87 @@
 [
- {"t":"On m'a dit un jour : « Tu aimes trop. »", "pause":0.7, "mood":"dawn"},
- {"t":"Comme si c'était un défaut.", "pause":0.5},
- {"t":"Et peut-être que c'est vrai.", "pause":0.9},
- {"t":"Je suis celui qui pardonne encore une fois.", "pause":0.35},
- {"t":"Celui qui prie, quand plus personne ne prie.", "pause":0.35},
- {"t":"Celui qui voit une toute petite lumière… et qui en fait une espérance.", "pause":0.9, "mood":"spark"},
- {"t":"Je ne sais pas aimer à moitié.", "pause":0.4},
- {"t":"Je ne sais pas donner juste un morceau de mon cœur.", "pause":0.5},
- {"t":"Parce qu'à quoi sert l'amour, si on le garde pour soi ?", "pause":1.0},
- {"t":"Alors oui, parfois je reviens les mains vides.", "pause":0.4, "mood":"dim"},
- {"t":"Le cœur en morceaux.", "pause":1.1, "mood":"broken"},
- {"t":"Mais à chaque fois, Dieu le ramasse. Morceau par morceau.", "pause":0.8, "mood":"mend"},
- {"t":"Et il me rappelle une chose.", "pause":0.6},
- {"t":"Lui aussi, il aime trop.", "pause":0.8, "mood":"rise"},
- {"t":"Il a tout donné. Sans calcul. Sans stratégie.", "pause":0.8},
- {"t":"Alors si aimer trop, c'est lui ressembler…", "pause":0.6},
- {"t":"je choisis d'aimer trop.", "pause":1.4, "mood":"full"},
- {"t":"L'amour excuse tout, il croit tout, il espère tout, il supporte tout.", "pause":0.5, "mood":"verse"},
- {"t":"Première lettre aux Corinthiens, chapitre treize, verset sept.", "pause":2.5, "show":"1 Corinthiens 13:7"}
+ {
+  "t": "On m'a dit un jour : « Tu aimes trop. »",
+  "pause": 0.7,
+  "mood": "dawn"
+ },
+ {
+  "t": "Comme si c'était un défaut.",
+  "pause": 0.5
+ },
+ {
+  "t": "Et peut-être que c'est vrai.",
+  "pause": 0.9
+ },
+ {
+  "t": "Je suis celui qui pardonne encore une fois.",
+  "pause": 0.35
+ },
+ {
+  "t": "Celui qui prie, quand plus personne ne prie.",
+  "pause": 0.35
+ },
+ {
+  "t": "Celui qui voit une toute petite lumière… et qui en fait une espérance.",
+  "pause": 0.9,
+  "mood": "spark"
+ },
+ {
+  "t": "Je ne sais pas aimer à moitié.",
+  "pause": 0.4
+ },
+ {
+  "t": "Je ne sais pas donner juste un morceau de mon cœur.",
+  "pause": 0.5
+ },
+ {
+  "t": "Parce qu'à quoi sert l'amour, si on le garde pour soi ?",
+  "pause": 1.0
+ },
+ {
+  "t": "Alors oui, parfois je reviens les mains vides.",
+  "pause": 0.4,
+  "mood": "dim"
+ },
+ {
+  "t": "Le cœur en morceaux.",
+  "pause": 1.1,
+  "mood": "broken"
+ },
+ {
+  "t": "Mais à chaque fois, Dieu le ramasse. Morceau par morceau.",
+  "pause": 0.8,
+  "mood": "mend"
+ },
+ {
+  "t": "Et il me rappelle une chose.",
+  "pause": 0.6
+ },
+ {
+  "t": "Lui aussi, il aime trop.",
+  "pause": 0.8,
+  "mood": "rise"
+ },
+ {
+  "t": "Il a tout donné. Sans calcul. Sans stratégie.",
+  "pause": 0.8
+ },
+ {
+  "t": "Alors si aimer trop, c'est lui ressembler…",
+  "pause": 0.6
+ },
+ {
+  "t": "Moi, je choisis d'aimer… trop.",
+  "pause": 1.4,
+  "mood": "full"
+ },
+ {
+  "t": "L'amour excuse tout, il croit tout, il espère tout, il supporte tout.",
+  "pause": 0.5,
+  "mood": "verse"
+ },
+ {
+  "t": "Première lettre aux Corinthiens, chapitre treize, verset sept.",
+  "pause": 2.5,
+  "show": "1 Corinthiens 13:7"
+ }
 ]

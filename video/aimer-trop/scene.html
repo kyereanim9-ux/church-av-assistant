@@ -291,7 +291,7 @@ function wrap(words,maxW){
   const lines=[[]];let w=0;
   for(const wd of words){
     const ww=g.measureText(wd.w+' ').width;
-    if(w+ww>maxW&&lines[lines.length-1].length){lines.push([]);w=0;}
+    if((w+ww>maxW||wd.w.startsWith('«'))&&lines[lines.length-1].length){lines.push([]);w=0;}
     lines[lines.length-1].push(wd);w+=ww;
   }
   return lines;
@@ -304,14 +304,14 @@ function drawCaption(t){
   g.textBaseline='middle';
   const lines=wrap(pg.words,820);
   const lh=fs*1.28, y0=330-(lines.length-1)*lh/2;
-  const fin=ease((t-pg.start)/0.18), fout=1-ease((t-pg.end+0.15)/0.15);
+  const fin=pg.start<=0?1:ease((t-pg.start)/0.18), fout=1-ease((t-pg.end+0.15)/0.15);
   for(let li=0;li<lines.length;li++){
     const ln=lines[li];
     const tot=ln.reduce((s,wd)=>s+g.measureText(wd.w+' ').width,0)-g.measureText(' ').width;
     let x=W/2-tot/2-40;  // shift left a bit: keep clear of Instagram's right-side buttons
     for(const wd of ln){
       const on=t>=wd.s, cur=t>=wd.s&&t<wd.e+0.05;
-      const a=fin*fout*(on?1:0.55);
+      const a=fin*fout*(on||pg.start<=0?1:0.6);
       g.shadowColor='rgba(0,0,0,0.75)';g.shadowBlur=14;g.shadowOffsetY=3;
       g.fillStyle=cur?`rgba(255,214,120,${a})`:`rgba(255,255,255,${a})`;
       g.fillText(wd.w,x,y0+li*lh);
