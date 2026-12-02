@@ -1,0 +1,194 @@
+"""Pick the best cloned take per sentence, assemble the voiceover, add music + water
+ambience, and write timeline.json (word timings, caption pages, mood cues).
+Usage: python3 build_audio.py <takes_dir> <out_dir>"""
+import json, os, re, sys, subprocess, difflib, glob
+import numpy as np
+from faster_whisper import WhisperModel
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+TAKES, OUT = sys.argv[1], sys.argv[2]
+os.makedirs(OUT, exist_ok=True)
+SR = 44100
+S = json.load(open(os.path.join(HERE, 'script.json')))
+wm = WhisperModel('small', compute_type='int8')
+
+
+def load(path, sr=SR):
+    raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', path, '-f', 's16le', '-ac', '1', '-ar', str(sr), '-'],
+                         capture_output=True).stdout
+    return np.frombuffer(raw, np.int16).astype(np.float32) / 32768
+
+
+def norm(s):
+    s = s.lower().replace('’', "'")
+    s = re.sub(r"[^a-zàâäçéèêëîïôöùûüœ' ]", ' ', s)
+    return re.sub(r'\s+', ' ', s).strip()
+
+
+def trim(x, thr=0.012, pad=0.06):
+    idx = np.where(np.abs(x) > thr)[0]
+    if not len(idx):
+        return x
+    a = max(0, idx[0] - int(pad * SR)); b = min(len(x), idx[-1] + int(pad * 1.6 * SR))
+    return x[a:b]
+
+
+def transcribe(x):
+    a16 = x[::1] if False else np.interp(np.arange(0, len(x), SR / 16000), np.arange(len(x)), x).astype(np.float32)
+    segs, _ = wm.transcribe(a16, language='fr', word_timestamps=True)
+    words = []
+    for sg in segs:
+        for w in sg.words:
+            words.append((w.word.strip(), w.start, w.end))
+    return words
+
+
+# ---------- choose takes ----------
+chosen = []
+report = []
+for i, s in enumerate(S):
+    best = None
+    for f in sorted(glob.glob(os.path.join(TAKES, f's{i:02d}_*.wav'))):
+        x = trim(load(f))
+        words = transcribe(x)
+        heard = norm(' '.join(w[0] for w in words))
+        score = difflib.SequenceMatcher(None, heard, norm(s['t'])).ratio()
+        # penalise takes that run long for their text (rambling / artefacts)
+        dur = len(x) / SR; cps = len(s['t']) / max(dur, 0.1)
+        if cps < 9: score -= 0.1
+        if best is None or score > best[0]:
+            best = (score, f, x, words, heard)
+    chosen.append(best)
+    report.append({'i': i, 'score': round(best[0], 3), 'file': os.path.basename(best[1]), 'heard': best[4], 'want': s['t']})
+json.dump(report, open(os.path.join(OUT, 'qc.json'), 'w'), ensure_ascii=False, indent=1)
+for r in report:
+    print(f"{r['i']:2d} {r['score']:.2f} {r['file']} | {r['heard']}")
+
+# ---------- assemble voice ----------
+LEAD = 0.25
+voice = [np.zeros(int(LEAD * SR), np.float32)]
+t = LEAD
+sent_times, all_words = [], []
+for i, (s, (score, f, x, words, heard)) in enumerate(zip(S, chosen)):
+    start = t
+    # map script words onto heard word timings
+    sw = [w for w in s['t'].replace('« ', '«').replace(' »', '»').split(' ') if w]
+    hw = [norm(w[0]) for w in words]
+    sm = difflib.SequenceMatcher(None, [norm(w) for w in sw], hw)
+    times = [None] * len(sw)
+    for a, b, n in sm.get_matching_blocks():
+        for k in range(n):
+            times[a + k] = (words[b + k][1], words[b + k][2])
+    dur = len(x) / SR
+    # fill gaps by interpolation on character position
+    for k in range(len(sw)):
+        if times[k] is None:
+            prev = next((times[j][1] for j in range(k - 1, -1, -1) if times[j]), 0.0)
+            nxt = next((times[j][0] for j in range(k + 1, len(sw)) if times[j]), dur)
+            gap = [j for j in range(k, len(sw)) if times[j] is None]
+            gap = gap[:next((n for n, j in enumerate(gap) if j != k + n), len(gap))]
+            step = (nxt - prev) / (len(gap))
+            for n, j in enumerate(gap):
+                times[j] = (prev + n * step, prev + (n + 1) * step)
+    for w, (a, b) in zip(sw, times):
+        all_words.append({'w': w, 's': round(start + a, 3), 'e': round(start + b, 3), 'sent': i})
+    voice.append(x)
+    t += dur
+    sent_times.append((start, t))
+    p = np.zeros(int(s.get('pause', 0.5) * SR), np.float32)
+    voice.append(p); t += len(p) / SR
+voice = np.concatenate(voice)
+total = len(voice) / SR + 1.0
+open(os.path.join(OUT, 'voice_raw.wav'), 'wb').close()
+import wave
+def save(path, y, ch=1):
+    y = np.clip(y, -1, 1)
+    with wave.open(path, 'wb') as w:
+        w.setnchannels(ch); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((y * 32767).astype(np.int16).tobytes())
+save(os.path.join(OUT, 'voice_raw.wav'), voice)
+
+# polish the voice: gentle EQ, de-ess, compression, a touch of room
+subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', os.path.join(OUT, 'voice_raw.wav'), '-af',
+                'highpass=f=75,equalizer=f=180:t=q:w=1.2:g=2,equalizer=f=3200:t=q:w=1.5:g=1.5,'
+                'deesser=i=0.35,acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=3,'
+                'aecho=0.8:0.6:38|71:0.10|0.06,loudnorm=I=-16:TP=-1.5:LRA=7',
+                '-ar', str(SR), os.path.join(OUT, 'voice.wav')], check=True)
+voice = load(os.path.join(OUT, 'voice.wav'))
+
+# ---------- music + ambience ----------
+N = int(total * SR); tt = np.arange(N) / SR
+mood_at = {}
+for i, s in enumerate(S):
+    if 'mood' in s:
+        mood_at[s['mood']] = round(sent_times[i][0], 3)
+rng = np.random.default_rng(3)
+
+
+def note(f): return 440 * 2 ** ((f - 69) / 12)
+chords = [[50, 57, 62, 66, 69], [47, 54, 59, 62, 66], [43, 50, 55, 59, 62, 69], [45, 52, 57, 61, 64]]  # D, Bm, G, A
+music = np.zeros(N, np.float32)
+bar = 4.8
+for ci in range(int(total / bar) + 1):
+    ch = chords[ci % 4]; t0 = ci * bar
+    a = int(t0 * SR); b = min(N, int((t0 + bar + 2.0) * SR))
+    if a >= N: break
+    seg = tt[a:b] - t0
+    envl = np.clip(seg / 1.6, 0, 1) * np.clip((bar + 2.0 - seg) / 2.0, 0, 1)
+    for k, m in enumerate(ch):
+        f = note(m)
+        v = (np.sin(2 * np.pi * f * seg + k) + 0.3 * np.sin(2 * np.pi * f * 2.003 * seg) + 0.12 * np.sin(2 * np.pi * f * 3.01 * seg))
+        music[a:b] += (0.05 / len(ch)) * envl * v * (1 + 0.15 * np.sin(2 * np.pi * 0.2 * seg + k))
+    # sparse felt-piano notes
+    for j in range(3):
+        nt = t0 + 0.4 + j * 1.6 + rng.uniform(0, 0.3)
+        m = ch[rng.integers(1, len(ch))] + 12
+        pa = int(nt * SR); pb = min(N, pa + int(3.5 * SR))
+        if pa >= N: continue
+        ps = tt[pa:pb] - nt; f = note(m)
+        pv = np.exp(-ps * 1.4) * (np.sin(2 * np.pi * f * ps) + 0.4 * np.sin(2 * np.pi * 2 * f * ps) * np.exp(-ps * 3))
+        music[pa:pb] += 0.035 * pv
+# swell for rise/full, thinner during dim
+def ramp(t0, d): return np.clip((tt - t0) / d, 0, 1) if t0 is not None else np.zeros(N)
+level = 1.0 - 0.35 * ramp(mood_at.get('dim'), 2) * (1 - ramp(mood_at.get('mend'), 3)) + 0.45 * ramp(mood_at.get('rise'), 6)
+music *= level.astype(np.float32)
+# water: filtered noise with slow wave swells
+wn = rng.standard_normal(N).astype(np.float32)
+from numpy.fft import rfft, irfft
+spec = rfft(wn); fr = np.fft.rfftfreq(N, 1 / SR)
+spec *= (1 / (1 + (fr / 500) ** 2)) * (fr > 60)
+water = irfft(spec, N).astype(np.float32)
+water /= np.abs(water).max() + 1e-9
+water *= 0.035 * (0.6 + 0.4 * np.sin(2 * np.pi * tt / 6.5) ** 2)
+# duck music under speech
+venv = np.convolve(np.abs(voice), np.ones(int(0.25 * SR)) / int(0.25 * SR), 'same')
+venv = np.pad(venv, (0, max(0, N - len(venv))))[:N]
+duck = 1 - 0.45 * np.clip(venv / 0.05, 0, 1)
+bed = music * duck + water
+v = np.pad(voice, (0, max(0, N - len(voice))))[:N]
+mix = v + bed
+# fade tail
+fo = int(1.2 * SR); mix[-fo:] *= np.linspace(1, 0, fo)
+save(os.path.join(OUT, 'mix_pre.wav'), mix)
+subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', os.path.join(OUT, 'mix_pre.wav'),
+                '-af', 'loudnorm=I=-14:TP=-1.2:LRA=9', '-ar', str(SR), '-ac', '2', os.path.join(OUT, 'mix.wav')], check=True)
+
+# ---------- caption pages ----------
+pages = []
+for i in range(len(S)):
+    ws = [w for w in all_words if w['sent'] == i]
+    chunk = []
+    for k, w in enumerate(ws):
+        chunk.append(w)
+        brk = len(chunk) >= 6 or (len(chunk) >= 3 and re.search(r'[,.…?:]$', w['w']) and k < len(ws) - 1)
+        if brk or k == len(ws) - 1:
+            pages.append({'start': round(chunk[0]['s'] - 0.08, 3), 'words': chunk}); chunk = []
+for k, p in enumerate(pages):
+    nxt = pages[k + 1]['start'] if k + 1 < len(pages) else total
+    p['end'] = round(min(nxt, p['words'][-1]['e'] + 1.2), 3)
+pages[0]['start'] = 0.0  # the hook is on screen from the very first frame
+last = len(S) - 1
+tl = {'duration': round(total, 3), 'audio': os.path.abspath(os.path.join(OUT, 'mix.wav')), 'moods': mood_at,
+      'refAt': round(sent_times[last][0], 3), 'refText': S[last].get('show', ''), 'pages': pages}
+json.dump(tl, open(os.path.join(OUT, 'timeline.json'), 'w'), ensure_ascii=False)
+print('duration', round(total, 2), 'moods', mood_at)
