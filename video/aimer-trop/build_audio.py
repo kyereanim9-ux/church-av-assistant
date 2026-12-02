@@ -72,7 +72,7 @@ for i, s in enumerate(S):
         dur = len(x) / SR; cps = len(s['t']) / max(dur, 0.1)
         if cps < 9: score -= 0.1
         pv = pitchvar(x)
-        if score >= 0.9: score += 0.06 * min(pv, 3.5)
+        if score >= 0.96: score += 0.06 * min(pv, 3.5)
         if best is None or score > best[0]:
             best = (score, f, x, words, heard)
     chosen.append(best)
