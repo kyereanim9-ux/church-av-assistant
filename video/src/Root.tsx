@@ -10,6 +10,7 @@ import songTimeline from "./compositions/pasAPasSong.timeline.json";
 import { AimeMoi, aimeMoiCouleurDefaults, aimeMoiDefaults } from "./compositions/AimeMoi";
 import { Saisons, saisonsDefaults } from "./compositions/Saisons";
 import { Tempete, tempeteDefaults } from "./compositions/Tempete";
+import { Curiosite, curiositeDefaults } from "./compositions/curiosite/Curiosite";
 import { Lyrics, lyricsDefaults } from "./compositions/Lyrics";
 
 const FPS = 30;
@@ -118,6 +119,18 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         defaultProps={tempeteDefaults}
+        calculateMetadata={({ props }) => ({
+          durationInFrames: Math.round(props.durationSeconds * FPS),
+        })}
+      />
+      <Composition
+        id="Curiosite"
+        component={Curiosite}
+        durationInFrames={75 * FPS}
+        fps={FPS}
+        width={1080}
+        height={1920}
+        defaultProps={curiositeDefaults}
         calculateMetadata={({ props }) => ({
           durationInFrames: Math.round(props.durationSeconds * FPS),
         })}

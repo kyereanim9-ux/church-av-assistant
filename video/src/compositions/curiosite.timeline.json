@@ -1,0 +1,891 @@
+{
+ "audioFile": "curiosite/mix.wav",
+ "durationSeconds": 74.222,
+ "title": "La plus belle forme d'amour",
+ "sentences": [
+  {
+   "scene": "title",
+   "start": 1.0,
+   "end": 4.106,
+   "text": "La plus belle forme d'amour n'est pas toujours celle qu'on imagine.",
+   "words": [
+    {
+     "w": "La",
+     "t": -0.126
+    },
+    {
+     "w": "plus",
+     "t": 0.1
+    },
+    {
+     "w": "belle",
+     "t": 0.299
+    },
+    {
+     "w": "forme",
+     "t": 0.539
+    },
+    {
+     "w": "d'amour",
+     "t": 0.831
+    },
+    {
+     "w": "n'est",
+     "t": 1.243
+    },
+    {
+     "w": "pas",
+     "t": 1.376
+    },
+    {
+     "w": "toujours",
+     "t": 1.549
+    },
+    {
+     "w": "celle",
+     "t": 1.962
+    },
+    {
+     "w": "qu'on",
+     "t": 2.201
+    },
+    {
+     "w": "imagine",
+     "t": 2.374
+    }
+   ],
+   "sceneStart": 0.0,
+   "sceneEnd": 4.306
+  },
+  {
+   "scene": "poison",
+   "start": 4.656,
+   "end": 10.26,
+   "text": "Il existe un poison silencieux dans beaucoup de couples : quand un seul des deux cherche vraiment à comprendre l'autre.",
+   "words": [
+    {
+     "w": "Il",
+     "t": -0.127
+    },
+    {
+     "w": "existe",
+     "t": 0.086
+    },
+    {
+     "w": "un",
+     "t": 0.511
+    },
+    {
+     "w": "poison",
+     "t": 0.591
+    },
+    {
+     "w": "silencieux",
+     "t": 0.963
+    },
+    {
+     "w": "dans",
+     "t": 1.495
+    },
+    {
+     "w": "beaucoup",
+     "t": 1.655
+    },
+    {
+     "w": "de",
+     "t": 1.961
+    },
+    {
+     "w": "couples",
+     "t": 2.094
+    },
+    {
+     "w": "quand",
+     "t": 2.799
+    },
+    {
+     "w": "un",
+     "t": 2.945
+    },
+    {
+     "w": "seul",
+     "t": 3.144
+    },
+    {
+     "w": "des",
+     "t": 3.41
+    },
+    {
+     "w": "deux",
+     "t": 3.557
+    },
+    {
+     "w": "cherche",
+     "t": 3.729
+    },
+    {
+     "w": "vraiment",
+     "t": 4.062
+    },
+    {
+     "w": "à",
+     "t": 4.501
+    },
+    {
+     "w": "comprendre",
+     "t": 4.58
+    },
+    {
+     "w": "l'autre",
+     "t": 5.126
+    }
+   ],
+   "sceneStart": 4.306,
+   "sceneEnd": 10.46
+  },
+  {
+   "scene": "asking",
+   "start": 10.81,
+   "end": 15.477,
+   "text": "Toi, tu poses des questions. Tu essaies de voir les choses à sa place.",
+   "words": [
+    {
+     "w": "Toi",
+     "t": -0.104
+    },
+    {
+     "w": "tu",
+     "t": 0.575
+    },
+    {
+     "w": "poses",
+     "t": 0.747
+    },
+    {
+     "w": "des",
+     "t": 1.0
+    },
+    {
+     "w": "questions",
+     "t": 1.12
+    },
+    {
+     "w": "Tu",
+     "t": 2.572
+    },
+    {
+     "w": "essaies",
+     "t": 2.785
+    },
+    {
+     "w": "de",
+     "t": 3.038
+    },
+    {
+     "w": "voir",
+     "t": 3.184
+    },
+    {
+     "w": "les",
+     "t": 3.397
+    },
+    {
+     "w": "choses",
+     "t": 3.53
+    },
+    {
+     "w": "à",
+     "t": 3.822
+    },
+    {
+     "w": "sa",
+     "t": 3.902
+    },
+    {
+     "w": "place",
+     "t": 4.062
+    }
+   ],
+   "sceneStart": 10.46,
+   "sceneEnd": 15.677
+  },
+  {
+   "scene": "noreturn",
+   "start": 16.027,
+   "end": 18.36,
+   "text": "Mais en retour… personne ne te le demande.",
+   "words": [
+    {
+     "w": "Mais",
+     "t": -0.117
+    },
+    {
+     "w": "en",
+     "t": 0.109
+    },
+    {
+     "w": "retour",
+     "t": 0.229
+    },
+    {
+     "w": "personne",
+     "t": 1.0
+    },
+    {
+     "w": "ne",
+     "t": 1.439
+    },
+    {
+     "w": "te",
+     "t": 1.572
+    },
+    {
+     "w": "le",
+     "t": 1.718
+    },
+    {
+     "w": "demande",
+     "t": 1.811
+    }
+   ],
+   "sceneStart": 15.677,
+   "sceneEnd": 18.56
+  },
+  {
+   "scene": "magnifier",
+   "start": 18.91,
+   "end": 21.767,
+   "text": "La curiosité sincère est l'une des plus belles façons d'aimer.",
+   "words": [
+    {
+     "w": "La",
+     "t": -0.115
+    },
+    {
+     "w": "curiosité",
+     "t": 0.098
+    },
+    {
+     "w": "sincère",
+     "t": 0.763
+    },
+    {
+     "w": "est",
+     "t": 1.255
+    },
+    {
+     "w": "l'une",
+     "t": 1.322
+    },
+    {
+     "w": "des",
+     "t": 1.534
+    },
+    {
+     "w": "plus",
+     "t": 1.681
+    },
+    {
+     "w": "belles",
+     "t": 1.88
+    },
+    {
+     "w": "façons",
+     "t": 2.08
+    },
+    {
+     "w": "d'aimer",
+     "t": 2.425
+    }
+   ],
+   "sceneStart": 18.56,
+   "sceneEnd": 21.967
+  },
+  {
+   "scene": "gap",
+   "start": 22.317,
+   "end": 26.858,
+   "text": "Sans elle, on peut s'attirer, rêver ensemble… et pourtant se sentir seuls à deux.",
+   "words": [
+    {
+     "w": "Sans",
+     "t": -0.118
+    },
+    {
+     "w": "elle",
+     "t": 0.175
+    },
+    {
+     "w": "on",
+     "t": 0.76
+    },
+    {
+     "w": "peut",
+     "t": 0.839
+    },
+    {
+     "w": "s'attirer",
+     "t": 1.012
+    },
+    {
+     "w": "rêver",
+     "t": 1.903
+    },
+    {
+     "w": "ensemble",
+     "t": 2.209
+    },
+    {
+     "w": "et",
+     "t": 2.941
+    },
+    {
+     "w": "pourtant",
+     "t": 3.007
+    },
+    {
+     "w": "se",
+     "t": 3.393
+    },
+    {
+     "w": "sentir",
+     "t": 3.539
+    },
+    {
+     "w": "seuls",
+     "t": 3.925
+    },
+    {
+     "w": "à",
+     "t": 4.177
+    },
+    {
+     "w": "deux",
+     "t": 4.244
+    }
+   ],
+   "sceneStart": 21.967,
+   "sceneEnd": 27.058
+  },
+  {
+   "scene": "storm",
+   "start": 27.408,
+   "end": 31.709,
+   "text": "Alors restez curieux. Surtout pendant les conversations difficiles.",
+   "words": [
+    {
+     "w": "Alors",
+     "t": -0.116
+    },
+    {
+     "w": "restez",
+     "t": 0.23
+    },
+    {
+     "w": "curieux",
+     "t": 0.589
+    },
+    {
+     "w": "Surtout",
+     "t": 2.001
+    },
+    {
+     "w": "pendant",
+     "t": 2.48
+    },
+    {
+     "w": "les",
+     "t": 2.773
+    },
+    {
+     "w": "conversations",
+     "t": 2.866
+    },
+    {
+     "w": "difficiles",
+     "t": 3.544
+    }
+   ],
+   "sceneStart": 27.058,
+   "sceneEnd": 31.909
+  },
+  {
+   "scene": "iceberg",
+   "start": 32.259,
+   "end": 37.946,
+   "text": "Derrière chaque dispute, il y a souvent un besoin caché : être écouté, rassuré, reconnu.",
+   "words": [
+    {
+     "w": "Derrière",
+     "t": -0.103
+    },
+    {
+     "w": "chaque",
+     "t": 0.375
+    },
+    {
+     "w": "dispute",
+     "t": 0.628
+    },
+    {
+     "w": "il",
+     "t": 1.466
+    },
+    {
+     "w": "y",
+     "t": 1.532
+    },
+    {
+     "w": "a",
+     "t": 1.612
+    },
+    {
+     "w": "souvent",
+     "t": 1.692
+    },
+    {
+     "w": "un",
+     "t": 2.038
+    },
+    {
+     "w": "besoin",
+     "t": 2.117
+    },
+    {
+     "w": "caché",
+     "t": 2.476
+    },
+    {
+     "w": "être",
+     "t": 3.155
+    },
+    {
+     "w": "écouté",
+     "t": 3.367
+    },
+    {
+     "w": "rassuré",
+     "t": 4.192
+    },
+    {
+     "w": "reconnu",
+     "t": 5.096
+    }
+   ],
+   "sceneStart": 31.909,
+   "sceneEnd": 38.146
+  },
+  {
+   "scene": "dive",
+   "start": 38.496,
+   "end": 41.099,
+   "text": "Cherchez-le… avant même que le conflit commence.",
+   "words": [
+    {
+     "w": "Cherchez-le",
+     "t": -0.118
+    },
+    {
+     "w": "avant",
+     "t": 0.787
+    },
+    {
+     "w": "même",
+     "t": 1.026
+    },
+    {
+     "w": "que",
+     "t": 1.292
+    },
+    {
+     "w": "le",
+     "t": 1.425
+    },
+    {
+     "w": "conflit",
+     "t": 1.531
+    },
+    {
+     "w": "commence",
+     "t": 1.917
+    }
+   ],
+   "sceneStart": 38.146,
+   "sceneEnd": 41.299
+  },
+  {
+   "scene": "unsafe",
+   "start": 41.649,
+   "end": 48.014,
+   "text": "Beaucoup de couples qui se séparent ont ceci en commun : l'un des deux ne se sentait plus en sécurité pour dire ce qu'il ressentait.",
+   "words": [
+    {
+     "w": "Beaucoup",
+     "t": -0.107
+    },
+    {
+     "w": "de",
+     "t": 0.279
+    },
+    {
+     "w": "couples",
+     "t": 0.412
+    },
+    {
+     "w": "qui",
+     "t": 0.771
+    },
+    {
+     "w": "se",
+     "t": 0.93
+    },
+    {
+     "w": "séparent",
+     "t": 1.09
+    },
+    {
+     "w": "ont",
+     "t": 1.475
+    },
+    {
+     "w": "ceci",
+     "t": 1.569
+    },
+    {
+     "w": "en",
+     "t": 1.941
+    },
+    {
+     "w": "commun",
+     "t": 2.047
+    },
+    {
+     "w": "l'un",
+     "t": 2.725
+    },
+    {
+     "w": "des",
+     "t": 2.912
+    },
+    {
+     "w": "deux",
+     "t": 3.071
+    },
+    {
+     "w": "ne",
+     "t": 3.244
+    },
+    {
+     "w": "se",
+     "t": 3.39
+    },
+    {
+     "w": "sentait",
+     "t": 3.537
+    },
+    {
+     "w": "plus",
+     "t": 3.869
+    },
+    {
+     "w": "en",
+     "t": 4.082
+    },
+    {
+     "w": "sécurité",
+     "t": 4.241
+    },
+    {
+     "w": "pour",
+     "t": 4.92
+    },
+    {
+     "w": "dire",
+     "t": 5.146
+    },
+    {
+     "w": "ce",
+     "t": 5.372
+    },
+    {
+     "w": "qu'il",
+     "t": 5.505
+    },
+    {
+     "w": "ressentait",
+     "t": 5.718
+    }
+   ],
+   "sceneStart": 41.299,
+   "sceneEnd": 48.214
+  },
+  {
+   "scene": "dismissed",
+   "start": 48.564,
+   "end": 52.219,
+   "text": "Parce qu'à chaque fois qu'il s'ouvrait, il était ignoré, ou minimisé.",
+   "words": [
+    {
+     "w": "Parce",
+     "t": -0.14
+    },
+    {
+     "w": "qu'à",
+     "t": 0.166
+    },
+    {
+     "w": "chaque",
+     "t": 0.339
+    },
+    {
+     "w": "fois",
+     "t": 0.618
+    },
+    {
+     "w": "qu'il",
+     "t": 0.831
+    },
+    {
+     "w": "s'ouvrait",
+     "t": 1.057
+    },
+    {
+     "w": "il",
+     "t": 1.868
+    },
+    {
+     "w": "était",
+     "t": 1.975
+    },
+    {
+     "w": "ignoré",
+     "t": 2.188
+    },
+    {
+     "w": "ou",
+     "t": 2.932
+    },
+    {
+     "w": "minimisé",
+     "t": 2.985
+    }
+   ],
+   "sceneStart": 48.214,
+   "sceneEnd": 52.419
+  },
+  {
+   "scene": "wall",
+   "start": 52.769,
+   "end": 57.571,
+   "text": "Alors il a appris à se taire. C'est plus simple… il n'y a plus de dispute.",
+   "words": [
+    {
+     "w": "Alors",
+     "t": -0.12
+    },
+    {
+     "w": "il",
+     "t": 0.252
+    },
+    {
+     "w": "a",
+     "t": 0.385
+    },
+    {
+     "w": "appris",
+     "t": 0.439
+    },
+    {
+     "w": "à",
+     "t": 0.784
+    },
+    {
+     "w": "se",
+     "t": 0.864
+    },
+    {
+     "w": "taire",
+     "t": 1.037
+    },
+    {
+     "w": "C'est",
+     "t": 2.45
+    },
+    {
+     "w": "plus",
+     "t": 2.689
+    },
+    {
+     "w": "simple",
+     "t": 2.902
+    },
+    {
+     "w": "il",
+     "t": 3.54
+    },
+    {
+     "w": "n'y",
+     "t": 3.633
+    },
+    {
+     "w": "a",
+     "t": 3.713
+    },
+    {
+     "w": "plus",
+     "t": 3.78
+    },
+    {
+     "w": "de",
+     "t": 3.952
+    },
+    {
+     "w": "dispute",
+     "t": 4.085
+    }
+   ],
+   "sceneStart": 52.419,
+   "sceneEnd": 57.771
+  },
+  {
+   "scene": "price",
+   "start": 58.121,
+   "end": 64.37,
+   "text": "Mais punir la vulnérabilité de l'autre, même sans le vouloir, a toujours un prix : sa confiance… et votre lien.",
+   "words": [
+    {
+     "w": "Mais",
+     "t": -0.124
+    },
+    {
+     "w": "punir",
+     "t": 0.129
+    },
+    {
+     "w": "la",
+     "t": 0.501
+    },
+    {
+     "w": "vulnérabilité",
+     "t": 0.607
+    },
+    {
+     "w": "de",
+     "t": 1.365
+    },
+    {
+     "w": "l'autre",
+     "t": 1.485
+    },
+    {
+     "w": "même",
+     "t": 2.137
+    },
+    {
+     "w": "sans",
+     "t": 2.363
+    },
+    {
+     "w": "le",
+     "t": 2.536
+    },
+    {
+     "w": "vouloir",
+     "t": 2.642
+    },
+    {
+     "w": "a",
+     "t": 3.36
+    },
+    {
+     "w": "toujours",
+     "t": 3.44
+    },
+    {
+     "w": "un",
+     "t": 3.825
+    },
+    {
+     "w": "prix",
+     "t": 3.905
+    },
+    {
+     "w": "sa",
+     "t": 4.504
+    },
+    {
+     "w": "confiance",
+     "t": 4.663
+    },
+    {
+     "w": "et",
+     "t": 5.541
+    },
+    {
+     "w": "votre",
+     "t": 5.594
+    },
+    {
+     "w": "lien",
+     "t": 5.9
+    }
+   ],
+   "sceneStart": 57.771,
+   "sceneEnd": 64.57
+  },
+  {
+   "scene": "door",
+   "start": 64.92,
+   "end": 69.472,
+   "text": "Ce soir, pose une question de plus. Et écoute… vraiment.",
+   "words": [
+    {
+     "w": "Ce",
+     "t": -0.114
+    },
+    {
+     "w": "soir",
+     "t": 0.139
+    },
+    {
+     "w": "pose",
+     "t": 0.804
+    },
+    {
+     "w": "une",
+     "t": 1.057
+    },
+    {
+     "w": "question",
+     "t": 1.19
+    },
+    {
+     "w": "de",
+     "t": 1.602
+    },
+    {
+     "w": "plus",
+     "t": 1.735
+    },
+    {
+     "w": "Et",
+     "t": 3.241
+    },
+    {
+     "w": "écoute",
+     "t": 3.4
+    },
+    {
+     "w": "vraiment",
+     "t": 4.012
+    }
+   ],
+   "sceneStart": 64.57,
+   "sceneEnd": 70.222
+  }
+ ],
+ "cta": {
+  "start": 70.222,
+  "text": "Partage-la à quelqu'un qui mérite d'être écouté."
+ }
+}

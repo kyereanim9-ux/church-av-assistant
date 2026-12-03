@@ -1,0 +1,20 @@
+{
+ "title": "La plus belle forme d'amour",
+ "cta": "Partage-la à quelqu'un qui mérite d'être écouté.",
+ "sentences": [
+  {"scene": "title", "text": "La plus belle forme d'amour n'est pas toujours celle qu'on imagine."},
+  {"scene": "poison", "text": "Il existe un poison silencieux dans beaucoup de couples : quand un seul des deux cherche vraiment à comprendre l'autre."},
+  {"scene": "asking", "text": "Toi, tu poses des questions. Tu essaies de voir les choses à sa place."},
+  {"scene": "noreturn", "text": "Mais en retour… personne ne te le demande."},
+  {"scene": "magnifier", "text": "La curiosité sincère est l'une des plus belles façons d'aimer."},
+  {"scene": "gap", "text": "Sans elle, on peut s'attirer, rêver ensemble… et pourtant se sentir seuls à deux."},
+  {"scene": "storm", "text": "Alors restez curieux. Surtout pendant les conversations difficiles."},
+  {"scene": "iceberg", "text": "Derrière chaque dispute, il y a souvent un besoin caché : être écouté, rassuré, reconnu."},
+  {"scene": "dive", "text": "Cherchez-le… avant même que le conflit commence."},
+  {"scene": "unsafe", "text": "Beaucoup de couples qui se séparent ont ceci en commun : l'un des deux ne se sentait plus en sécurité pour dire ce qu'il ressentait."},
+  {"scene": "dismissed", "text": "Parce qu'à chaque fois qu'il s'ouvrait, il était ignoré, ou minimisé."},
+  {"scene": "wall", "text": "Alors il a appris à se taire. C'est plus simple… il n'y a plus de dispute."},
+  {"scene": "price", "text": "Mais punir la vulnérabilité de l'autre, même sans le vouloir, a toujours un prix : sa confiance… et votre lien."},
+  {"scene": "door", "text": "Ce soir, pose une question de plus. Et écoute… vraiment."}
+ ]
+}
