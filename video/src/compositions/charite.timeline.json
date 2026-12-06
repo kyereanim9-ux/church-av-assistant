@@ -1,0 +1,35 @@
+{
+ "audioFile": "charite/music.wav",
+ "durationSeconds": 61.47,
+ "t": {
+  "intro": 0.0,
+  "note": 1.4,
+  "boxes": 6.0,
+  "names": 7.6,
+  "moi": 11.2,
+  "read": 13.0,
+  "pause": 34.85,
+  "meToo": 37.05,
+  "twist": 39.45,
+  "jesus": 41.45,
+  "glory": 43.05,
+  "final": 50.87,
+  "final2": 54.07,
+  "cta": 57.27
+ },
+ "readStep": 1.95,
+ "gloryStep": 0.62,
+ "clauses": [
+  "est patient",
+  "est plein de bonté",
+  "n'est point envieux",
+  "ne se vante point",
+  "ne s'enfle point d'orgueil",
+  "ne fait rien de malhonnête",
+  "ne cherche point son intérêt",
+  "ne s'irrite point",
+  "ne soupçonne point le mal",
+  "ne se réjouit point de l'injustice, mais se réjouit de la vérité",
+  "excuse tout, croit tout, espère tout, supporte tout"
+ ]
+}

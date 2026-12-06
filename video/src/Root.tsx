@@ -11,6 +11,7 @@ import { AimeMoi, aimeMoiCouleurDefaults, aimeMoiDefaults } from "./compositions
 import { Saisons, saisonsDefaults } from "./compositions/Saisons";
 import { Tempete, tempeteDefaults } from "./compositions/Tempete";
 import { Curiosite, curiositeDefaults } from "./compositions/curiosite/Curiosite";
+import { Charite, chariteDefaults } from "./compositions/Charite";
 import { Lyrics, lyricsDefaults } from "./compositions/Lyrics";
 
 const FPS = 30;
@@ -131,6 +132,18 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         defaultProps={curiositeDefaults}
+        calculateMetadata={({ props }) => ({
+          durationInFrames: Math.round(props.durationSeconds * FPS),
+        })}
+      />
+      <Composition
+        id="Charite"
+        component={Charite}
+        durationInFrames={62 * FPS}
+        fps={FPS}
+        width={1080}
+        height={1920}
+        defaultProps={chariteDefaults}
         calculateMetadata={({ props }) => ({
           durationInFrames: Math.round(props.durationSeconds * FPS),
         })}

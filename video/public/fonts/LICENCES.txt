@@ -1,0 +1,4 @@
+Polices incluses pour le rendu hors-ligne (licence SIL Open Font License 1.1) :
+- Caveat (caveat-700.woff2)
+- EB Garamond (ebgaramond-*.woff2)
+Source : Google Fonts.
