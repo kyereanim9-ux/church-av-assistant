@@ -16,7 +16,7 @@ loadFont({ family: HAND, url: staticFile("fonts/caveat-700.woff2"), weight: "700
 const SANS = "Inter, sans-serif";
 
 type Step = { who: "lea" | "sam"; word: string; line: string; part: string };
-export type MaisonProps = { audioFile: string; durationSeconds: number; t: Record<string, number>; step: number; steps: Step[] };
+export type MaisonProps = { audioFile: string; durationSeconds: number; t: Record<string, number>; stepStarts: number[]; steps: Step[] };
 export const maisonDefaults = timeline as unknown as MaisonProps;
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -34,17 +34,18 @@ const HX1 = 780;
 const WALL_TOP = 1290;
 const APEX = 1060;
 
-export const Maison: React.FC<MaisonProps> = ({ audioFile, durationSeconds, t: T, step: STEP, steps }) => {
+export const Maison: React.FC<MaisonProps> = ({ audioFile, durationSeconds, t: T, stepStarts, steps }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
   const sp = (at: number, damping = 13) => (t < at ? 0 : spring({ frame: (t - at) * fps, fps, config: { damping, mass: 0.8 } }));
   const ramp = (a: number, b: number) => ease(interpolate(t, [a, b], [0, 1], clamp));
-  const stepStart = (part: string) => T.steps + steps.findIndex((s) => s.part === part) * STEP;
+  const stepStart = (part: string) => stepStarts[steps.findIndex((s) => s.part === part)];
   const build = (part: string) => sp(stepStart(part) + 0.9, 15);
-  const si = Math.floor((t - T.steps) / STEP);
-  const cur = t >= T.steps && t < T.twist1 ? steps[Math.min(steps.length - 1, si)] : null;
-  const curLt = cur ? t - T.steps - si * STEP : 0;
+  const si = Math.max(0, stepStarts.filter((x) => x <= t).length - 1);
+  const cur = t >= T.steps && t < T.twist1 ? steps[si] : null;
+  const curLt = cur ? t - stepStarts[si] : 0;
+  const STEP = (si + 1 < stepStarts.length ? stepStarts[si + 1] : T.twist1) - stepStarts[si];
 
   // sky: blueprint → morning → golden → dusk → night
   const blueprint = 1 - ramp(T.foundation - 0.3, T.foundation + 1.6);
@@ -286,7 +287,7 @@ export const Maison: React.FC<MaisonProps> = ({ audioFile, durationSeconds, t: T
               fontSize: cur.word.length > 10 ? 96 : 120,
               letterSpacing: 6,
               color: cur.who === "sam" ? COL.teal : COL.terracotta,
-              transform: `scale(${0.9 + 0.1 * sp(T.steps + si * STEP)})`,
+              transform: `scale(${0.9 + 0.1 * sp(stepStarts[si])})`,
               marginTop: 6,
             }}
           >

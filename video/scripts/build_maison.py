@@ -18,6 +18,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build_aime_moi import reverb  # noqa: E402
 from build_charite import bell, felt, soft_strings  # noqa: E402
 from build_pas_a_pas_audio import SR, add, env, fast_bp, fast_lp, midi, noise, tone, write_wav  # noqa: E402
+from voice_source import speaker  # noqa: E402
+
+# voice-over: "kokoro:ff_siwis" (local, natural), an edge-tts voice name, or "none"
+VOICE = os.environ.get("MAISON_VOICE", "kokoro:ff_siwis")
+GAP_BEFORE = {"intro1": 0.6, "foundation": 0.7, "step0": 0.9, "twist1": 1.2, "twist2": 0.6, "verse": 1.4, "final": 0.9, "cta": 0.9}
+LEAD = 0.35
 
 STEP = 5.6
 STEPS = [
@@ -52,9 +58,36 @@ def knock():
             + fast_lp(noise(d), 1500)[: len(t)] * np.exp(-t * 30) * 0.15).astype(np.float32)
 
 
+def voice_timeline(here):
+    """Lay the sentences end to end and derive every phase time from the voice."""
+    import tempfile
+
+    lines = json.load(open(os.path.join(here, "maison_voice.json")))["sentences"]
+    times, clips = {}, []
+    t = 1.3
+    with tempfile.TemporaryDirectory() as tmp:
+        speak = speaker(tmp, VOICE, "-6%", "+0Hz")
+        for i, s in enumerate(lines):
+            if i:
+                t += GAP_BEFORE.get(s["key"], 0.75 if s["key"].startswith("step") else 0.55)
+            clip, _ = speak(s["text"])
+            clips.append((t, clip))
+            times[s["key"]] = 0.0 if s["key"] == "title" else round(t - LEAD, 3)
+            t += len(clip) / SR
+    times["steps"] = times["step0"]
+    step_starts = [times[f"step{i}"] for i in range(len(STEPS))]
+    total = t + 3.8
+    return times, step_starts, clips, total
+
+
 def main():
+    global T, TOTAL
     here = os.path.dirname(os.path.abspath(__file__))
     root = os.path.dirname(here)
+    clips = []
+    step_starts = [T["steps"] + i * STEP for i in range(len(STEPS))]
+    if VOICE != "none":
+        T, step_starts, clips, TOTAL = voice_timeline(here)
     n = int(TOTAL * SR) + SR
     out = np.zeros((n, 2), np.float32)
     lifted = T["verse"] - 0.05
@@ -86,7 +119,7 @@ def main():
     # gentle construction knocks and chimes
     add(out, knock(), T["foundation"] + 0.6, 0.6)
     for i in range(len(STEPS)):
-        st = T["steps"] + i * STEP
+        st = step_starts[i]
         add(out, knock(), st + 0.9, 0.45, pan=0.2 * ((i % 3) - 1))
         add(out, bell(84 + [0, 2, 4, 7, 9, 7, 4][i], 1.6) * 0.03, st + 1.2, 1.0)
     for k, m in enumerate([72, 76, 79, 84, 88]):
@@ -99,15 +132,33 @@ def main():
     tail = int((TOTAL - 3.5) * SR)
     fade[tail:] = np.linspace(1, 0, n - tail)
     mix *= fade[:, None]
-    mix /= np.max(np.abs(mix)) / 0.85
+    mix /= np.max(np.abs(mix))
+    name = "music.wav"
+    if clips:
+        voice = np.zeros((n, 2), np.float32)
+        for st, c in clips:
+            add(voice, c, st, 1.0)
+        vm = reverb(voice[:, 0].copy(), 1.0, 0.08)
+        voice = np.stack([vm, vm], 1)
+        envv = np.convolve(np.abs(voice[:, 0]), np.ones(2205) / 2205, "same")
+        duck = 1 - 0.55 * np.clip(envv / 0.04, 0, 1)
+        duck = np.convolve(duck, np.ones(6615) / 6615, "same")[:, None]
+        bgm = mix * duck * float(os.environ.get("BGM_LEVEL", "0.22"))
+        speaking = envv > 0.02
+        v_db = 20 * np.log10(np.sqrt(np.mean(voice[speaking, 0] ** 2)) + 1e-9)
+        b_db = 20 * np.log10(np.sqrt(np.mean(bgm[speaking, 0] ** 2)) + 1e-9)
+        print(f"voice is {v_db - b_db:.1f} dB above the music while speaking")
+        mix = voice + bgm
+        name = "mix.wav"
+    mix /= np.max(np.abs(mix)) / 0.89
     out_dir = os.path.join(root, "public", "maison")
     os.makedirs(out_dir, exist_ok=True)
-    write_wav(os.path.join(out_dir, "music.wav"), mix[: int(TOTAL * SR)])
+    write_wav(os.path.join(out_dir, name), mix[: int(TOTAL * SR)])
     tl = {
-        "audioFile": "maison/music.wav",
+        "audioFile": f"maison/{name}",
         "durationSeconds": round(TOTAL, 3),
         "t": {k: round(v, 3) for k, v in T.items()},
-        "step": STEP,
+        "stepStarts": [round(x, 3) for x in step_starts],
         "steps": [{"who": w, "word": word, "line": line, "part": part} for w, word, line, part in STEPS],
     }
     os.makedirs(os.path.join(root, "src", "compositions", "maison"), exist_ok=True)

@@ -1,20 +1,35 @@
 {
- "audioFile": "maison/music.wav",
- "durationSeconds": 78.0,
+ "audioFile": "maison/mix.wav",
+ "durationSeconds": 80.242,
  "t": {
   "title": 0.0,
-  "intro1": 4.0,
-  "intro2": 7.2,
-  "intro3": 10.4,
-  "foundation": 13.4,
-  "steps": 17.6,
-  "twist1": 57.2,
-  "twist2": 61.0,
-  "verse": 64.8,
-  "final": 70.0,
-  "cta": 73.6
+  "intro1": 3.229,
+  "intro2": 6.411,
+  "intro3": 9.94,
+  "foundation": 12.769,
+  "step0": 20.228,
+  "step1": 26.388,
+  "step2": 32.718,
+  "step3": 38.294,
+  "step4": 42.906,
+  "step5": 48.99,
+  "step6": 53.339,
+  "twist1": 59.351,
+  "twist2": 63.138,
+  "verse": 66.823,
+  "final": 71.003,
+  "cta": 74.578,
+  "steps": 20.228
  },
- "step": 5.6,
+ "stepStarts": [
+  20.228,
+  26.388,
+  32.718,
+  38.294,
+  42.906,
+  48.99,
+  53.339
+ ],
  "steps": [
   {
    "who": "sam",
