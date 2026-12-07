@@ -1,5 +1,6 @@
 import { loadFont } from "@remotion/fonts";
 import { AbsoluteFill, Audio, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { ROLE_SCENES } from "./RoleScenes";
 import timeline from "./roles.timeline.json";
 
 /* "Ce que la Bible dit vraiment": the roles of husband and wife, each with
@@ -95,6 +96,7 @@ export const Roles: React.FC<RolesProps> = ({ audioFile, durationSeconds, title,
   const secIn = spring({ frame: lt * fps, fps, config: { damping: 18 } });
   const secOut = interpolate(t, [sec.end - 0.5, sec.end], [1, 0], clamp);
   const draw = ease(interpolate(lt, [0.1, 2.0], [0, 1], clamp));
+  const Scene = ROLE_SCENES[sec.id] ?? ROLE_SCENES.intro;
 
   // current caption (skip the one-word title sentence) and current verse card
   const sentence = sec.sentences.find((s, i) => t >= s.start - 0.1 && t < (sec.sentences[i + 1]?.start ?? sec.end) - 0.15);
@@ -140,19 +142,40 @@ export const Roles: React.FC<RolesProps> = ({ audioFile, durationSeconds, title,
         })}
       </div>
 
-      {/* icon + title */}
-      <div style={{ position: "absolute", top: 260, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center", opacity: secOut, transform: `translateY(${(1 - secIn) * 30}px)` }}>
-        <Icon name={sec.icon} draw={draw} color={accent} />
-        {sec.who ? (
-          <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 30, letterSpacing: 12, color: accent, marginTop: 24 }}>{sec.who}</div>
-        ) : null}
-        {sec.title ? (
-          <div style={{ fontFamily: BOOK, fontWeight: 600, fontSize: sec.title.length > 10 ? 104 : 124, letterSpacing: 8, color: "#fbf4e6", marginTop: 4 }}>{sec.title}</div>
-        ) : (
-          <div style={{ fontFamily: BOOK, fontStyle: "italic", fontSize: 84, color: "#fbf4e6", marginTop: 24, textAlign: "center", padding: "0 100px", lineHeight: 1.1 }}>
-            {sec.id === "intro" ? "Ce que la Bible dit vraiment" : "Deux rôles. Une même valeur."}
+      {/* icon + role + title in one row */}
+      <div style={{ position: "absolute", top: 220, left: 0, right: 0, display: "flex", justifyContent: "center", alignItems: "center", gap: 26, opacity: secOut, transform: `translateY(${(1 - secIn) * 20}px)` }}>
+        <div style={{ width: 130, height: 130 }}>
+          <div style={{ transform: "scale(0.5)", transformOrigin: "0 0" }}>
+            <Icon name={sec.icon} draw={draw} color={accent} />
           </div>
-        )}
+        </div>
+        <div>
+          {sec.who ? <div style={{ fontFamily: SANS, fontWeight: 800, fontSize: 26, letterSpacing: 10, color: accent }}>{sec.who}</div> : null}
+          <div style={{ fontFamily: BOOK, fontWeight: sec.title ? 600 : 400, fontStyle: sec.title ? "normal" : "italic", fontSize: sec.title ? 84 : 66, letterSpacing: sec.title ? 6 : 0, color: "#fbf4e6", lineHeight: 1.05 }}>
+            {sec.title || (sec.id === "intro" ? "Ce que la Bible dit vraiment" : "Deux rôles. Une même valeur.")}
+          </div>
+        </div>
+      </div>
+
+      {/* illustrated scene with Léa and Sam */}
+      <div
+        style={{
+          position: "absolute",
+          left: 60,
+          top: 390,
+          width: 960,
+          height: 700,
+          borderRadius: 40,
+          overflow: "hidden",
+          background: sec.who === "LUI" ? "#e4eef0" : sec.who === "ELLE" ? "#f6e6de" : "#f3ead8",
+          boxShadow: "0 30px 80px rgba(0,0,0,0.35)",
+          opacity: Math.min(1, secIn * 1.5) * secOut,
+          transform: `scale(${0.97 + 0.03 * secIn})`,
+        }}
+      >
+        <svg viewBox="0 0 960 700" width={960} height={700}>
+          <Scene c={{ lt, fps, beat: (i: number) => (sec.sentences[i]?.start ?? sec.end) - sec.start }} />
+        </svg>
       </div>
 
       {/* caption */}
@@ -161,15 +184,15 @@ export const Roles: React.FC<RolesProps> = ({ audioFile, durationSeconds, title,
           key={sentence.start}
           style={{
             position: "absolute",
-            top: vs ? 860 : 960,
-            left: 100,
-            right: 100,
+            top: 1120,
+            left: 90,
+            right: 90,
             textAlign: "center",
             fontFamily: SANS,
             fontWeight: 600,
-            fontSize: sentence.text.length > 110 ? 42 : 48,
-            lineHeight: 1.35,
-            color: "rgba(255,250,240,0.94)",
+            fontSize: sentence.text.length > 110 ? 38 : 44,
+            lineHeight: 1.32,
+            color: "rgba(255,250,240,0.95)",
             opacity: interpolate(t, [sentence.start - 0.1, sentence.start + 0.25, sentence.end + 0.2, sentence.end + 0.45], [0, 1, 1, 0.0], clamp),
           }}
         >
@@ -184,10 +207,10 @@ export const Roles: React.FC<RolesProps> = ({ audioFile, durationSeconds, title,
             position: "absolute",
             left: 80,
             right: 80,
-            bottom: 170,
+            bottom: 290,
             background: "#f6efe2",
             borderRadius: 28,
-            padding: "56px 48px 38px",
+            padding: "50px 44px 30px",
             boxShadow: "0 30px 80px rgba(0,0,0,0.45)",
             opacity: Math.min(1, vk * 1.4) * secOut,
             transform: `translateY(${(1 - vk) * 80}px)`,
@@ -196,22 +219,22 @@ export const Roles: React.FC<RolesProps> = ({ audioFile, durationSeconds, title,
           <div
             style={{
               position: "absolute",
-              top: -26,
+              top: -24,
               left: 40,
-              background: accent === GOLD ? GOLD : accent,
+              background: accent,
               color: "#13100b",
               fontFamily: SANS,
               fontWeight: 800,
-              fontSize: 28,
+              fontSize: 26,
               letterSpacing: 4,
-              padding: "12px 24px",
+              padding: "10px 22px",
               borderRadius: 999,
             }}
           >
             {vs.verse.ref.toUpperCase()}
           </div>
-          <div style={{ fontFamily: BOOK, fontStyle: "italic", fontSize: vs.verse.text.length > 120 ? 42 : 48, lineHeight: 1.3, color: "#2a241c" }}>{vs.verse.text}</div>
-          <div style={{ fontFamily: SANS, fontSize: 22, letterSpacing: 3, color: "#8a7d68", marginTop: 18, textAlign: "right" }}>LOUIS SEGOND 1910</div>
+          <div style={{ fontFamily: BOOK, fontStyle: "italic", fontSize: vs.verse.text.length > 120 ? 38 : 44, lineHeight: 1.28, color: "#2a241c" }}>{vs.verse.text}</div>
+          <div style={{ fontFamily: SANS, fontSize: 20, letterSpacing: 3, color: "#8a7d68", marginTop: 14, textAlign: "right" }}>LOUIS SEGOND 1910</div>
         </div>
       ) : null}
 
