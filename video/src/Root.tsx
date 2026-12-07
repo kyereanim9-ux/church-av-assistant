@@ -13,6 +13,7 @@ import { Tempete, tempeteDefaults } from "./compositions/Tempete";
 import { Curiosite, curiositeDefaults } from "./compositions/curiosite/Curiosite";
 import { Charite, chariteDefaults } from "./compositions/Charite";
 import { Maison, maisonDefaults } from "./compositions/maison/Maison";
+import { Roles, rolesDefaults } from "./compositions/roles/Roles";
 import { Lyrics, lyricsDefaults } from "./compositions/Lyrics";
 
 const FPS = 30;
@@ -157,6 +158,18 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         defaultProps={maisonDefaults}
+        calculateMetadata={({ props }) => ({
+          durationInFrames: Math.round(props.durationSeconds * FPS),
+        })}
+      />
+      <Composition
+        id="Roles"
+        component={Roles}
+        durationInFrames={180 * FPS}
+        fps={FPS}
+        width={1080}
+        height={1920}
+        defaultProps={rolesDefaults}
         calculateMetadata={({ props }) => ({
           durationInFrames: Math.round(props.durationSeconds * FPS),
         })}

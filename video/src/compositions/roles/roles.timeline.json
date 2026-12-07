@@ -1,0 +1,325 @@
+{
+ "audioFile": "roles/mix.wav",
+ "durationSeconds": 177.084,
+ "title": "Ce que la Bible dit vraiment",
+ "sections": [
+  {
+   "id": "intro",
+   "who": "",
+   "title": "",
+   "icon": "book",
+   "start": 0.8,
+   "sentences": [
+    {
+     "text": "Un homme doit pourvoir, protéger et diriger.",
+     "start": 1.2,
+     "end": 3.689
+    },
+    {
+     "text": "Une femme doit nourrir, bâtir, respecter et se soumettre.",
+     "start": 4.189,
+     "end": 7.511
+    },
+    {
+     "text": "Laisse-moi te dire ce que ça veut vraiment dire… et où la Bible le dit.",
+     "start": 8.011,
+     "end": 11.791
+    }
+   ],
+   "end": 13.291
+  },
+  {
+   "id": "pourvoir",
+   "who": "LUI",
+   "title": "POURVOIR",
+   "icon": "wheat",
+   "start": 13.291,
+   "sentences": [
+    {
+     "text": "Pourvoir.",
+     "start": 13.691,
+     "end": 14.525
+    },
+    {
+     "text": "Dès le commencement, Dieu place l'homme dans le jardin, pour le cultiver.",
+     "start": 15.425,
+     "end": 19.207,
+     "verse": {
+      "ref": "Genèse 2:15",
+      "text": "« L'Éternel Dieu prit l'homme, et le plaça dans le jardin d'Éden pour le cultiver et pour le garder. »"
+     }
+    },
+    {
+     "text": "Et l'apôtre Paul écrit : si quelqu'un n'a pas soin des siens, et principalement de ceux de sa famille, il a renié la foi.",
+     "start": 19.707,
+     "end": 26.44,
+     "verse": {
+      "ref": "1 Timothée 5:8",
+      "text": "« Si quelqu'un n'a pas soin des siens, et principalement de ceux de sa famille, il a renié la foi, et il est pire qu'un infidèle. »"
+     }
+    }
+   ],
+   "end": 27.94
+  },
+  {
+   "id": "proteger",
+   "who": "LUI",
+   "title": "PROTÉGER",
+   "icon": "shield",
+   "start": 27.94,
+   "sentences": [
+    {
+     "text": "Protéger.",
+     "start": 28.34,
+     "end": 29.238
+    },
+    {
+     "text": "Le même verset le dit : pour le cultiver… et pour le garder.",
+     "start": 30.138,
+     "end": 33.485,
+     "verse": {
+      "ref": "Genèse 2:15",
+      "text": "« …dans le jardin d'Éden pour le cultiver et pour le garder. »"
+     }
+    },
+    {
+     "text": "Et Néhémie dit aux hommes : combattez pour vos fils et vos filles, pour vos femmes et pour vos maisons !",
+     "start": 33.985,
+     "end": 39.045,
+     "verse": {
+      "ref": "Néhémie 4:14",
+      "text": "« …combattez pour vos frères, pour vos fils et vos filles, pour vos femmes et pour vos maisons ! »"
+     }
+    }
+   ],
+   "end": 40.545
+  },
+  {
+   "id": "diriger",
+   "who": "LUI",
+   "title": "DIRIGER",
+   "icon": "compass",
+   "start": 40.545,
+   "sentences": [
+    {
+     "text": "Diriger.",
+     "start": 40.945,
+     "end": 41.766
+    },
+    {
+     "text": "Le mari est le chef de la femme, comme Christ est le chef de l'Église.",
+     "start": 42.666,
+     "end": 46.502,
+     "verse": {
+      "ref": "Éphésiens 5:23",
+      "text": "« Car le mari est le chef de la femme, comme Christ est le chef de l'Église, qui est son corps, et dont il est le Sauveur. »"
+     }
+    },
+    {
+     "text": "Mais regarde comment Christ dirige : il a aimé l'Église, et s'est livré lui-même pour elle.",
+     "start": 47.002,
+     "end": 52.293,
+     "verse": {
+      "ref": "Éphésiens 5:25",
+      "text": "« Maris, aimez vos femmes, comme Christ a aimé l'Église, et s'est livré lui-même pour elle. »"
+     }
+    }
+   ],
+   "end": 53.793
+  },
+  {
+   "id": "nourrir",
+   "who": "ELLE",
+   "title": "NOURRIR",
+   "icon": "sprout",
+   "start": 53.793,
+   "sentences": [
+    {
+     "text": "Nourrir.",
+     "start": 54.193,
+     "end": 55.01
+    },
+    {
+     "text": "Une femme a une capacité que peu d'hommes ont : verser la vie dans quelque chose avant même que ce soit devenu ce que c'est censé être.",
+     "start": 55.91,
+     "end": 63.677
+    },
+    {
+     "text": "Elle voit ce qui n'est pas encore là… et le nourrit quand même. L'enfant. L'homme. La maison.",
+     "start": 64.177,
+     "end": 68.871
+    },
+    {
+     "text": "Elle est souvent la raison pour laquelle les choses arrivent à terme.",
+     "start": 69.371,
+     "end": 72.703,
+     "verse": {
+      "ref": "Proverbes 31:28",
+      "text": "« Ses fils se lèvent, et la disent heureuse ; son mari se lève, et lui donne des louanges. »"
+     }
+    }
+   ],
+   "end": 74.203
+  },
+  {
+   "id": "batir",
+   "who": "ELLE",
+   "title": "BÂTIR",
+   "icon": "house",
+   "start": 74.203,
+   "sentences": [
+    {
+     "text": "Bâtir.",
+     "start": 74.603,
+     "end": 75.461
+    },
+    {
+     "text": "L'Écriture dit : la femme sage bâtit sa maison. Pas l'homme : elle.",
+     "start": 76.361,
+     "end": 80.075,
+     "verse": {
+      "ref": "Proverbes 14:1",
+      "text": "« La femme sage bâtit sa maison, et la femme insensée la renverse de ses mains. »"
+     }
+    },
+    {
+     "text": "Elle la bâtit de l'intérieur : la paix, la culture, l'atmosphère.",
+     "start": 80.575,
+     "end": 84.177
+    },
+    {
+     "text": "Mais la femme insensée la renverse de ses mains. Elle a ce pouvoir-là : bâtir, ou détruire.",
+     "start": 84.677,
+     "end": 90.125
+    },
+    {
+     "text": "Ce n'est pas un petit rôle. C'est peut-être le plus important de la maison.",
+     "start": 90.625,
+     "end": 94.792
+    }
+   ],
+   "end": 96.292
+  },
+  {
+   "id": "respecter",
+   "who": "ELLE",
+   "title": "RESPECTER",
+   "icon": "laurel",
+   "start": 96.292,
+   "sentences": [
+    {
+     "text": "Respecter.",
+     "start": 96.692,
+     "end": 97.663
+    },
+    {
+     "text": "Un homme qui n'est pas respecté chez lui finit par arrêter d'y diriger.",
+     "start": 98.563,
+     "end": 102.351
+    },
+    {
+     "text": "Pas parce qu'il est faible, mais parce qu'on ne peut pas diriger des gens qui ne croient pas en nous.",
+     "start": 102.851,
+     "end": 107.473
+    },
+    {
+     "text": "Le respect, ce n'est pas se taire, ni être toujours d'accord.",
+     "start": 107.973,
+     "end": 111.207
+    },
+    {
+     "text": "C'est la façon dont tu parles de lui quand il n'est pas là. Et ta manière de le contredire sans démolir l'homme que tu as choisi.",
+     "start": 111.707,
+     "end": 118.706,
+     "verse": {
+      "ref": "Éphésiens 5:33",
+      "text": "« Du reste, que chacun de vous aime sa femme comme lui-même, et que la femme respecte son mari. »"
+     }
+    }
+   ],
+   "end": 120.206
+  },
+  {
+   "id": "soumettre",
+   "who": "ELLE",
+   "title": "SE SOUMETTRE",
+   "icon": "rings",
+   "start": 120.206,
+   "sentences": [
+    {
+     "text": "Se soumettre.",
+     "start": 120.606,
+     "end": 121.639
+    },
+    {
+     "text": "La Bible dit : femmes, soyez soumises à vos maris, comme au Seigneur.",
+     "start": 122.539,
+     "end": 126.332,
+     "verse": {
+      "ref": "Éphésiens 5:21-22",
+      "text": "« Soumettez-vous les uns aux autres dans la crainte de Christ. Femmes, soyez soumises à vos maris, comme au Seigneur. »"
+     }
+    },
+    {
+     "text": "Mais la soumission, ce n'est pas s'incliner devant un homme qui ne fait pas sa part.",
+     "start": 126.832,
+     "end": 131.235
+    },
+    {
+     "text": "C'est faire confiance à la direction d'un homme qui a déjà prouvé qu'il irait au bout du monde pour toi.",
+     "start": 131.735,
+     "end": 137.551
+    },
+    {
+     "text": "S'il ne pourvoit pas, il n'y a rien à quoi se soumettre. S'il ne dirige pas, il n'y a aucune direction à suivre.",
+     "start": 138.051,
+     "end": 144.555
+    },
+    {
+     "text": "La soumission n'est pas un chèque en blanc. C'est une réponse.",
+     "start": 145.055,
+     "end": 148.399
+    }
+   ],
+   "end": 149.899
+  },
+  {
+   "id": "fin",
+   "who": "",
+   "title": "",
+   "icon": "scales",
+   "start": 149.899,
+   "sentences": [
+    {
+     "text": "Ce n'est pas une hiérarchie de valeur. C'est une structure, pour que tout fonctionne.",
+     "start": 150.299,
+     "end": 154.979
+    },
+    {
+     "text": "Deux rôles différents. Tout aussi nécessaires.",
+     "start": 155.479,
+     "end": 158.062,
+     "verse": {
+      "ref": "1 Pierre 3:7",
+      "text": "« Maris, … honorez-les, comme devant aussi hériter avec vous de la grâce de la vie. »"
+     }
+    },
+    {
+     "text": "Une femme qui nourrit, bâtit, respecte et se soumet n'est pas en dessous d'un homme. Elle est la raison pour laquelle il peut tenir debout.",
+     "start": 158.562,
+     "end": 165.843
+    },
+    {
+     "text": "Et l'homme qui reçoit tout cela sans pourvoir, protéger, diriger… et le lui rendre, c'est lui qui n'est pas à sa place.",
+     "start": 166.343,
+     "end": 172.984,
+     "verse": {
+      "ref": "Colossiens 3:19",
+      "text": "« Maris, aimez vos femmes, et ne vous aigrissez pas contre elles. »"
+     }
+    }
+   ],
+   "end": 177.084
+  }
+ ]
+}
