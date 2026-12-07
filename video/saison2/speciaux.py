@@ -28,7 +28,7 @@ EPISODES = [
       {"scene": "black",
        "lines": [{"who": N, "text": "Alors comment consoler…"}, {"who": N, "text": "quand on n'a jamais été consolé ?"}], "post": 0.5},
       {"scene": "room", "warm": True, "chars": [{"who": "M", "expr": "cry", "pose": "stand", "arms": "hug", "hugDir": 1}, {"who": "G", "expr": "soft", "pose": "stand", "arms": "hug", "hugDir": -1}],
-       "lines": [{"who": G, "text": "Viens. Toi aussi, tu as le droit d'être fatigué."}], "post": 1.2},
+       "lines": [{"who": G, "text": "Viens là. Toi aussi, tu as le droit d'être fatigué."}], "post": 1.2},
       {"scene": "end", "q": "Envoie-la à ton mari.\nSans rien dire.", "c": "Et écris OUI si c'est lui", "next": "Abonne-toi pour ton couple",
        "say": "Envoie-la à ton mari. Sans rien dire."},
     ],
