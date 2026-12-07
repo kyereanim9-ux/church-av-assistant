@@ -12,6 +12,7 @@ import { Saisons, saisonsDefaults } from "./compositions/Saisons";
 import { Tempete, tempeteDefaults } from "./compositions/Tempete";
 import { Curiosite, curiositeDefaults } from "./compositions/curiosite/Curiosite";
 import { Charite, chariteDefaults } from "./compositions/Charite";
+import { Maison, maisonDefaults } from "./compositions/maison/Maison";
 import { Lyrics, lyricsDefaults } from "./compositions/Lyrics";
 
 const FPS = 30;
@@ -144,6 +145,18 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         defaultProps={chariteDefaults}
+        calculateMetadata={({ props }) => ({
+          durationInFrames: Math.round(props.durationSeconds * FPS),
+        })}
+      />
+      <Composition
+        id="Maison"
+        component={Maison}
+        durationInFrames={78 * FPS}
+        fps={FPS}
+        width={1080}
+        height={1920}
+        defaultProps={maisonDefaults}
         calculateMetadata={({ props }) => ({
           durationInFrames: Math.round(props.durationSeconds * FPS),
         })}

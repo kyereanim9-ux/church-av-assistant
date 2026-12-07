@@ -1,0 +1,62 @@
+{
+ "audioFile": "maison/music.wav",
+ "durationSeconds": 78.0,
+ "t": {
+  "title": 0.0,
+  "intro1": 4.0,
+  "intro2": 7.2,
+  "intro3": 10.4,
+  "foundation": 13.4,
+  "steps": 17.6,
+  "twist1": 57.2,
+  "twist2": 61.0,
+  "verse": 64.8,
+  "final": 70.0,
+  "cta": 73.6
+ },
+ "step": 5.6,
+ "steps": [
+  {
+   "who": "sam",
+   "word": "POURVOIR",
+   "line": "Pas seulement payer les factures. Donner du temps, de la présence, de la sécurité.",
+   "part": "walls"
+  },
+  {
+   "who": "sam",
+   "word": "PROTÉGER",
+   "line": "Ce n'est pas contrôler. C'est se tenir devant la tempête, pour que les siens dorment en paix.",
+   "part": "roof"
+  },
+  {
+   "who": "sam",
+   "word": "GUIDER",
+   "line": "Montrer le chemin en marchant devant… comme Christ, qui a aimé jusqu'à se donner.",
+   "part": "path"
+  },
+  {
+   "who": "lea",
+   "word": "NOURRIR",
+   "line": "Voir ce qui n'existe pas encore… et l'arroser quand même.",
+   "part": "garden"
+  },
+  {
+   "who": "lea",
+   "word": "BÂTIR",
+   "line": "« La femme sage bâtit sa maison. » Elle en façonne la paix, la chaleur, l'atmosphère.",
+   "part": "lights"
+  },
+  {
+   "who": "lea",
+   "word": "RESPECTER",
+   "line": "Parler de lui avec honneur… surtout quand il n'est pas là.",
+   "part": "door"
+  },
+  {
+   "who": "lea",
+   "word": "FAIRE CONFIANCE",
+   "line": "Pas un chèque en blanc. Une réponse à un amour qui a fait ses preuves.",
+   "part": "key"
+  }
+ ]
+}
