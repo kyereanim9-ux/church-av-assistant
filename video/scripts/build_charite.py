@@ -59,34 +59,51 @@ TOTAL = T["cta"] + 4.2
 
 rng = np.random.default_rng(13)
 
-KEY1 = [[50, 54, 57, 61], [47, 50, 54, 57], [43, 47, 50, 54], [45, 49, 52, 55]]  # D: Dmaj7 Bm7 Gmaj7 A7
+# Hopeful worship-style harmony: I - V - vi - IV in C, lifted to D for "Jésus".
+KEY = [[48, 52, 55], [43, 47, 50], [45, 48, 52], [41, 45, 48]]  # C G Am F
+# a simple, singable motif on top of each chord (one note per beat)
+MOTIF = [[76, 79, 81, 79], [74, 79, 83, 81], [76, 72, 76, 79], [77, 76, 72, 74]]
 
 
-def chords_for(t):
-    up = 2 if t >= T["jesus"] - 0.05 else 0  # key change D -> E
-    bar = int(t / BAR)
-    return [[n + up for n in ch] for ch in KEY1][bar % 4]
+def lift(t):
+    return 2 if t >= T["jesus"] - 0.05 else 0  # C -> D
 
 
-def swell(d):
-    n = int(d * SR)
-    x = fast_bp(noise(d), 300, 7000)[:n]
-    return (x * np.linspace(0, 1, n) ** 3 * 0.25).astype(np.float32)
+def chord_at(t):
+    return [n + lift(t) for n in KEY[int(t / BAR) % 4]]
 
 
-def strings(notes, d, gain):
+def felt(m, dur=3.0, bright=0.35):
+    """Soft felt piano: round, warm, no sharp attack."""
+    n = int(dur * SR)
+    t = np.arange(n) / SR
+    f = midi(m)
+    s = np.sin(2 * np.pi * f * t) + bright * np.sin(2 * np.pi * 2 * f * t) + 0.1 * np.sin(2 * np.pi * 3 * f * t)
+    s += 0.5 * np.sin(2 * np.pi * f * 1.0015 * t)  # gentle chorus
+    a = np.minimum(1, t / 0.012) * np.exp(-t * 1.0)
+    return fast_lp((s * a).astype(np.float32), 2400)
+
+
+def soft_strings(notes, d, gain):
     n = int(d * SR)
     t = np.arange(n) / SR
     s = np.zeros(n, np.float32)
     for m in notes:
-        f = midi(m)
-        vib = 1 + 0.004 * np.sin(2 * np.pi * 5.2 * t)
-        ph = 2 * np.pi * np.cumsum(f * vib) / SR
-        saw = sum(np.sin(ph * k) / k for k in range(1, 7))
-        s += saw.astype(np.float32)
-    s = fast_lp(s / len(notes), 2600)
-    a = np.minimum(1, t / 0.8) * np.minimum(1, (d - t) / 0.8)
-    return (s * a * gain).astype(np.float32)
+        for det in (0.997, 1.0, 1.003):
+            f = midi(m) * det
+            vib = 1 + 0.003 * np.sin(2 * np.pi * 4.8 * t + m)
+            ph = 2 * np.pi * np.cumsum(f * vib) / SR
+            s += (np.sin(ph) + 0.25 * np.sin(2 * ph)).astype(np.float32)
+    a = np.minimum(1, t / 1.2) * np.minimum(1, (d - t) / 1.0)
+    return fast_lp(s / (3 * len(notes)) * a, 1800) * gain
+
+
+def bell(m, d=2.5):
+    n = int(d * SR)
+    t = np.arange(n) / SR
+    f = midi(m)
+    s = np.sin(2 * np.pi * f * t) + 0.25 * np.sin(2 * np.pi * f * 3.0 * t) * np.exp(-t * 3)
+    return (s * np.minimum(1, t / 0.004) * np.exp(-t * 1.6)).astype(np.float32)
 
 
 def main():
@@ -97,47 +114,47 @@ def main():
     b = 0
     while b * BAR < TOTAL - 1:
         t0 = b * BAR
-        ch = chords_for(t0 + 0.01)
-        glory = t0 >= T["jesus"] - 0.05 and t0 < T["cta"]
-        tense = T["pause"] - 0.5 <= t0 < T["jesus"] - 0.05
-        # pad
-        pad = sum(tone(midi(m), BAR + 1.0) for m in ch) / 4
-        fade = np.minimum(1, np.arange(len(pad)) / (0.7 * SR)) * np.minimum(1, np.arange(len(pad))[::-1] / (0.7 * SR))
-        add(out, fast_lp((pad * fade).astype(np.float32), 1100 + 1500 * glory), t0, 0.06)
-        # piano
-        if not tense:
-            pat = [ch[0] + 12, ch[2] + 12, ch[3] + 12, ch[1] + 24, ch[2] + 12, ch[3] + 12, ch[1] + 24, ch[3] + 24]
-            for k, m in enumerate(pat):
-                if not glory and k % 2 and t0 < T["read"]:
-                    continue
-                add(out, piano(m, 2.8), t0 + k * BEAT / 2 + rng.uniform(0, 0.015), 0.05 if k % 2 else 0.065, pan=-0.3 + 0.6 * (k % 2))
+        ch = chord_at(t0 + 0.01)
+        up = lift(t0 + 0.01)
+        glory = t0 >= T["jesus"] - 0.05 and t0 < T["cta"] + BAR
+        reading = T["read"] - 0.5 <= t0 < T["pause"] - 0.5
+        quiet = T["pause"] - 0.5 <= t0 < T["jesus"] - 0.05
+        # warm pad (sines, slow attack)
+        pad = sum(tone(midi(m), BAR + 1.2) + 0.4 * tone(midi(m + 12), BAR + 1.2) for m in ch) / 5
+        fade = np.minimum(1, np.arange(len(pad)) / (1.0 * SR)) * np.minimum(1, np.arange(len(pad))[::-1] / (1.0 * SR))
+        add(out, fast_lp((pad * fade).astype(np.float32), 900), t0, 0.07 if not quiet else 0.05)
+        # soft bass
+        bass = (tone(midi(ch[0] - 12), BAR) * np.minimum(1, np.arange(int(BAR * SR)) / (0.05 * SR)) * np.exp(-np.arange(int(BAR * SR)) / SR * 0.8)).astype(np.float32)
+        add(out, bass, t0, 0.09 if not quiet else 0.05)
+        if quiet:
+            # gentle held chord: calm, still hopeful (major), nothing tense
+            for k, m in enumerate([ch[0] + 12, ch[1] + 12, ch[2] + 12, ch[1] + 24]):
+                add(out, felt(m, 4.5, 0.25), t0 + k * 0.12, 0.05, pan=-0.2 + 0.13 * k)
         else:
-            add(out, piano(ch[0] + 12, 4.0), t0, 0.06)
-            add(out, piano(ch[2] + 24, 4.0), t0 + 2 * BEAT, 0.045)
-        # bass
-        bass = (tone(midi(ch[0] - 12), BAR) * env(int(BAR * SR), 0.01, 1.4)).astype(np.float32)
-        add(out, bass, t0, 0.10 if not tense else 0.05)
+            # broken-chord arpeggio in eighths
+            arp = [ch[0] + 12, ch[1] + 12, ch[2] + 12, ch[1] + 24, ch[2] + 12, ch[1] + 12, ch[2] + 12, ch[1] + 24]
+            for k, m in enumerate(arp):
+                if t0 < T["read"] - 0.5 and k % 2:
+                    continue  # sparser intro
+                add(out, felt(m, 2.6), t0 + k * BEAT / 2 + rng.uniform(0, 0.012), 0.045 if k % 2 else 0.055, pan=-0.25 + 0.5 * (k % 2))
+            # hopeful melody once the reading starts
+            if reading or glory:
+                for k, m in enumerate(MOTIF[b % 4]):
+                    add(out, felt(m + up, 2.4, 0.45), t0 + k * BEAT, 0.05 if reading else 0.06, pan=0.1)
         if glory:
-            add(out, strings([m + 12 for m in ch[:3]], BAR + 0.6, 0.05), t0, 1.0, pan=0.0)
-            for k in (0, 2):
-                kk = np.arange(int(0.45 * SR)) / SR
-                kick = np.sin(2 * np.pi * (48 + 60 * np.exp(-kk * 18)) * kk) * np.exp(-kk * 6)
-                add(out, kick.astype(np.float32), t0 + k * BEAT, 0.22)
-            for k in range(8):
-                sh = fast_bp(noise(0.05), 6000, 12000)[: int(0.05 * SR)] * env(int(0.05 * SR), 0.002, 0.015)
-                add(out, sh.astype(np.float32), t0 + k * BEAT / 2, 0.02 if k % 2 else 0.035, pan=0.35)
+            add(out, soft_strings([m + 12 for m in ch], BAR + 1.0, 0.07), t0, 1.0)
+            for k in range(8):  # light brush for gentle movement
+                sh = fast_bp(noise(0.06), 5000, 11000)[: int(0.06 * SR)] * env(int(0.06 * SR), 0.004, 0.02)
+                add(out, sh.astype(np.float32), t0 + k * BEAT / 2, 0.012 if k % 2 else 0.02, pan=0.3)
         b += 1
-    # transitions
-    add(out, swell(2.0), T["jesus"] - 2.0, 1.0)
-    for k, m in enumerate([86, 90, 93, 98]):
-        bell = (tone(midi(m), 2.0) + 0.3 * tone(midi(m) * 2.76, 2.0)) * env(int(2.0 * SR), 0.002, 0.5)
-        add(out, (bell * 0.06).astype(np.float32), T["jesus"] + k * 0.09, 1.0, pan=0.2 * (k - 1.5))
+    # "Jésus": soft rising bells instead of a noise swell
+    for k, m in enumerate([72, 76, 79, 84, 88]):
+        add(out, bell(m + 2) * 0.05, T["jesus"] - 0.4 + k * 0.11, 1.0, pan=0.2 * (k - 2))
     for i in range(len(CLAUSES)):  # tiny sparkle as each clause turns gold
-        sp = (tone(midi(96 + (i % 4) * 2), 0.5) * env(int(0.5 * SR), 0.002, 0.12)).astype(np.float32)
-        add(out, sp * 0.03, T["glory"] + i * GLORY_STEP, 1.0, pan=0.3 * ((i % 3) - 1))
+        add(out, bell(86 + [0, 2, 4, 7][i % 4], 1.2) * 0.022, T["glory"] + i * GLORY_STEP, 1.0, pan=0.3 * ((i % 3) - 1))
 
-    m = reverb(out.mean(1), 2.6, 0.35)
-    mix = np.stack([m, m], 1) * 0.7 + out * 0.55
+    m = reverb(out.mean(1), 2.4, 0.3)
+    mix = np.stack([m, m], 1) * 0.6 + out * 0.6
     fade = np.ones(n)
     fade[: int(1.2 * SR)] = np.linspace(0, 1, int(1.2 * SR))
     tail = int((TOTAL - 3.5) * SR)
