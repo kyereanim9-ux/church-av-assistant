@@ -1,0 +1,36 @@
+{
+ "title": "La femme et son mari",
+ "sections": [
+  {"id": "intro", "who": "", "title": "", "icon": "book", "sentences": [
+   {"i": 0, "text": "Ce que la Bible dit vraiment… sur la femme et son mari."}
+  ]},
+  {"id": "nourrir", "who": "ELLE", "title": "NOURRIR", "icon": "sprout", "sentences": [
+   {"i": 0, "text": "Nourrir."},
+   {"i": 2, "text": "Elle voit ce qui n'est pas encore là… et le nourrit quand même."},
+   {"i": 3, "text": "Elle est souvent la raison pour laquelle les choses arrivent à terme.",
+    "verse": {"ref": "Proverbes 31:28", "text": "« Ses fils se lèvent, et la disent heureuse ; son mari se lève, et lui donne des louanges. »"}}
+  ]},
+  {"id": "batir", "who": "ELLE", "title": "BÂTIR", "icon": "house", "sentences": [
+   {"i": 0, "text": "Bâtir."},
+   {"i": 1, "text": "La femme sage bâtit sa maison.",
+    "verse": {"ref": "Proverbes 14:1", "text": "« La femme sage bâtit sa maison, et la femme insensée la renverse de ses mains. »"}},
+   {"i": 3, "text": "Elle a ce pouvoir-là : bâtir, ou détruire."}
+  ]},
+  {"id": "respecter", "who": "ELLE", "title": "RESPECTER", "icon": "laurel", "sentences": [
+   {"i": 0, "text": "Respecter."},
+   {"i": 4, "text": "C'est la façon dont tu parles de lui quand il n'est pas là. Et ta manière de le contredire sans le démolir.",
+    "verse": {"ref": "Éphésiens 5:33", "text": "« Du reste, que chacun de vous aime sa femme comme lui-même, et que la femme respecte son mari. »"}}
+  ]},
+  {"id": "soumettre", "who": "ELLE", "title": "SE SOUMETTRE", "icon": "rings", "sentences": [
+   {"i": 0, "text": "Se soumettre."},
+   {"i": 1, "text": "Femmes, soyez soumises à vos maris, comme au Seigneur.",
+    "verse": {"ref": "Éphésiens 5:21-22", "text": "« Soumettez-vous les uns aux autres dans la crainte de Christ. Femmes, soyez soumises à vos maris, comme au Seigneur. »"}},
+   {"i": 5, "text": "Ce n'est pas un chèque en blanc. C'est une réponse à un homme qui t'aime."}
+  ]},
+  {"id": "fin", "who": "", "title": "", "icon": "scales", "sentences": [
+   {"i": 2, "text": "Elle n'est pas en dessous de lui. Elle est la raison pour laquelle il peut tenir debout."},
+   {"i": 3, "text": "Et lui, il doit l'aimer comme Christ a aimé l'Église.",
+    "verse": {"ref": "Éphésiens 5:25", "text": "« Maris, aimez vos femmes, comme Christ a aimé l'Église, et s'est livré lui-même pour elle. »"}}
+  ]}
+ ]
+}

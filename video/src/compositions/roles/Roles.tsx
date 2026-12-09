@@ -1,6 +1,7 @@
 import { loadFont } from "@remotion/fonts";
 import { AbsoluteFill, Audio, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { ROLE_SCENES } from "./RoleScenes";
+import shortTimeline from "./roles-short.timeline.json";
 import timeline from "./roles.timeline.json";
 
 /* "Ce que la Bible dit vraiment": the roles of husband and wife, each with
@@ -14,10 +15,11 @@ loadFont({ family: BOOK, url: staticFile("fonts/ebgaramond-italic-400.woff2"), w
 const SANS = "Inter, sans-serif";
 
 type Verse = { ref: string; text: string };
-type Sentence = { text: string; start: number; end: number; verse?: Verse };
+type Sentence = { text: string; start: number; end: number; verse?: Verse; i?: number };
 type Section = { id: string; who: string; title: string; icon: string; start: number; end: number; sentences: Sentence[] };
 export type RolesProps = { audioFile: string; durationSeconds: number; title: string; sections: Section[] };
 export const rolesDefaults = timeline as RolesProps;
+export const rolesShortDefaults = shortTimeline as RolesProps;
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const ease = (x: number) => x * x * (3 - 2 * x);
@@ -174,7 +176,7 @@ export const Roles: React.FC<RolesProps> = ({ audioFile, durationSeconds, title,
         }}
       >
         <svg viewBox="0 0 960 700" width={960} height={700}>
-          <Scene c={{ lt, fps, beat: (i: number) => (sec.sentences[i]?.start ?? sec.end) - sec.start }} />
+          <Scene c={{ lt, fps, beat: (i: number) => (sec.sentences.find((x, j) => (x.i ?? j) >= i)?.start ?? sec.end) - sec.start }} />
         </svg>
       </div>
 

@@ -67,7 +67,9 @@ def music(total, sections):
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
     root = os.path.dirname(here)
-    script = json.load(open(os.path.join(here, "roles_script.json")))
+    # ROLES_SCRIPT / ROLES_NAME let the same builder make the short version
+    name = os.environ.get("ROLES_NAME", "roles")
+    script = json.load(open(os.path.join(here, os.environ.get("ROLES_SCRIPT", "roles_script.json"))))
     sections, clips = [], []
     t = START
     with tempfile.TemporaryDirectory() as tmp:
@@ -84,6 +86,8 @@ def main():
                 item = {"text": s["text"], "start": round(t, 3), "end": round(t + len(clip) / SR, 3)}
                 if "verse" in s:
                     item["verse"] = s["verse"]
+                if "i" in s:
+                    item["i"] = s["i"]  # position in the full script, for the scene timing
                 out["sentences"].append(item)
                 t += len(clip) / SR + (TITLE_GAP if (j == 0 and sec["title"]) else GAP)
             sections.append(out)
@@ -112,11 +116,11 @@ def main():
     print(f"voice is {v_db - b_db:.1f} dB above the music while speaking")
     mix = voice + bgm
     mix /= np.max(np.abs(mix)) / 0.89
-    os.makedirs(os.path.join(root, "public", "roles"), exist_ok=True)
-    write_wav(os.path.join(root, "public", "roles", "mix.wav"), mix[: int(total * SR)])
+    os.makedirs(os.path.join(root, "public", name), exist_ok=True)
+    write_wav(os.path.join(root, "public", name, "mix.wav"), mix[: int(total * SR)])
     os.makedirs(os.path.join(root, "src", "compositions", "roles"), exist_ok=True)
-    tl = {"audioFile": "roles/mix.wav", "durationSeconds": round(total, 3), "title": script["title"], "sections": sections}
-    with open(os.path.join(root, "src", "compositions", "roles", "roles.timeline.json"), "w") as f:
+    tl = {"audioFile": f"{name}/mix.wav", "durationSeconds": round(total, 3), "title": script["title"], "sections": sections}
+    with open(os.path.join(root, "src", "compositions", "roles", f"{name}.timeline.json"), "w") as f:
         json.dump(tl, f, ensure_ascii=False, indent=1)
     for s in sections:
         print(f"{s['start']:6.1f}-{s['end']:6.1f} {s['id']}")
