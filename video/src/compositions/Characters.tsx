@@ -7,7 +7,8 @@ export type Pose =
   | "phone"
   | "read"
   | "point"
-  | "cheer";
+  | "cheer"
+  | "preach";
 
 export type Look = {
   skin: string;
@@ -77,7 +78,19 @@ export const Person: React.FC<{
   /** Mouth moves while true */
   talking?: boolean;
   mood?: "sad" | "neutral" | "happy";
-}> = ({ look, pose, height, offset = 0, tap = 0, talking = false, mood }) => {
+  /** Audio-driven mouth opening 0 → 1 (overrides `talking`) */
+  mouth?: number;
+}> = ({
+  look,
+  pose,
+  height,
+  offset = 0,
+  tap = 0,
+  talking: talkingProp = false,
+  mood,
+  mouth,
+}) => {
+  const talking = mouth !== undefined ? mouth > 0.04 : talkingProp;
   const f = useCurrentFrame() + offset;
 
   // Body motion
@@ -116,6 +129,10 @@ export const Person: React.FC<{
     case "point":
       ra = -125 + Math.sin(f / 10) * 5;
       break;
+    case "preach":
+      la = -18 + Math.sin(f / 23) * 4;
+      ra = -55 + Math.sin(f / 17) * 28 - (mouth ?? 0) * 25;
+      break;
     default:
       la = 8 + Math.sin(f / 15) * 3;
       ra = -8 - Math.sin(f / 15) * 3;
@@ -125,9 +142,12 @@ export const Person: React.FC<{
   const skinDark = darken(look.skin, 0.85);
   const happy = mood ? mood === "happy" : pose === "cheer" || pose === "wave";
   const sad = mood === "sad";
-  const mouthOpen = talking
-    ? Math.abs(Math.sin(f / 2.3)) * (0.5 + 0.5 * Math.abs(Math.sin(f / 7)))
-    : 0;
+  const mouthOpen =
+    mouth !== undefined
+      ? Math.min(1, mouth)
+      : talking
+        ? Math.abs(Math.sin(f / 2.3)) * (0.5 + 0.5 * Math.abs(Math.sin(f / 7)))
+        : 0;
 
   const arm = (x: number, angle: number) => (
     <g transform={`rotate(${angle} ${x} 140)`}>
