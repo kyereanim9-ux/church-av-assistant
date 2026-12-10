@@ -347,7 +347,7 @@ const Trone: React.FC<{ len: number }> = ({ len }) => {
       <Sky
         top="#0b0620"
         bottom="#1d1240"
-        glow="rgba(255,255,255,0.35)"
+        glow="rgba(255,255,255,0.55)"
         glowY={30}
       />
       <Rays color="#fff7ed" opacity={0.35} cx={540} cy={560} />
@@ -1097,20 +1097,30 @@ const Captions: React.FC<{ words: [string, number][] }> = ({ words }) => {
         textShadow: "0 4px 18px rgba(0,0,0,0.95), 0 0 6px rgba(0,0,0,0.9)",
       }}
     >
-      {words.slice(cs, ce).map(([w], k) => {
-        const i = cs + k;
-        const on = i <= wi;
-        return (
-          <span
-            key={i}
-            style={{
-              color: i === wi ? GOLD : on ? "white" : "rgba(255,255,255,0.35)",
-            }}
-          >
-            {w}{" "}
-          </span>
-        );
-      })}
+      <span
+        style={{
+          display: "inline-block",
+          padding: "16px 30px",
+          borderRadius: 30,
+          background: "rgba(12,10,24,0.58)",
+        }}
+      >
+        {words.slice(cs, ce).map(([w], k) => {
+          const i = cs + k;
+          const on = i <= wi;
+          return (
+            <span
+              key={i}
+              style={{
+                color:
+                  i === wi ? GOLD : on ? "white" : "rgba(255,255,255,0.55)",
+              }}
+            >
+              {w}{" "}
+            </span>
+          );
+        })}
+      </span>
     </div>
   );
 };
