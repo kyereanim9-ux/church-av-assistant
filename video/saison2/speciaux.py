@@ -36,8 +36,8 @@ EPISODES = [
   # ---------- « Je ne ressens plus rien » ----------
   {
     "num": 52, "title": "Pour ton couple", "header": hdr("LE CHOIX"), "verseLabel": VL,
-    "hook": "Elle lui a dit : «\u00a0Je ne ressens plus rien.\u00a0» Voici ce qu'il a fait.",
-    "coverLines": [["« JE NE RESSENS", "#fff", 80], ["PLUS RIEN. »", "#fff", 90], ["CE QU'IL A FAIT ENSUITE", "#f0a540", 64]],
+    "hook": "Dans la Bible, l'amour n'est pas un sentiment. Regarde.",
+    "coverLines": [["DANS LA BIBLE,", "#fff", 84], ["L'AMOUR N'EST PAS", "#fff", 80], ["UN SENTIMENT", "#f0a540", 96]],
     "cover": {"scene": "room", "night": True, "chars": [{"who": "M", "expr": "shocked", "look": 0.8}, {"who": "G", "expr": "sad", "look": -1}]},
     "shots": [
       {"scene": "room", "night": True, "chars": [{"who": "M", "expr": "shocked", "look": 0.8}, {"who": "G", "expr": "sad", "look": -1, "arms": "cross"}], "tension": True,
