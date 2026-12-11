@@ -66,7 +66,7 @@ EPISODES = [
     "cover": {"scene": "room", "night": True, "chars": [{"who": "M", "expr": "angry", "look": 0.8, "arms": "gesture"}, {"who": "G", "expr": "cold", "look": -1, "arms": "cross"}]},
     "shots": [
       {"scene": "room", "night": True, "label": "23 h", "chars": [{"who": "M", "expr": "angry", "look": 0.8, "arms": "gesture"}, {"who": "G", "expr": "cold", "look": -1, "arms": "cross"}], "tension": True,
-       "lines": [{"who": M, "text": "Tu exagères toujours !"}, {"who": G, "text": "Laisse. Je vais me coucher."}], "post": 0.6, "nosplit": True},
+       "lines": [{"who": M, "text": "Tu exagères toujours !"}, {"who": G, "text": "Laisse tomber. Je vais me coucher."}], "post": 0.6, "nosplit": True},
       {"scene": "black", "min": 2.6,
        "lines": [{"who": N, "text": "La Bible dit : que le soleil ne se couche pas sur votre colère."}], "post": 0.3, "stampEnd": "Éphésiens 4:26"},
       {"scene": "black",
