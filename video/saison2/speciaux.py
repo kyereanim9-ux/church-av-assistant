@@ -105,4 +105,27 @@ EPISODES = [
        "say": "Envoie-la à ton conjoint. Et écris : je crois."},
     ],
   },
+  # ---------- Genèse 3:12 : la première dispute ----------
+  {
+    "num": 55, "title": "Pour ton couple", "header": hdr("LA 1re DISPUTE"), "verseLabel": VL,
+    "hook": "La première dispute de couple de l'histoire ? Elle est dans la Bible.",
+    "coverLines": [["LA 1re DISPUTE", "#fff", 90], ["DE COUPLE ?", "#fff", 90], ["ELLE EST DANS LA BIBLE", "#f0a540", 62]],
+    "cover": {"scene": "room", "night": True, "chars": [{"who": "M", "expr": "angry", "look": 0.8, "arms": "gesture"}, {"who": "G", "expr": "angry", "look": -0.8, "arms": "cross"}]},
+    "shots": [
+      {"scene": "room", "night": True, "chars": [{"who": "M", "expr": "angry", "look": 0.8, "arms": "gesture"}, {"who": "G", "expr": "angry", "look": -0.8, "arms": "cross"}], "tension": True,
+       "lines": [{"who": M, "text": "C'est toi qui as oublié de payer !"}, {"who": G, "text": "Non, c'est toi qui m'as dit d'attendre !"}], "post": 0.5, "nosplit": True},
+      {"scene": "black", "min": 2.6,
+       "lines": [{"who": N, "text": "Dieu demande à Adam : qu'as-tu fait ?"}, {"who": N, "text": "Et Adam répond : c'est la femme que tu m'as donnée."}], "post": 1.3, "stampEnd": "Genèse 3:12"},
+      {"scene": "black",
+       "lines": [{"who": N, "text": "Et Ève accuse le serpent."}, {"who": N, "text": "Le premier réflexe du couple ? Accuser l'autre."}], "post": 0.5},
+      {"scene": "room", "night": True, "chars": [{"who": "M", "expr": "cold", "look": -1, "prop": "phone"}, {"who": "G", "expr": "sad", "look": 1, "arms": "cross"}],
+       "lines": [{"who": N, "text": "Depuis, rien n'a changé. Quand on accuse, il y a un gagnant… et un couple qui perd."}], "post": 0.4},
+      {"scene": "room", "night": True, "chars": [{"who": "M", "expr": "soft", "look": 0.8, "pose": "stand", "arms": "gesture"}, {"who": "G", "expr": "worried", "look": -0.6}],
+       "lines": [{"who": M, "text": "Attends. Ce n'est pas toi contre moi."}, {"who": G, "text": "C'est nous… contre le problème."}], "post": 0.4, "nosplit": True},
+      {"scene": "room", "warm": True, "chars": [{"who": "M", "expr": "soft", "pose": "stand", "arms": "hug", "hugDir": 1}, {"who": "G", "expr": "soft", "pose": "stand", "arms": "hug", "hugDir": -1}],
+       "lines": [{"who": G, "text": "Pardon. Moi aussi, j'ai ma part."}], "post": 1.4, "stampEnd": "Du « tu » au « nous »."},
+      {"scene": "end", "q": "Qui accuse le plus vite\nchez vous ?", "c": "Écris TOI ou MOI", "next": "Envoie-la à ton conjoint",
+       "say": "Qui accuse le plus vite chez vous ? Écris toi, ou moi, en commentaire."},
+    ],
+  },
 ]
