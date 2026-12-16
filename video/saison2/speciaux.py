@@ -155,4 +155,27 @@ EPISODES = [
        "say": "Ne compare pas. Remercie. Écris merci."},
     ],
   },
+  # ---------- Psaume 103:14 : humaine ----------
+  {
+    "num": 57, "title": "Pour ton couple", "header": hdr("POUSSIÈRE"), "verseLabel": VL,
+    "hook": "Dans la Bible, Dieu se souvient d'une chose sur toi… que toi, tu oublies.",
+    "coverLines": [["DIEU SE SOUVIENT", "#fff", 84], ["D'UNE CHOSE SUR TOI", "#fff", 76], ["QUE TU OUBLIES", "#f0a540", 88]],
+    "cover": {"scene": "room", "night": True, "chars": [{"who": "M", "expr": "worried", "look": 0.8}, {"who": "G", "expr": "cry", "arms": "face"}]},
+    "shots": [
+      {"scene": "room", "night": True, "chars": [{"who": "M", "expr": "worried", "look": 0.8}, {"who": "G", "expr": "cry", "arms": "face"}], "tension": True,
+       "lines": [{"who": G, "text": "Je suis fatiguée. Je rate tout. Le travail, la maison… nous."}], "post": 0.5},
+      {"scene": "room", "night": True, "chars": [{"who": "M", "expr": "soft", "look": 0.8, "arms": "gesture"}, {"who": "G", "expr": "sad", "look": -0.6}],
+       "lines": [{"who": M, "text": "Tout ? Qui t'a dit que tu devais tout réussir ?"}], "post": 0.4},
+      {"scene": "black",
+       "lines": [{"who": N, "text": "On se juge souvent plus durement que Dieu ne nous juge."}], "post": 0.4},
+      {"scene": "black", "min": 2.6,
+       "lines": [{"who": N, "text": "La Bible dit : il sait de quoi nous sommes faits."}, {"who": N, "text": "Il se souvient que nous sommes poussière."}], "post": 1.3, "stampEnd": "Psaume 103:14"},
+      {"scene": "room", "night": True, "chars": [{"who": "M", "expr": "soft", "look": 0.8, "pose": "stand", "arms": "gesture"}, {"who": "G", "expr": "worried", "look": -0.6}],
+       "lines": [{"who": G, "text": "Et si je déçois tout le monde ?"}, {"who": M, "text": "Alors tu demandes pardon. Tu te relèves. Et on continue."}], "post": 0.4, "nosplit": True},
+      {"scene": "room", "warm": True, "chars": [{"who": "M", "expr": "soft", "pose": "stand", "arms": "hug", "hugDir": 1}, {"who": "G", "expr": "cry", "pose": "stand", "arms": "hug", "hugDir": -1}],
+       "lines": [{"who": M, "text": "Tu n'as pas besoin d'être parfaite pour être aimée."}], "post": 1.4, "stampEnd": "Humaine. Et aimée."},
+      {"scene": "end", "q": "Envoie-la à quelqu'un\nqui est fatigué.", "c": "Et écris AMEN si tu le reçois", "next": "Abonne-toi pour ton couple",
+       "say": "Envoie-la à quelqu'un qui est fatigué. Sans rien dire."},
+    ],
+  },
 ]
