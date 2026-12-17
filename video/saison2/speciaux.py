@@ -178,4 +178,27 @@ EPISODES = [
        "say": "Envoie-la à quelqu'un qui est fatigué. Sans rien dire."},
     ],
   },
+  # ---------- Marc 1:11 : désirée, pas utile ----------
+  {
+    "num": 58, "title": "Pour ton couple", "header": hdr("DÉSIRÉE"), "verseLabel": VL,
+    "hook": "Dieu a dit « je t'aime » à Jésus… avant son premier miracle.",
+    "coverLines": [["DIEU A DIT", "#fff", 90], ["« JE T'AIME »", "#f0a540", 96], ["AVANT LE 1er MIRACLE", "#fff", 70]],
+    "cover": {"scene": "room", "night": True, "chars": [{"who": "M", "expr": "soft", "look": 0.8}, {"who": "G", "expr": "sad", "look": -0.6}]},
+    "shots": [
+      {"scene": "room", "night": True, "chars": [{"who": "M", "expr": "soft", "look": 0.8}, {"who": "G", "expr": "sad", "look": -0.6}],
+       "lines": [{"who": M, "text": "Comment veux-tu être aimée ?"}, {"who": G, "text": "Je veux me sentir désirée… pas seulement utile."}], "post": 0.6, "nosplit": True},
+      {"scene": "room", "night": True, "chars": [{"who": "G", "expr": "sad", "arms": "face"}],
+       "lines": [{"who": N, "text": "Petite, elle a appris à mériter sa place. Alors elle fait tout… et personne ne lui demande comment elle va."}], "post": 0.4},
+      {"scene": "black", "min": 2.4,
+       "lines": [{"who": N, "text": "Utile, c'est quand on pense à toi parce qu'on a besoin de toi."}, {"who": N, "text": "Désirée, c'est quand on pense à toi… pour rien."}], "post": 0.5},
+      {"scene": "black", "min": 2.6,
+       "lines": [{"who": N, "text": "Dans la Bible, Dieu dit à Jésus : tu es mon Fils bien-aimé."}, {"who": N, "text": "Avant même son premier miracle."}], "post": 1.3, "stampEnd": "Marc 1:11"},
+      {"scene": "room", "warm": True, "chars": [{"who": "M", "expr": "soft", "look": 0.8, "pose": "stand", "arms": "gesture"}, {"who": "G", "expr": "cry", "look": -0.6}],
+       "lines": [{"who": M, "text": "Je pense à toi. Pour rien. Tu n'as pas à me mériter."}], "post": 0.4, "nosplit": True},
+      {"scene": "room", "warm": True, "chars": [{"who": "M", "expr": "soft", "pose": "stand", "arms": "hug", "hugDir": 1}, {"who": "G", "expr": "cry", "pose": "stand", "arms": "hug", "hugDir": -1}],
+       "lines": [{"who": G, "text": "Ma tête le sait. Mon cœur apprend encore."}], "post": 1.4, "stampEnd": "Aimée. Pas méritée."},
+      {"scene": "end", "q": "Envoie-la à ton conjoint.\nJuste pour rien.", "c": "Et écris AIMÉ(E) si tu le reçois", "next": "Abonne-toi pour ton couple",
+       "say": "Envoie-la à ton conjoint. Juste pour rien."},
+    ],
+  },
 ]
