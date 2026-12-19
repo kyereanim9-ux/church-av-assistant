@@ -421,7 +421,7 @@ EPISODES = [
        "say": "Envoie-la à la personne que tu choisis. Même les mauvais jours."},
     ],
   },
-  # ---------- Poème « Oui, j'avais tort » (texte de Njana Njan, traduit) + Matthieu 18:15 ----------
+  # ---------- Poème « Oui, j'avais tort » (poème traduit) + Matthieu 18:15 ----------
   {
     "num": 67, "title": "Pour ton couple", "header": hdr("J'AVAIS TORT"), "verseLabel": VL,
     "hook": "Oui, j'avais tort. Mais on n'aurait pas pu en parler\u00a0?",
@@ -450,7 +450,7 @@ EPISODES = [
        "lines": [{"who": M, "text": "Je ne savais juste pas qu'un jour, tu préférerais me perdre… plutôt que de traverser ça avec moi."}], "post": 0.6},
       {"scene": "black", "min": 2.2,
        "lines": [{"who": M, "text": "Oui, j'avais tort."}], "post": 0.6},
-      {"scene": "room", "bg": "rain", "label": "Texte : Njana Njan", "chars": [{"who": "M", "expr": "cry", "pose": "stand", "arms": "face"}],
+      {"scene": "room", "bg": "rain", "chars": [{"who": "M", "expr": "cry", "pose": "stand", "arms": "face"}],
        "lines": [{"who": M, "text": "Mais mon Dieu… comme j'aurais voulu qu'on se parle."}], "post": 1.5, "stampEnd": "J'aurais voulu qu'on se parle."},
       {"scene": "black", "min": 2.8,
        "lines": [{"who": N, "text": "La Bible dit : si ton frère a péché, va lui parler, seul à seul. S'il t'écoute… tu as gagné ton frère."}], "post": 1.3, "stampEnd": "Matthieu 18:15"},
