@@ -216,7 +216,7 @@ function character(c,x,y,sc,shot,lt,t,uid){
   s += `<path d="M-205,45 C-205,-8 -120,-22 -55,-26 L55,-26 C120,-22 205,-8 205,45 L222,400 L-222,400 Z" fill="${sweater}"/>`;
   s += `<path d="M-60,-24 Q0,30 60,-24" stroke="${collar}" stroke-width="18" fill="none" stroke-linecap="round"/>`;
   const hands = c.hands!=='join' && c.hands!=='none';
-  const arms = c.arms || (pose==='stand' && c.hands!=='join' ? 'down' : null);
+  const arms = c.arms || (c.prop==='umbrella' ? 'umb' : (pose==='stand' && c.hands!=='join' ? 'down' : null));
   const SL = (d)=>`<path d="${d}" stroke="${sleeve}" stroke-width="92" fill="none" stroke-linecap="round"/>`;
   const HAND = (x,y,r=0,c2=SKIN)=>`<ellipse cx="${x}" cy="${y}" rx="44" ry="34" fill="${c2}" transform="rotate(${r},${x},${y})"/>`;
   if(arms==='down'){
@@ -234,6 +234,8 @@ function character(c,x,y,sc,shot,lt,t,uid){
   } else if(arms==='hug'){
     const d = c.hugDir||1;
     s += SL(`M${-178*d},70 C${-120*d},170 ${120*d},190 ${270*d},150`) + SL(`M${178*d},70 C${220*d},120 ${260*d},90 ${300*d},40`) + HAND(290*d,150,0) + HAND(315*d,40,0,SKIN_D);
+  } else if(arms==='umb'){
+    s += SL('M-178,70 C-215,180 -215,300 -205,385') + HAND(-205,410,80) + SL('M178,70 C250,40 230,-50 165,-62') + HAND(162,-66,-20,SKIN_D);
   } else if(arms==='face'){
     s += SL('M-178,70 C-240,-10 -170,-110 -75,-160') + SL('M178,70 C240,-10 170,-110 75,-160');
   }
@@ -302,7 +304,30 @@ function character(c,x,y,sc,shot,lt,t,uid){
     s += `<path d="M178,70 C230,0 190,-90 130,-150" stroke="${sleeve}" stroke-width="80" fill="none" stroke-linecap="round"/>`;
     s += `<rect x="96" y="-250" width="40" height="96" rx="10" fill="#0d0d10" transform="rotate(12,116,-200)"/><ellipse cx="122" cy="-160" rx="34" ry="42" fill="${SKIN}"/>`;
   }
-  s += `</g></g></g>`;
+  s += `</g>`;
+  if(c.prop==='umbrellaClosed'){
+    s += `<path d="M205,410 L222,790" stroke="#111216" stroke-width="10"/><path d="M196,470 Q214,620 222,790 Q232,620 236,470 Z" fill="#15161c"/>
+          <path d="M205,410 Q200,372 172,376" stroke="#7a4a2a" stroke-width="13" fill="none" stroke-linecap="round"/>`;
+  }
+  if(c.prop==='umbrella'){
+    const ko = c.umbOpen!==undefined ? ease((lt-c.umbOpen)/0.5) : 1;
+    const base = -17, tgt = c.umbTilt!==undefined ? c.umbTilt : base;
+    const tl = base + (tgt-base) * (c.tiltAt!==undefined ? ease((lt-c.tiltAt)/0.9) : 1);
+    const hx=162, hy=-66, top=-520;
+    s += `<g transform="rotate(${tl},${hx},${hy})">`;
+    s += `<path d="M${hx},${hy+20} L${hx},${top-40}" stroke="#2b2c33" stroke-width="10"/>`;
+    s += `<g transform="translate(${hx},${top}) scale(${0.12+0.88*ko},1)">`;
+    let sc=''; for(let i=6;i>0;i--){ const x1=-380+i*126.6; sc+=` Q${x1-63},-38 ${x1-126.6},0`; }
+    s += `<path d="M-380,0 C-360,-250 360,-250 380,0${sc} Z" fill="#17181f"/>`;
+    s += `<path d="M-300,-70 C-220,-190 -60,-215 40,-205" stroke="#4a4c5a" stroke-width="10" fill="none" opacity=".55"/>`;
+    for(const xr of [-253,-127,0,127,253]) s += `<path d="M0,-205 Q${xr*0.7},-140 ${xr},-6" stroke="#0c0c10" stroke-width="5" fill="none" opacity=".7"/>`;
+    s += `<rect x="-8" y="-232" width="16" height="34" rx="6" fill="#9aa0aa"/>`;
+    if(ko>0.9) for(let i=0;i<7;i++){ const ex=-380+i*126.6, k2=((tt*1.3+i*0.37)%1); s += `<ellipse cx="${ex}" cy="${8+k2*160}" rx="5" ry="9" fill="#d8e2f5" opacity="${0.85-k2*0.8}"/>`; }
+    s += `</g>`;
+    s += `<path d="M${hx},${hy+20} L${hx},${hy+70} Q${hx},${hy+110} ${hx-34},${hy+104}" stroke="#7a4a2a" stroke-width="14" fill="none" stroke-linecap="round"/>`;
+    s += `</g>`;
+  }
+  s += `</g></g>`;
   if(c.prop==='phone' && shot.glow!==false){
     s += `<ellipse cx="${x}" cy="${y-170*sc}" rx="${160*sc}" ry="${190*sc}" fill="url(#pglow)" style="mix-blend-mode:screen" opacity="${0.75+0.1*Math.sin(t*3)}"/>`;
   }
@@ -326,10 +351,11 @@ function roomScene(shot,lt,t){
   let s = shot.bg==='sunset' ? sunsetBg(shot,t) : shot.bg==='rain' ? rainBg(shot,t) : room(shot,t);
   const join = chars.some(c=>c.hands==='join');
   let pos;
-  if(chars.length===1) pos=[[540,1085,1.0]];
+  if(chars.length===1) pos=[[540,1085, chars[0].prop==='umbrella' ? 0.82 : 1.0]];
   else pos = join ? [[335,1120,0.78],[745,1120,0.78]] : [[300,1120,0.78],[780,1120,0.78]];
   const hug = chars.length===2 && chars.some(c=>c.arms==='hug');
   if(hug) pos = [[455,1120,0.8],[625,1120,0.8]];
+  if(shot.close && chars.length===2) pos = [[380,1120,0.78],[700,1120,0.78]];
   pos = pos.map(([x,y,sc],i)=>{
     const c = chars[i]; let yy = y;
     if((c.pose||'sit')==='stand') yy = 1610 - 805*sc;
@@ -344,6 +370,25 @@ function roomScene(shot,lt,t){
     if(c.suitcase) suit = chars.length===1 ? suitcase(870,1480,1.0) : suitcase(540,1600,0.85);
   });
   if(join) s += joinedHands(pos[0][0],pos[1][0],pos[0][1]+300*0.78,t);
+  if(shot.car!==undefined){
+    const cx = -760 + (lt-shot.car)*1500;
+    if(cx>-760 && cx<1900){
+      s += `<g transform="translate(${cx},1560)"><ellipse cx="0" cy="150" rx="360" ry="26" fill="#000" opacity=".35"/>
+        <path d="M-330,120 L-330,20 Q-320,-20 -260,-30 L-170,-40 Q-120,-130 -30,-135 L130,-135 Q210,-130 250,-50 L320,-30 Q345,-20 345,30 L345,120 Z" fill="#26232e"/>
+        <path d="M-110,-45 Q-80,-115 -20,-118 L60,-118 L60,-45 Z M80,-118 L130,-118 Q190,-112 220,-45 L80,-45 Z" fill="#5d6f8a" opacity=".55"/>
+        <circle cx="-200" cy="125" r="56" fill="#0e0d12"/><circle cx="200" cy="125" r="56" fill="#0e0d12"/>
+        <ellipse cx="335" cy="10" rx="18" ry="14" fill="#fff3c8"/><polygon points="345,0 760,-60 760,90 345,24" fill="#fff3c8" opacity=".12"/></g>`;
+      const sp = lt-shot.car-0.8;
+      if(sp>0 && sp<0.8) for(let i=0;i<26;i++){ const a=-0.3-i*0.1, v=420+(i*53)%300, k=sp;
+        s += `<circle cx="${cx-260+Math.cos(a)*v*k*-0.6}" cy="${1690-(Math.sin(-a)*v*k)+900*k*k}" r="${7+(i%3)*3}" fill="#bcd0ea" opacity="${0.85-k}"/>`; }
+    }
+  }
+  if(shot.doorAt!==undefined){
+    const kd = ease((lt-shot.doorAt)/0.8);
+    s += `<circle cx="-80" cy="1150" r="${700+200*kd}" fill="url(#lamp)" opacity="${0.95*kd}" style="mix-blend-mode:screen"/>
+          <rect width="1080" height="1920" fill="#ffb347" opacity="${0.13*kd}" style="mix-blend-mode:soft-light"/>
+          <polygon points="0,900 0,1920 900,1920" fill="#ffd58a" opacity="${0.12*kd}"/>`;
+  }
   s += suit;
   if(shot.table){
     s += `<ellipse cx="540" cy="1395" rx="560" ry="70" fill="#3a2418"/><rect x="-20" y="1395" width="1120" height="160" fill="#2e1c13"/>
