@@ -5,6 +5,7 @@ import {
   announcementDefaults,
 } from "./compositions/Announcement";
 import { Lyrics, lyricsDefaults } from "./compositions/Lyrics";
+import { Poids, poidsDefaults } from "./compositions/Poids";
 import { Discours, discoursDefaults } from "./compositions/Discours";
 import {
   NouveauDepart,
@@ -119,6 +120,18 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         defaultProps={discoursDefaults}
+        calculateMetadata={({ props }) => ({
+          durationInFrames: props.data.durationInFrames,
+        })}
+      />
+      <Composition
+        id="Poids"
+        component={Poids}
+        durationInFrames={60}
+        fps={FPS}
+        width={1080}
+        height={1920}
+        defaultProps={poidsDefaults}
         calculateMetadata={({ props }) => ({
           durationInFrames: props.data.durationInFrames,
         })}
