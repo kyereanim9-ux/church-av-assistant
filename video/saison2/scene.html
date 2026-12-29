@@ -158,7 +158,7 @@ function ropeScene(shot,lt,t){
 }
 function overlayTone(o,t){
   let s='';
-  if(o.night) s+=`<rect width="1080" height="1920" fill="#0a1430" opacity=".38"/>`;
+  if(o.night) s+=`<rect width="1080" height="1920" fill="#0a1430" opacity="${o.nightO||0.38}"/>`;
   if(o.warm) s+=`<rect width="1080" height="1920" fill="#ff9a3c" opacity="${0.07+0.02*flick(t)}"/>`;
   s+=`<rect width="1080" height="1920" fill="url(#vig)"/>`;
   return s;
@@ -205,7 +205,7 @@ function character(c,x,y,sc,shot,lt,t,uid){
   s += `<rect x="-265" y="-340" width="530" height="760" rx="95" fill="#4b2a2c"/><rect x="-235" y="-310" width="470" height="700" rx="80" fill="#57302f"/>
         <rect x="-300" y="70" width="120" height="360" rx="55" fill="#43252a"/><rect x="180" y="70" width="120" height="360" rx="55" fill="#43252a"/>`;
   } else {
-    const walking = c.enter && lt < 1.0;
+    const walking = (c.enter && lt < 1.0) || (c.leave!==undefined && lt>c.leave && lt<c.leave+1.6);
     const sw = walking ? Math.sin(lt*14)*14 : 0;
     const pant = isG ? '#3b3f52' : isP ? '#3a3330' : '#2a2f3d';
     s += `<g transform="rotate(${sw},-70,390)"><rect x="-150" y="360" width="125" height="440" rx="40" fill="${pant}"/><ellipse cx="-90" cy="805" rx="78" ry="30" fill="#141414"/></g>
@@ -353,6 +353,8 @@ function roomScene(shot,lt,t){
   let pos;
   if(chars.length===1) pos=[[540,1085, chars[0].prop==='umbrella' ? 0.82 : 1.0]];
   else pos = join ? [[335,1120,0.78],[745,1120,0.78]] : [[300,1120,0.78],[780,1120,0.78]];
+  if(shot.emptyChair){ if(chars.length===1) pos=[[300,1120,0.78]];
+    s += `<g transform="translate(780,1120) scale(.78)"><rect x="-265" y="-340" width="530" height="760" rx="95" fill="#4b2a2c"/><rect x="-235" y="-310" width="470" height="700" rx="80" fill="#57302f"/><rect x="-190" y="-265" width="380" height="420" rx="60" fill="#643836" opacity=".6"/><rect x="-300" y="70" width="120" height="360" rx="55" fill="#43252a"/><rect x="180" y="70" width="120" height="360" rx="55" fill="#43252a"/></g>`; }
   const hug = chars.length===2 && chars.some(c=>c.arms==='hug');
   if(hug) pos = [[455,1120,0.8],[625,1120,0.8]];
   if(shot.close && chars.length===2) pos = [[380,1120,0.78],[700,1120,0.78]];
@@ -361,6 +363,7 @@ function roomScene(shot,lt,t){
     if((c.pose||'sit')==='stand') yy = 1610 - 805*sc;
     let xx = x;
     if(c.enter){ const k = ease(lt/1.0); xx += (c.enter==='left'?-1:1)*(1-k)*820; yy += c.enter ? -Math.abs(Math.sin(lt*7))*10*(1-k) : 0; }
+    if(c.leave!==undefined){ const k = ease((lt-c.leave)/1.6); xx += k*760; yy += -Math.abs(Math.sin(lt*7))*10*(k>0&&k<1?1:0); }
     return [xx,yy,sc];
   });
   let suit='';
@@ -369,7 +372,7 @@ function roomScene(shot,lt,t){
     s += character(c,x,y,sc,shot,lt,t,UIDP+'c'+i);
     if(c.suitcase) suit = chars.length===1 ? suitcase(870,1480,1.0) : suitcase(540,1600,0.85);
   });
-  if(join) s += joinedHands(pos[0][0],pos[1][0],pos[0][1]+300*0.78,t);
+  if(join && typeof shot.table!=='string') s += joinedHands(pos[0][0],pos[1][0],pos[0][1]+300*0.78,t);
   if(shot.car!==undefined){
     const cx = -760 + (lt-shot.car)*1500;
     if(cx>-760 && cx<1900){
@@ -390,7 +393,8 @@ function roomScene(shot,lt,t){
           <polygon points="0,900 0,1920 900,1920" fill="#ffd58a" opacity="${0.12*kd}"/>`;
   }
   s += suit;
-  if(shot.table){
+  if(typeof shot.table==='string'){ s += dinner(shot.table,t); if(join) s += joinedHands(pos[0][0],pos[1][0],1350,t); }
+  else if(shot.table){
     s += `<ellipse cx="540" cy="1395" rx="560" ry="70" fill="#3a2418"/><rect x="-20" y="1395" width="1120" height="160" fill="#2e1c13"/>
           <rect x="-20" y="1395" width="1120" height="40" fill="#f1e7d4" opacity=".9"/>
           <ellipse cx="300" cy="1385" rx="110" ry="26" fill="#f7f3ea"/><ellipse cx="300" cy="1383" rx="70" ry="15" fill="#c98a4a"/>
@@ -398,7 +402,29 @@ function roomScene(shot,lt,t){
           <rect x="410" y="1300" width="22" height="80" rx="8" fill="#cfe7f5" opacity=".55"/><rect x="650" y="1300" width="22" height="80" rx="8" fill="#cfe7f5" opacity=".55"/>`;
     s += candle(540,1350,0.55,t);
   }
-  if(!shot.bg) s += candle(960,1745,0.9,t);
+  if(!shot.bg && !shot.table) s += candle(960,1745,0.9,t);
+  return s;
+}
+
+/* ---------- Table : grand repas pour deux / pain et thé ---------- */
+function steam(x,y,t,n=2){ let s=''; for(let i=0;i<n;i++){ const k=((t*0.32+i/n+x*0.001)%1); const px=x+(i-(n-1)/2)*22;
+  s+=`<path d="M${px},${y-k*70} q14,-18 0,-36 q-14,-18 0,-36" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity="${0.26*Math.sin(Math.PI*k)}"/>`; } return s; }
+function dinner(kind,t){
+  let s = `<ellipse cx="540" cy="1400" rx="640" ry="64" fill="#f1e7d4"/><rect x="-100" y="1400" width="1280" height="70" fill="#f1e7d4"/><path d="M-100,1470 ${Array.from({length:16},(_,i)=>`q40,34 80,0`).join(' ')} L1180,1400 L-100,1400 Z" fill="#e3d5bb"/><rect x="-100" y="1486" width="1280" height="500" fill="#2e1c13"/><rect x="-100" y="1486" width="1280" height="26" fill="#1f120c" opacity=".7"/>`;
+  if(kind==='repas'){
+    const plate=(x)=>`<g transform="translate(${x},1408)"><ellipse cx="0" cy="14" rx="150" ry="30" fill="#000" opacity=".18"/><ellipse cx="0" cy="0" rx="148" ry="36" fill="#fbf8f1"/><ellipse cx="0" cy="-3" rx="112" ry="25" fill="#e9e1d0"/>
+      <path d="M-98,-6 C-90,-62 -20,-70 -4,-8 Z" fill="#fff6df"/><path d="M-80,-22 l8,-6 M-60,-38 l9,-4 M-40,-30 l8,-6 M-28,-44 l8,-3" stroke="#e2cf9f" stroke-width="5" stroke-linecap="round"/>
+      <path d="M-14,-6 C-18,-66 58,-84 76,-40 C82,-18 60,-4 40,-2 Z" fill="#a95a26"/><path d="M4,-34 C16,-58 44,-62 58,-46" stroke="#d98a45" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M70,-38 L104,-62" stroke="#f3e6cd" stroke-width="13" stroke-linecap="round"/><circle cx="106" cy="-66" r="10" fill="#f3e6cd"/>
+      <circle cx="66" cy="-8" r="13" fill="#4f8a4a"/><circle cx="86" cy="-6" r="12" fill="#5f9c56"/><circle cx="50" cy="-2" r="10" fill="#d9542f"/></g>`+steam(x-30,1335,t);
+    s += plate(270)+plate(810);
+    s += `<g transform="translate(540,1392)"><ellipse cx="0" cy="22" rx="86" ry="18" fill="#000" opacity=".18"/><path d="M-78,-38 L78,-38 L66,22 Q0,36 -66,22 Z" fill="#8c3b2e"/><ellipse cx="0" cy="-38" rx="80" ry="17" fill="#6d2a20"/><ellipse cx="0" cy="-40" rx="66" ry="12" fill="#d4762f"/></g>`+steam(540,1335,t);
+    for(const x of [440,640]) s += `<g transform="translate(${x},1398)"><path d="M-22,-92 L22,-92 L16,-6 L-16,-6 Z" fill="#cfe7f5" opacity=".5"/><path d="M-19,-60 L19,-60 L16,-6 L-16,-6 Z" fill="#e8b04a" opacity=".55"/></g>`;
+  } else {
+    if(kind!=='mains') s += `<g transform="translate(540,1408)"><ellipse cx="0" cy="16" rx="150" ry="22" fill="#000" opacity=".18"/><rect x="-150" y="-14" width="300" height="30" rx="15" fill="#9a6236"/><path d="M-118,-12 C-126,-78 -60,-84 0,-82 C60,-84 126,-78 118,-12 Z" fill="#c8843f"/><path d="M-70,-72 l26,40 M-14,-78 l26,42 M42,-76 l24,38" stroke="#f0c98a" stroke-width="10" stroke-linecap="round"/></g>`;
+    const mug=(x,f)=>`<g transform="translate(${x},1404)"><ellipse cx="0" cy="14" rx="62" ry="13" fill="#000" opacity=".18"/><path d="M${44*f},-58 q${44*f},4 ${36*f},34 q${-6*f},20 ${-40*f},16" stroke="#4d7a8c" stroke-width="13" fill="none"/><path d="M-48,-76 L48,-76 L42,6 Q0,20 -42,6 Z" fill="#5b8ea3"/><ellipse cx="0" cy="-76" rx="48" ry="12" fill="#456f80"/><ellipse cx="0" cy="-76" rx="39" ry="8" fill="#a5581f"/></g>`+steam(x,1318,t);
+    s += mug(250,-1)+mug(830,1);
+    for(const [x,a] of [[110,-4],[970,4]]) s += `<g transform="translate(${x},1424) rotate(${a})"><rect x="-62" y="-13" width="124" height="26" rx="12" fill="#15151a"/><rect x="-56" y="-13" width="112" height="9" rx="4" fill="#3a3a44"/><circle cx="-42" cy="-8" r="4" fill="#0a0a0c"/></g>`;
+  }
   return s;
 }
 
@@ -564,6 +590,7 @@ function sceneSvg(shot, lt, t){
   if(sc==='room'){
     const f = camFocus(shot, lt);
     const z = 1+0.045*lt/shot.dur + f.z + (shot.tension ? 0.08*lt/shot.dur : 0);
+    if(shot.focus){ const k=ease(lt/(shot.focus.d||1.8)), q=1+(shot.focus.z-1)*k; svg += `<g transform="translate(540,1050) scale(${q}) translate(${-540-(shot.focus.x-540)*k},${-1050-(shot.focus.y-1050)*k})">${roomScene(shot,lt,t)}</g>`+overlayTone(shot,t); return svg; }
     let sh=0, sy=0;
     if(shot.shake && shot.lines.some(l=>lt>=l.start&&lt<=l.end+0.15)){ sh=Math.sin(t*61)*shot.shake; sy=Math.cos(t*47)*shot.shake; }
     svg += `<g transform="translate(${540+sh},${1050+sy}) scale(${z}) translate(${-540-f.x},${-f.cy})">${roomScene(shot,lt,t)}</g>`+overlayTone(shot,t);

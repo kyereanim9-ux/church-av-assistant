@@ -29,22 +29,24 @@ def dur(path):
 
 async def _say(text, v, r, p, out):
     """Synthèse + minutage de chaque mot (WordBoundary), pour les sous-titres mot à mot."""
-    for attempt in range(4):
+    for attempt in range(8):
         try:
             audio, words = bytearray(), []
-            async for c in edge_tts.Communicate(text, v, rate=r, pitch=p, boundary="WordBoundary").stream():
-                if c["type"] == "audio":
-                    audio += c["data"]
-                elif c["type"] == "WordBoundary":
-                    words.append({"w": c["text"], "s": c["offset"] / 1e7, "e": (c["offset"] + c["duration"]) / 1e7})
+            async def lire():
+                async for c in edge_tts.Communicate(text, v, rate=r, pitch=p, boundary="WordBoundary").stream():
+                    if c["type"] == "audio":
+                        audio.extend(c["data"])
+                    elif c["type"] == "WordBoundary":
+                        words.append({"w": c["text"], "s": c["offset"] / 1e7, "e": (c["offset"] + c["duration"]) / 1e7})
+            await asyncio.wait_for(lire(), 8)  # la connexion se fige parfois
             if not audio:
                 raise RuntimeError("audio vide")
             open(out, "wb").write(audio)
             return words
         except Exception:
-            if attempt == 3:
+            if attempt == 7:
                 raise
-            await asyncio.sleep(2 + 2 * attempt)
+            await asyncio.sleep(1)
 
 def tts(who, text):
     v, r, p = VOICE[who]
@@ -131,6 +133,7 @@ def sfx(name):
     return path
 
 def build(ep):
+    VOICE.update(ep.get("voices", {}))
     clips = []   # (path, start, volume)
     shots = []
     t = 0.0
@@ -143,7 +146,7 @@ def build(ep):
         if sc == "verse":
             cur = 0.4
             if sh.get("intro"):
-                p, d = tts("N", sh["intro"]); lines_out.append({"who": "N", "text": sh["intro"], "start": cur, "end": cur + d, "role": "intro"})
+                p, d = tts("N", sh.get("introSay", sh["intro"])); lines_out.append({"who": "N", "text": sh["intro"], "start": cur, "end": cur + d, "role": "intro"})
                 clips.append((p, t + cur, 1.0)); cur += d + 0.7
             p, d = tts("V", sh["verse"].strip("«» ")); lines_out.append({"who": "N", "text": sh["verse"], "start": cur, "end": cur + d, "role": "verse"})
             clips.append((p, t + cur, 1.0)); cur += d + 0.4
