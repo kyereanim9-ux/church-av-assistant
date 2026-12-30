@@ -1,0 +1,65 @@
+---
+name: retention-reels
+description: Règle pour garder les gens jusqu'à la fin d'un Reel, d'un Short ou d'un TikTok (accroche, deuxième question, relance, réponse, fin nette). À utiliser avant d'écrire ou de monter toute vidéo courte (Lumière pour ton cœur, OneLine Labs, Résonance Studio), et quand on demande pourquoi une vidéo est peu regardée.
+---
+
+# Garder les gens jusqu'à la fin
+
+Idée de départ : un Reel de @tanguu.ai (« Fix your retention graph »), réécrite et
+adaptée ici. C'est un conseil de créateur, pas une loi : on vérifie avec les chiffres.
+
+## La structure, dans cet ordre
+
+1. **Accroche (0 à 3 s).** Une phrase ou une image qui pose une question. Le texte
+   à l'écran promet quelque chose de précis.
+2. **Deuxième question (3 à 8 s).** Ne jamais répondre tout de suite. La ligne
+   juste après l'accroche ouvre une nouvelle question.
+3. **Relance (vers le milieu).** Rappeler ce qu'on attend encore :
+   « et j'ai dit celle-ci… », « mais il manquait une chose ».
+4. **Réponse.** La phrase, le geste ou l'idée promise. Le plus tard possible,
+   sans tricher : la promesse est toujours tenue.
+5. **Fin.** Après la réponse, une seule émotion ou une seule question, puis on
+   coupe. Pas de résumé, pas de long carton de fin. L'appel à commenter va dans la
+   légende.
+
+## La pièce manquante (relance pour le milieu de la vidéo)
+
+Idée d'un Reel de Elite Content Playbook, adaptée ici. Quand le sujet contredit ce que les
+gens croient déjà, ne pas dire « c'est faux » : ils s'en vont.
+
+1. Dire la croyance, sans se moquer : « On dit souvent que… »
+2. Ouvrir le manque : « Mais il y a une chose qu'on oublie. »
+3. Laisser une ou deux secondes de question, puis donner la pièce manquante.
+
+Lumière : « On dit qu'un couple heureux ne se dispute pas. Mais il y a une chose qu'on
+oublie… » OneLine Labs : « On te dit d'écrire un prompt plus long. Mais il manque une chose. »
+Ne pas écrire « ce qu'ils ne veulent pas que tu saches » : c'est une fausse conspiration.
+
+## Contrôle avant de fabriquer
+
+- Écrire l'heure de la réponse et l'heure de fin. Viser la réponse après 60 % de
+  la durée, et 12 secondes au plus entre la réponse et la fin.
+- Viser 30 à 45 secondes. Plus long seulement si l'histoire en a besoin.
+- Lire chaque ligne : si on peut l'enlever sans perdre l'histoire, on l'enlève.
+- Un verset biblique est cité exactement, avec sa référence. On ne le coupe pas pour
+  gagner du temps. Il peut servir de relance.
+- Pour une vidéo émouvante, garder un ou deux silences courts : ils ne comptent pas
+  comme du remplissage.
+- Jamais de fausse promesse, de peur inutile ou de « la fin va te choquer ».
+
+## Mesurer après
+
+Instagram, en lecture seule : `ig_reels_avg_watch_time` (en millisecondes), divisé
+par la durée de la vidéo. Comparer entre elles des vidéos de même âge (24 h, puis
+7 jours). Avec moins de 100 vues, ne rien conclure. Changer une seule chose à la fois,
+sinon on ne sait pas ce qui a marché.
+
+## Exemple : « La phrase » (Proverbes 15:1)
+
+- Accroche : « Tu ne m'écoutes jamais. » + « La phrase qui peut arrêter une dispute… »
+- Deuxième question : « J'avais déjà ma réponse. Une phrase que j'aurais regrettée. »
+- Relance : le verset, puis « Alors j'ai ravalé ma phrase… et j'ai dit celle-ci. »
+- Réponse : « Je ne suis pas contre toi. Explique-moi, je t'écoute. »
+- Fin : « Je voulais juste que tu sois là. » + une question à celui qui regarde.
+
+Moteur vidéo : `video/saison2/` (épisode 72 dans `speciaux.py`, version longue : 71).

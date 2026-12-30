@@ -98,5 +98,6 @@ when no `DATABASE_URL` is available in the session.
 - `remotion-video` (`.claude/skills/remotion-video/`): videos made with code in `video/`.
 - `3d` (`.claude/skills/3d/`): any 3D model, scene, render or viewer.
 - `animate` (`.claude/skills/animate/`): `/animate <idea>` writes the story and prompts for an animated short film.
+- `retention-reels` (`.claude/skills/retention-reels/`): how to keep viewers to the end of a short video; read it before writing or editing any Reel or Short.
 - `hyperframes` plugin (enabled in `.claude/settings.json`): animated videos from HTML, with voice-over and sound effects. Local French voice needs `pip install kokoro-onnx soundfile`.
 - `films/` : films animés HyperFrames (hors application, ne jamais importer depuis `src/`).
