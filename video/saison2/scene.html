@@ -668,7 +668,7 @@ function render(t){
   document.getElementById('svg').style.filter = filt;
   // fondus
   let black = 0;
-  if(lt<0.25 && !xfade && idx>0) black = Math.max(black, 0.55*(1-lt/0.25));
+  if(lt<0.25 && !xfade && idx>0 && !shot.memePlan) black = Math.max(black, 0.55*(1-lt/0.25));
   if(shot.blackEnd && lt > shot.dur-shot.blackEnd) black = Math.max(black, ease((lt-(shot.dur-shot.blackEnd))/0.15));
   if(t > TL.total-0.6) black = Math.max(black, (t-(TL.total-0.6))/0.6);
   if(black>0) ov += `<div style="position:absolute;inset:0;background:#000;opacity:${black}"></div>`;

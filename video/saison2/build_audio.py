@@ -97,7 +97,7 @@ def split_shots(shots):
         for i, ln in enumerate(lines):
             part = {k: v for k, v in sh.items() if k not in ("lines",) + last_keys}
             if i > 0:
-                part.pop("sfx", None); part.pop("label", None); part.pop("stamp", None); part["cut"] = True
+                part.pop("sfx", None); part.pop("label", None); part.pop("stamp", None); part["cut"] = True; part["memePlan"] = True
             who = "M" if ln["who"] == "M" else ln["who"]
             solo = [c for c in chars if c["who"] == who]
             if i > 0 and solo and ln["who"] != "N":
