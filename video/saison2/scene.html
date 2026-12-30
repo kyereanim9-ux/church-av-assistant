@@ -590,6 +590,7 @@ function sceneSvg(shot, lt, t){
   if(sc==='room'){
     const f = camFocus(shot, lt);
     const z = 1+0.045*lt/shot.dur + f.z + (shot.tension ? 0.08*lt/shot.dur : 0);
+    { const m=540*(1-1/z); f.x=Math.max(-m,Math.min(m,f.x)); }  // jamais de bord noir
     if(shot.focus){ const k=ease(lt/(shot.focus.d||1.8)), q=1+(shot.focus.z-1)*k; svg += `<g transform="translate(540,1050) scale(${q}) translate(${-540-(shot.focus.x-540)*k},${-1050-(shot.focus.y-1050)*k})">${roomScene(shot,lt,t)}</g>`+overlayTone(shot,t); return svg; }
     let sh=0, sy=0;
     if(shot.shake && shot.lines.some(l=>lt>=l.start&&lt<=l.end+0.15)){ sh=Math.sin(t*61)*shot.shake; sy=Math.cos(t*47)*shot.shake; }

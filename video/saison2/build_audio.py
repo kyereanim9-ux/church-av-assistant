@@ -132,6 +132,34 @@ def sfx(name):
                         f"aevalsrc='{expr}':s=22050:d={d}", "-af", f"volume=0.8{filt}", path], check=True)
     return path
 
+def piano(path, total, up):
+    """Arpèges lents la m, fa, do, sol, ajoutés à la nappe (aucun fichier extérieur)."""
+    import numpy as np
+    sr = 44100; n = int(total * sr); out = np.zeros(n + sr * 6)
+    f = lambda m: 440 * 2 ** ((m - 69) / 12)
+    chords = [[45, 57, 60, 64, 69], [41, 53, 57, 60, 65], [48, 55, 60, 64, 67], [43, 55, 59, 62, 67]]
+    top = [76, 72, 74, 71, 72, 69, 67, 71]
+    def note(m, at, v, d=4.0):
+        t = np.arange(int(d * sr)) / sr; fr = f(m); a = int(at * sr)
+        w = sum(np.sin(2 * np.pi * fr * k * t * (1 + 0.0002 * k * k)) * g * np.exp(-t * (0.9 + 0.7 * k)) for k, g in ((1, 1), (2, .38), (3, .16), (4, .07)))
+        w *= np.minimum(1, t / 0.012) * np.minimum(1, (d - t) / 0.3) * v
+        e = min(len(out), a + len(w)); out[a:e] += w[:e - a]
+    b = 0.9; i = 0; at = 1.0
+    while at < total - 5:
+        c = chords[i % 4]; lvl = 0.55 if at < up else 1.0
+        for k, m in enumerate([c[0], c[2], c[3], c[4]]): note(m, at + k * b, lvl * (0.8 if k == 0 else 0.5))
+        if at >= up: note(top[i % 8], at, 0.75, 5)
+        at += 4 * b; i += 1
+    note(45, at, .7, 5); note(64, at + .1, .5, 5); note(69, at + .2, .5, 5)
+    for dl, g in ((.083, .3), (.151, .24), (.233, .18), (.347, .12)):  # petite réverbération
+        q = int(dl * sr); out[q:] += out[:-q] * g
+    out = out[:n]; out *= 0.10 / np.abs(out).max() * 1.6
+    fo = int(2.5 * sr); out[-fo:] *= np.linspace(1, 0, fo)
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-ac", "1", "-ar", str(sr), "-f", "s16le", "-"], capture_output=True, check=True).stdout
+    pad = np.frombuffer(raw, np.int16)[:n] / 32768; out[:len(pad)] += pad * 0.7
+    with wave.open(path, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((np.clip(out, -1, 1) * 32767).astype(np.int16).tobytes())
+
 def build(ep):
     VOICE.update(ep.get("voices", {}))
     clips = []   # (path, start, volume)
@@ -158,7 +186,7 @@ def build(ep):
             cur = 0.5
             p, d = tts("N", text); lines_out.append({"who": "N", "text": text, "start": cur, "end": cur + d, "role": "voice"})
             clips.append((p, t + cur, 1.0)); cur += d
-            length = cur + (1.8 if sc == "end" else 1.2)
+            length = cur + sh.get("hold", 1.8 if sc == "end" else 1.2)
         else:
             cur = 0.35
             for ln in sh.get("lines", []):
@@ -194,13 +222,13 @@ def build(ep):
         if sh.get("tension"):  # battements de cœur + nappe grave pendant tout le plan
             k = 0.3
             while k < length - 0.4:
-                clips.append((sfx("heart"), t + k, 0.9)); k += 0.9
+                clips.append((sfx("heart"), t + k, 0.9 * ep.get("tensionVol", 1))); k += 0.9
             dr = os.path.join(CACHE, f"drone_{round(length, 2)}.wav")
             if not os.path.exists(dr):
                 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i",
                                 f"aevalsrc='0.35*sin(2*PI*55*t)+0.2*sin(2*PI*82.4*t)*(0.6+0.4*sin(2*PI*0.4*t))+0.12*sin(2*PI*58.3*t)':s=22050:d={length}",
                                 "-af", f"lowpass=f=400,volume=0.55,afade=t=in:d=0.8,afade=t=out:st={max(length-0.6, 0)}:d=0.6", dr], check=True)
-            clips.append((dr, t, 1.0))
+            clips.append((dr, t, ep.get("tensionVol", 1)))
         s["lines"] = lines_out
         s["dur"] = round(length, 3)
         shots.append(s)
@@ -216,6 +244,10 @@ def build(ep):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", f"aevalsrc='{expr}':s=44100:d={total}",
                     "-af", f"tremolo=f=0.18:d=0.35,lowpass=f=900,volume=0.09,afade=t=in:d=2,afade=t=out:st={max(total-2.5,0)}:d=2.5",
                     music], check=True)
+
+    if ep.get("piano"):  # piano doux fabriqué ici ; il monte à partir du premier plan chaleureux
+        up = next((s["start"] for s in shots if s.get("warm")), total / 2)
+        piano(music, total, up)
 
     # Mixage
     args = ["ffmpeg", "-y", "-loglevel", "error", "-i", music]
