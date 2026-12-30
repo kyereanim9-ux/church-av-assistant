@@ -35,6 +35,28 @@ Lumière : « On dit qu'un couple heureux ne se dispute pas. Mais il y a une cho
 oublie… » OneLine Labs : « On te dit d'écrire un prompt plus long. Mais il manque une chose. »
 Ne pas écrire « ce qu'ils ne veulent pas que tu saches » : c'est une fausse conspiration.
 
+## La phrase d'ancrage (juste après l'accroche)
+
+Idée d'un Reel d'une coach Instagram (Laëtitia), adaptée ici. Une seule phrase qui dit à la
+personne pourquoi l'histoire la concerne. Choisir UN levier :
+
+- **Identification** : « Si on t'a déjà dit ces mots, cette histoire est pour toi. »
+- **Urgence** : « Écoute ça avant votre prochaine dispute. »
+- **Coût** : « Cette phrase aurait pu me coûter mon couple. »
+- **Erreur** : « Le problème, ce n'était pas la dispute. C'était ma réponse. »
+
+Pour Lumière, préférer l'identification ou l'erreur : l'urgence et le coût peuvent faire peur.
+
+## Préparer les commentaires
+
+Idée d'un Reel de @khazythecreator, adaptée ici. Avant de publier, écrire les trois
+commentaires qu'on espère. Si on n'en trouve pas, la question est trop vague.
+
+- Question à laquelle on répond en un mot, dans la légende : « DOUX ou DUR ? »
+- Ou laisser un détail que les gens ont envie de compléter eux-mêmes.
+- **Ne pas reprendre** ses deux autres méthodes, l'erreur volontaire et le second degré :
+  sur un verset ou un couple qui souffre, cela trompe ou blesse les gens.
+
 ## Contrôle avant de fabriquer
 
 - Écrire l'heure de la réponse et l'heure de fin. Viser la réponse après 60 % de
