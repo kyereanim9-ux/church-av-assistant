@@ -35,6 +35,19 @@ Lumière : « On dit qu'un couple heureux ne se dispute pas. Mais il y a une cho
 oublie… » OneLine Labs : « On te dit d'écrire un prompt plus long. Mais il manque une chose. »
 Ne pas écrire « ce qu'ils ne veulent pas que tu saches » : c'est une fausse conspiration.
 
+## Choisir le sujet : mettre des mots sur une pensée déjà là
+
+Idée de Jacob Kitton, adaptée ici. Ne pas partir d'une information nouvelle, mais d'une
+pensée que les gens ont déjà sans savoir la dire. Effet cherché : « c'est exactement moi ».
+
+- Écrire d'abord la pensée, à la première personne, en une phrase simple :
+  « Je parle, mais personne ne m'entend. » « Je dis que ça va, et ce n'est pas vrai. »
+- Test : est-ce que quelqu'un l'enverrait à un proche avec « c'est nous » ? Sinon, changer.
+- Lumière : la pensée d'abord, le verset ensuite, comme une réponse. Le verset reste exact.
+- OneLine Labs : la gêne déjà vécue, avec les mots des gens, puis le résultat.
+- Sources honnêtes : commentaires reçus, vraies conversations. Ne pas inventer de témoignage
+  et ne jamais reprendre l'histoire privée de quelqu'un sans son accord.
+
 ## Par où commencer l'histoire
 
 Idée de Vinh Giang (chez Lewis Howes), adaptée ici. Ne pas raconter ce qui s'est passé avant.
