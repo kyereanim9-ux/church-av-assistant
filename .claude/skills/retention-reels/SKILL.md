@@ -35,6 +35,19 @@ Lumière : « On dit qu'un couple heureux ne se dispute pas. Mais il y a une cho
 oublie… » OneLine Labs : « On te dit d'écrire un prompt plus long. Mais il manque une chose. »
 Ne pas écrire « ce qu'ils ne veulent pas que tu saches » : c'est une fausse conspiration.
 
+## Par où commencer l'histoire
+
+Idée de Vinh Giang (chez Lewis Howes), adaptée ici. Ne pas raconter ce qui s'est passé avant.
+Ouvrir directement sur UN de ces trois moments, puis ne raconter que ce qui l'entoure :
+
+- **L'action la plus forte** : « Elle a posé sa valise devant la porte. »
+- **L'émotion la plus forte** : « Tu ne m'écoutes jamais. »
+- **La leçon** : « J'ai compris ce soir-là que je voulais gagner, pas l'aimer. »
+
+Test : supprimer la première phrase. Si l'histoire se comprend encore, elle était en trop.
+Pour une vidéo qui montre un outil (OneLine Labs), le moment fort est le résultat : le montrer
+d'abord, expliquer ensuite. Ne montrer qu'un vrai résultat.
+
 ## La phrase d'ancrage (juste après l'accroche)
 
 Idée d'un Reel d'une coach Instagram (Laëtitia), adaptée ici. Une seule phrase qui dit à la
