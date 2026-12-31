@@ -48,6 +48,18 @@ pensée que les gens ont déjà sans savoir la dire. Effet cherché : « c'est e
 - Sources honnêtes : commentaires reçus, vraies conversations. Ne pas inventer de témoignage
   et ne jamais reprendre l'histoire privée de quelqu'un sans son accord.
 
+## Donner un air neuf à un sujet connu
+
+Idée de Kallaway, vue chez Quinn Tests AI, adaptée ici. La pensée est connue (partie
+précédente), c'est l'ANGLE qui doit être neuf :
+
+1. **Révélation** : l'angle que les gens n'ont pas encore entendu.
+2. **Contraste** : ce qu'on croit, puis ce qui est vrai. « On croit que pardonner, c'est ne
+   plus avoir mal. Non : c'est là que la guérison commence. »
+3. **Urgence** : seulement si elle est vraie. Pas pour Lumière.
+4. **Preuve** : une vraie source, vérifiée. Lumière : le verset exact et sa référence.
+   OneLine Labs : le vrai résultat à l'écran.
+
 ## Par où commencer l'histoire
 
 Idée de Vinh Giang (chez Lewis Howes), adaptée ici. Ne pas raconter ce qui s'est passé avant.
