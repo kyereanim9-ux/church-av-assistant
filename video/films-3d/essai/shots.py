@@ -17,7 +17,7 @@ def _duo(who):
     a,e=adult(who,(-.08 if not man else .06,1.12,.36 if not man else .33),R(14 if not man else -14),arm='down',smile=False,tear=not man)
     sx=1 if not man else -1; s,up=shadow((0,1.5,0),1); put=cam((0,-1,1),(0,1,1),50,2.0)
     def u(t):
-        k=ease(t/5); q=ease(t/2.2); s.location=mixv((sx*.75,1.62,-.10),(sx*.25,1.50,-.12),q); s.rotation_euler=(R(5),R(-sx*9*q),R(sx*20)); s.scale=(1.0,1.0,1.0); up(t)
+        k=ease(t/5); q=ease(t/2.2); s.location=mixv((sx*.75,1.62,-.10),(sx*.25,1.50 if man else 1.74,-.12),q); s.rotation_euler=(R(5),R(-sx*9*q),R(sx*20)); s.scale=(1.0,1.0,1.0); up(t)
         put(mixv((0,-.42,1.50),(sx*.04,-.24,1.50),k),(sx*.05,1.1,1.47),(0,.98,1.5)); e.rotation_euler=(R(9+4*q),0,R(-sx*(5+7*q))); tears(t,.2); man and talk(0,'M',t); rain_at(D_,t,wz,wh)
     return u
 def G(): return _duo('G')
