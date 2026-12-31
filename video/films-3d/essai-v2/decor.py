@@ -253,3 +253,9 @@ def cam(l,t,lens=35,f=2.0,focus=None):
 ease=lambda x:(lambda x:x*x*(3-2*x))(max(0,min(1,x)))
 mixv=lambda a,b,k:V(a).lerp(V(b),k)
 world=bpy.data.worlds.new('w'); S.world=world; world.use_nodes=True; bg=world.node_tree.nodes['Background']; bg.inputs[0].default_value=(.10,.17,.42,1); bg.inputs[1].default_value=.05
+
+def _door():
+    box((0,.05,1.05),(1.0,.05,2.1),DOOR); 
+    for z,hh in((.45,.6),(1.6,.8)): box((-.05,.02,z),(.62,.014,hh),DOOR,bev=.01)
+    box((.42,.018,1.02),(.05,.012,.22),BRASS,bev=.006); cap((.42,.02,1.05),(.42,-.045,1.05),.011,.011,BRASS); lv=cap((.42,-.045,1.05),(.29,-.045,1.05),.0115,.010,BRASS)
+    box((.60,.03,1.2),(.1,.16,2.6),DOOR); box((1.2,.1,1.3),(1.1,.1,2.7),WALL,bev=0)

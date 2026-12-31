@@ -1,0 +1,6 @@
+import certifi,asyncio,os; certifi.where=lambda:'/root/.ccr/ca-bundle.crt'
+import edge_tts
+N=("fr-FR-VivienneMultilingualNeural","-9%","-2Hz");E=("fr-FR-EloiseNeural","-12%","+0Hz");V=("fr-FR-HenriNeural","-10%","-4Hz");O=("fr-FR-RemyMultilingualNeural","-16%","-16Hz")
+J=[('N0',N,"Ce soir-là, mes parents ont failli se quitter. Pour une assiette."),('N1',N,"J'avais sept ans. Et je connaissais leurs disputes par cœur."),('O1',O,"Il s'en fiche de toi."),('O2',O,"Elle ne voit jamais rien."),('N2',N,"Il a pris son manteau."),('E1',E,"Seigneur… dis à papa que maman a réchauffé son assiette trois fois."),('E2',E,"Et dis à maman… que papa pleure dans la voiture, avant de rentrer."),('V1',V,"Que le soleil ne se couche pas sur votre colère, et ne donnez pas accès au diable."),('N3',N,"On a mangé froid, à minuit moins cinq. C'est le meilleur repas de ma vie."),('N4',N,"Aujourd'hui, j'ai trente ans. Et je ne cherche pas quelqu'un qui ne se trompe jamais."),('N5',N,"Je cherche quelqu'un… qui repose son manteau.")]
+async def go(): await asyncio.gather(*[edge_tts.Communicate(t,v[0],rate=v[1],pitch=v[2]).save(f'vx/f_{i}.mp3') for i,v,t in J])
+asyncio.run(go())

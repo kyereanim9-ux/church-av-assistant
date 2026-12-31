@@ -11,6 +11,7 @@ EMO=dict(neutre={},triste=dict(browInnerUp=.75,browDownLeft=.12,browDownRight=.1
  choc=dict(browInnerUp=.7,browOuterUpLeft=.25,browOuterUpRight=.25,eyeWideLeft=.3,eyeWideRight=.3,mouthFrownLeft=.12,mouthFrownRight=.12),
  pleure=dict(browInnerUp=.95,browDownLeft=.3,browDownRight=.3,eyeSquintLeft=.55,eyeSquintRight=.55,cheekSquintLeft=.4,cheekSquintRight=.4,mouthFrownLeft=.55,mouthFrownRight=.55,mouthShrugLower=.15,mouthStretchLeft=.15,mouthStretchRight=.15),
  tendre=dict(browInnerUp=.5,eyeSquintLeft=.28,eyeSquintRight=.28,cheekSquintLeft=.2,cheekSquintRight=.2,mouthSmileLeft=.26,mouthSmileRight=.26),
+ joie=dict(browInnerUp=.6,browOuterUpLeft=.15,browOuterUpRight=.15,eyeSquintLeft=.3,eyeSquintRight=.3,cheekSquintLeft=.5,cheekSquintRight=.5,mouthSmileLeft=.62,mouthSmileRight=.62),
  ferme=dict(eyeBlinkLeft=1,eyeBlinkRight=1,browInnerUp=.45,mouthSmileLeft=.22,mouthSmileRight=.22,cheekSquintLeft=.25,cheekSquintRight=.25),
  colere=dict(browDownLeft=.75,browDownRight=.75,noseSneerLeft=.25,noseSneerRight=.25,mouthFrownLeft=.3,mouthFrownRight=.3,eyeSquintLeft=.3,eyeSquintRight=.3))
 DROP=mat('larme2',(.95,.97,1),.02); DROP.node_tree.nodes['Principled BSDF'].inputs['Transmission Weight'].default_value=.9; DROP.node_tree.nodes['Principled BSDF'].inputs['IOR'].default_value=1.36
