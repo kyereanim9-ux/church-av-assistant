@@ -50,7 +50,7 @@ const SKIN = '#8b5a3c', SKIN_D = '#6e442c', HAIR = '#15100e';
 const clamp = (v,a,b)=>Math.max(a,Math.min(b,v));
 const ease = x=>x<0?0:x>1?1:x*x*(3-2*x);
 const fade = (lt,a,d=0.4)=>ease((lt-a)/d);
-const esc = s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const esc = s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/« /g,'«\u00a0').replace(/ »/g,'\u00a0»');
 const flick = t=>0.5*Math.sin(t*13)+0.3*Math.sin(t*23.7+1)+0.2*Math.sin(t*7.3+2);
 
 const EXPR = {
@@ -346,9 +346,21 @@ function joinedHands(x1,x2,hy,t){
    <ellipse cx="${mid-18}" cy="${hy-4}" rx="46" ry="28" fill="${SKIN_D}"/><ellipse cx="${mid+18}" cy="${hy-2}" rx="46" ry="28" fill="${SKIN}"/>
    <circle cx="${mid}" cy="${hy}" r="${70+6*flick(t)}" fill="url(#cglow)" opacity=".35"/>`;
 }
+function carBg(o,t){ // intérieur de voiture, la nuit, sous la pluie
+  let s=`<rect width="1080" height="1920" fill="#0c0d12"/><clipPath id="${UIDP}ws"><path d="M90,470 Q540,390 990,470 L1070,1180 L10,1180 Z"/></clipPath><g clip-path="url(#${UIDP}ws)"><rect width="1080" height="1300" fill="#141d38"/>`;
+  s+=skyline(1010,'#0d1428',0.95);
+  for(let i=0;i<12;i++){ const x=(i*173+60)%1080,y=880+(i*67)%230; s+=`<circle cx="${x}" cy="${y}" r="${20+(i%4)*9}" fill="${i%3?'#ffc36b':'#ff6b5e'}" opacity="${0.13+0.03*Math.sin(t+i)}"/>`; }
+  for(let i=0;i<70;i++){ const x=(i*97)%1080,y=400+((t*(150+(i*37)%180)+i*131)%800); s+=`<line x1="${x}" y1="${y}" x2="${x-4}" y2="${y+30}" stroke="#bcd0f5" stroke-width="3" opacity=".4"/>`; }
+  s+=`</g><path d="M90,470 Q540,390 990,470 L1070,1180 L10,1180 Z" fill="none" stroke="#23252e" stroke-width="26"/><rect x="410" y="425" width="260" height="74" rx="30" fill="#1b1d25"/><rect x="424" y="437" width="232" height="50" rx="22" fill="#33405f"/>`;
+  return s;
+}
+function carFront(){ // tableau de bord et volant, devant le personnage
+  return `<path d="M0,1560 Q540,1450 1080,1560 L1080,1920 L0,1920 Z" fill="#15171e"/><path d="M0,1560 Q540,1450 1080,1560" stroke="#2c303b" stroke-width="10" fill="none"/>
+   <ellipse cx="540" cy="1610" rx="300" ry="230" fill="none" stroke="#2e323d" stroke-width="44"/><path d="M262,1640 L818,1640" stroke="#2e323d" stroke-width="40"/><ellipse cx="540" cy="1645" rx="92" ry="66" fill="#3a3f4c"/>`;
+}
 function roomScene(shot,lt,t){
   const chars = shot.chars||[];
-  let s = shot.bg==='sunset' ? sunsetBg(shot,t) : shot.bg==='rain' ? rainBg(shot,t) : room(shot,t);
+  let s = shot.bg==='sunset' ? sunsetBg(shot,t) : shot.bg==='rain' ? rainBg(shot,t) : shot.bg==='voiture' ? carBg(shot,t) : room(shot,t);
   const join = chars.some(c=>c.hands==='join');
   let pos;
   if(chars.length===1) pos=[[540,1085, chars[0].prop==='umbrella' ? 0.82 : 1.0]];
@@ -402,6 +414,7 @@ function roomScene(shot,lt,t){
           <rect x="410" y="1300" width="22" height="80" rx="8" fill="#cfe7f5" opacity=".55"/><rect x="650" y="1300" width="22" height="80" rx="8" fill="#cfe7f5" opacity=".55"/>`;
     s += candle(540,1350,0.55,t);
   }
+  if(shot.bg==='voiture') s += carFront();
   if(!shot.bg && !shot.table) s += candle(960,1745,0.9,t);
   return s;
 }
