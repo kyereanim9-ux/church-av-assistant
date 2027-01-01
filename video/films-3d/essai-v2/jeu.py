@@ -1,31 +1,61 @@
 import sys,os,json,random,numpy as np
-A=sys.argv[:]; exec(open('decor.py').read()); FPS=12
+A=sys.argv[:]; exec(open('decor.py').read()); FPS=24
 from mathutils import Matrix,Euler,Quaternion
 def smooth(a,b,x): return ease((x-a)/(b-a)) if b!=a else float(x>=a)
-def key(ks,t):   # ks : [(t,val)...] interpolation douce
+def key(ks,t):   # interpolation fluide : la vitesse ne retombe pas à zéro à chaque clé
     if t<=ks[0][0]: return ks[0][1]
-    for (a,x),(b,y) in zip(ks,ks[1:]):
-        if t<=b: return x+(y-x)*ease((t-a)/(b-a))
-    return ks[-1][1]
+    if t>=ks[-1][0]: return ks[-1][1]
+    n=len(ks); h=[ks[i+1][0]-ks[i][0] for i in range(n-1)]; d=[(ks[i+1][1]-ks[i][1])/h[i] for i in range(n-1)]
+    m=[0]+[0 if d[i-1]*d[i]<=0 else 3*(h[i-1]+h[i])/((2*h[i]+h[i-1])/d[i-1]+(h[i]+2*h[i-1])/d[i]) for i in range(1,n-1)]+[0]
+    for i in range(n-1):
+        if t<=ks[i+1][0]:
+            u=(t-ks[i][0])/h[i]; a,b=ks[i][1],ks[i+1][1]; return a*(1+2*u)*(1-u)**2+h[i]*m[i]*u*(1-u)**2+b*u*u*(3-2*u)+h[i]*m[i+1]*u*u*(u-1)
 EMO=dict(neutre={},triste=dict(browInnerUp=.75,browDownLeft=.12,browDownRight=.12,mouthFrownLeft=.38,mouthFrownRight=.38,mouthShrugLower=.1,eyeSquintLeft=.18,eyeSquintRight=.18),
  choc=dict(browInnerUp=.7,browOuterUpLeft=.25,browOuterUpRight=.25,eyeWideLeft=.3,eyeWideRight=.3,mouthFrownLeft=.12,mouthFrownRight=.12),
  pleure=dict(browInnerUp=.95,browDownLeft=.3,browDownRight=.3,eyeSquintLeft=.55,eyeSquintRight=.55,cheekSquintLeft=.4,cheekSquintRight=.4,mouthFrownLeft=.55,mouthFrownRight=.55,mouthShrugLower=.15,mouthStretchLeft=.15,mouthStretchRight=.15),
  tendre=dict(browInnerUp=.5,eyeSquintLeft=.28,eyeSquintRight=.28,cheekSquintLeft=.2,cheekSquintRight=.2,mouthSmileLeft=.26,mouthSmileRight=.26),
- joie=dict(browInnerUp=.6,browOuterUpLeft=.15,browOuterUpRight=.15,eyeSquintLeft=.3,eyeSquintRight=.3,cheekSquintLeft=.5,cheekSquintRight=.5,mouthSmileLeft=.62,mouthSmileRight=.62),
+ joie=dict(browInnerUp=.35,browOuterUpLeft=.15,browOuterUpRight=.15,eyeSquintLeft=.22,eyeSquintRight=.22,cheekSquintLeft=.45,cheekSquintRight=.45,mouthSmileLeft=.72,mouthSmileRight=.72),
  ferme=dict(eyeBlinkLeft=1,eyeBlinkRight=1,browInnerUp=.45,mouthSmileLeft=.22,mouthSmileRight=.22,cheekSquintLeft=.25,cheekSquintRight=.25),
  colere=dict(browDownLeft=.75,browDownRight=.75,noseSneerLeft=.25,noseSneerRight=.25,mouthFrownLeft=.3,mouthFrownRight=.3,eyeSquintLeft=.3,eyeSquintRight=.3))
-DROP=mat('larme2',(.95,.97,1),.02); DROP.node_tree.nodes['Principled BSDF'].inputs['Transmission Weight'].default_value=.9; DROP.node_tree.nodes['Principled BSDF'].inputs['IOR'].default_value=1.36
+DROP=mat('larme2',(.9,.75,.65),.04); _d=DROP.node_tree.nodes['Principled BSDF']; _d.inputs['Alpha'].default_value=.22; _d.inputs['Specular IOR Level'].default_value=1; _d.inputs['Coat Weight'].default_value=1; _d.inputs['Coat Roughness'].default_value=.02
+def finition(o,who):
+    """matières plus fines et avant-bras sous la manche"""
+    for m in [m for x in o if x.type=='MESH' for m in x.data.materials if m]:
+        n=m.node_tree.nodes; l=m.node_tree.links
+        if m.name.startswith('tissu'):
+            tc=[x for x in n if x.type=='TEX_COORD'][0]; w=[x for x in n if x.type=='TEX_WAVE'][0]; no=[x for x in n if x.type=='TEX_NOISE'][0]; mp=n.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(1.5,.45,.75); l.new(tc.outputs['Generated'],mp.inputs[0]); l.new(mp.outputs[0],w.inputs['Vector']); l.new(mp.outputs[0],no.inputs['Vector'])
+            w.inputs['Scale'].default_value=70; no.inputs['Scale'].default_value=420; bp=[x for x in n if x.type=='BUMP'][0]; bp.inputs['Strength'].default_value=.3; bp.inputs['Distance'].default_value=.003
+        for g in n:
+            if g.type=='GROUP' and 'Pore strength' in g.inputs:
+                g.inputs['Pore strength'].default_value=.38; g.inputs['Pore scale'].default_value=750; gn=g.node_tree.nodes; tc=[x for x in gn if x.type=='TEX_COORD'][0]; nt=[x for x in gn if x.type=='TEX_NOISE'][0]; g.node_tree.links.new(tc.outputs['Generated'],nt.inputs['Vector'])
+    b=[x for x in o if x.name.startswith(who+'_corps') and x.type=='MESH' and len(x.data.vertices)>15000][0]; rig=[x for x in o if x.type=='ARMATURE'][0]
+    for x in o:
+        if x.type=='MESH' and 'sweater' in x.name: md=x.modifiers.new('gonfle','DISPLACE'); md.strength=.007; md.mid_level=0
+        if x.name.endswith('_corps') and x.type=='MESH': print('oeil',who,round([y for y in o if y.type=='ARMATURE'][0].data.bones['eye.L'].head_local.x,4))
+    c=b.copy(); c.data=b.data.copy(); c.name='avantbras'; C.collection.objects.link(c); kk=c.shape_key_add(name='mix',from_mix=True); co=np.zeros(len(c.data.vertices)*3); kk.data.foreach_get('co',co); c.shape_key_clear(); c.data.vertices.foreach_set('co',co)
+    for md in list(c.modifiers):
+        if md.type=='MASK': c.modifiers.remove(md)
+    vg=c.vertex_groups.new(name='manche'); ids=[]
+    for sd in 'LR':
+        p=rig.data.bones['wrist.'+sd].head_local; e=rig.data.bones['lowerarm02.'+sd].head_local; ax=(e-p).normalized(); sc=(rig.data.bones['wrist.'+sd].head_local-rig.data.bones['lowerarm01.'+sd].head_local).length
+        bg=c.vertex_groups['body'].index
+        for v in c.data.vertices:
+            if not any(g.group==bg and g.weight>.5 for g in v.groups): continue
+            q=v.co-p; k=q.dot(ax); rr=q-ax*k
+            if -.12*sc<k<.40*sc and rr.length<.22*sc: ids.append(v.index); v.co=p+ax*k+rr*(1-.20*smooth(.0,.16,k/sc))
+    vg.add(ids,1,'REPLACE'); md=c.modifiers.new('m','MASK'); md.vertex_group='manche'; sh=c.modifiers.new('s','DISPLACE'); sh.strength=-.0012; sh.mid_level=0; print('avant-bras',len(ids))
+exec(open('style.py').read())
 class Acteur:
     def __init__(s,who,loc,turn,seed=1):
         with bpy.data.libraries.load(os.path.abspath(who+'.blend')) as (a,b): b.objects=list(a.objects)
         s.o=[o for o in b.objects if o]; 
         for o in s.o: C.collection.objects.link(o)
-        s.rig=[o for o in s.o if o.type=='ARMATURE'][0]; s.body=[o for o in s.o if o.name.startswith(who+'_corps') and o.type=='MESH' and 'jaw' not in o.name and len(o.data.vertices)>15000][0]
+        stylise(s.o,who); finition(s.o,who); s.rig=[o for o in s.o if o.type=='ARMATURE'][0]; s.body=[o for o in s.o if o.name.startswith(who+'_corps') and o.type=='MESH' and 'jaw' not in o.name and len(o.data.vertices)>15000][0]
         s.rig.location=loc; s.rig.rotation_euler=(0,0,turn); C.view_layer.update(); s.k=s.body.data.shape_keys.key_blocks; s.pb=s.rig.pose.bones
         for p in s.pb: p.rotation_mode='XYZ'
         s.rnd=random.Random(seed); s.ph=seed*1.7; s.bl=[]; x=.6+s.rnd.random()
         while x<60: s.bl.append(x); x+=s.rnd.uniform(2.0,4.6)
-        s.gaze=empty((0,0,0)); s.lip=None; s.drops=[]
+        s.homme=who=='M'; s.gaze=empty((0,0,0)); s.lip=None; s.drops=[]
         for e in('eye.L','eye.R'): c=s.pb[e].constraints.new('DAMPED_TRACK'); c.target=s.gaze; c.track_axis='TRACK_Y'
         s.ik={}
         s.units=set(k for d in EMO.values() for k in d)|{'eyeBlinkLeft','eyeBlinkRight','eyeLookDownLeft','eyeLookDownRight','mouthFunnel','mouthPucker','mouthPressLeft','mouthPressRight','mouthRollLower','mouthStretchLeft','mouthStretchRight','mouthUpperUpLeft','mouthUpperUpRight','mouthLowerDownLeft','mouthLowerDownRight'}
@@ -53,14 +83,15 @@ class Acteur:
             v['mouthFunnel']+=q[1]; v['mouthPucker']+=q[2]; v['mouthStretchLeft']+=q[3]; v['mouthStretchRight']+=q[3]; v['mouthPressLeft']+=q[4]; v['mouthPressRight']+=q[4]; v['mouthRollLower']+=q[5]; v['mouthUpperUpLeft']+=q[0]*.35; v['mouthUpperUpRight']+=q[0]*.35
             m=min(1,q[0]*2+q[1]+q[2]); 
             for u in('mouthShrugLower','mouthFrownLeft','mouthFrownRight'): v[u]*=1-.45*m
-        b=max([max(0,1-abs(t-x)/.13) for x in s.bl]+[0]); b=max(b,lid)
+        b=max([max(0,smooth(x-.09,x,t) if t<x else 1-smooth(x+.03,x+.20,t)) for x in s.bl]+[0]); b=max(b,lid)
         for sd in('Left','Right'): v['eyeBlink'+sd]=min(1.0,max(v['eyeBlink'+sd],b)); v['eyeSquint'+sd]*=1-v['eyeBlink'+sd]*.8
         g=V(gaze)+V((.004*sin(t*7.1+s.ph),0,.003*sin(t*5.3))); s.gaze.location=g; C.view_layer.update(); e=s.eye(); dz=max(0,(e.z-g.z)/max(.05,(V((g.x,g.y,0))-V((e.x,e.y,0))).length)); 
         for sd in('Left','Right'): v['eyeLookDown'+sd]=min(.9,dz*1.3)*(1-v['eyeBlink'+sd])
+        for u in('eyeWideLeft','eyeWideRight'): v[u]=v.get(u,0)+OUV*(.6 if s.homme else 1)*(1-v['eyeBlink'+u[7:]])
         for u,x in v.items(): s.k[u].value=max(0,min(1,x))
         s.pb['jaw'].rotation_euler=(R(JAW*jaw),0,0)
         # respiration
-        s.pb['spine02'].rotation_euler=(R(.8*sin(t*1.9+s.ph)),0,0)
+        s.pb['spine02'].rotation_euler=(R(.8*sin(t*1.9+s.ph)),R(.35*sin(t*.7+s.ph*2)),R(.5*sin(t*.53+s.ph)))
         if tears: s.tear(t,tears,tstart)
     def tear(s,t,n,t0):
         if not s.drops:
@@ -71,12 +102,12 @@ class Acteur:
             side='L' if j%2==0 else 'R'; ec=s.pb['eye.'+side].head; r0=s.rig.data.bones['eye.'+side].head_local; x0=r0.x*(1.05 if j<2 else .72); st=t0+j*1.15; q=(t-st)/3.2
             for i in range(9):
                 o=s.drops[j*9+i]; u=min(1.05,max(0,ease(q)*1.05))-i*.028
-                if t<st or u<0 or q>1.25: o.hide_render=True; continue
+                if t<st or u<0 or q>1.0: o.hide_render=True; continue
                 # point au repos devant le visage, puis suivi de la tête
-                p0=V((x0+(.006 if side=='L' else -.006)*u*2,-.35,r0.z-.017-.062*u)); M=s.rig.matrix_world@s.pb['head'].matrix@s.rig.data.bones['head'].matrix_local.inverted(); a=inv@(M@p0); d=(inv.to_3x3()@(M.to_3x3()@V((0,1,0)))).normalized()
+                kh=abs(r0.x)/.0325; p0=V((x0+(.006 if side=='L' else -.006)*u*2,-.35,r0.z-(.017+.050*u)*min(1,kh))); M=s.rig.matrix_world@s.pb['head'].matrix@s.rig.data.bones['head'].matrix_local.inverted(); a=inv@(M@p0); d=(inv.to_3x3()@(M.to_3x3()@V((0,1,0)))).normalized()
                 ok,h,nn,_=be.ray_cast(a,d); o.hide_render=not ok
-                if ok: o.location=s.body.matrix_world@h; o.rotation_euler=(s.body.matrix_world.to_3x3()@nn).to_track_quat('Y','Z').to_euler(); g=1 if i==0 else .55-.03*i; o.scale=(.0017*g,.0006*g,.0025*g if i==0 else .0021)
-JAW=11
+                if ok: o.location=s.body.matrix_world@h; o.rotation_euler=(s.body.matrix_world.to_3x3()@nn).to_track_quat('Y','Z').to_euler(); g=(1 if i==0 else .55-.03*i)*(1-smooth(.82,1.0,q)+.001); o.scale=(.0017*g,.0006*g,.0025*g if i==0 else .0021)
+JAW=11; OUV=.55
 def levres(wavid,start,total):
     """lèvres calées sur les mots : (mâchoire, rond, avancé, étiré, fermé, f/v) à 48 images/s"""
     out=np.zeros((int(total*48)+48,6)); f=f'vx/{wavid}.json'
@@ -99,11 +130,11 @@ def levres(wavid,start,total):
 exec(open('scenes.py').read())
 shot,fr,out,SPP,RES=A[1],[int(x) for x in A[2].split(',')],A[3],int(A[4]),int(A[5])
 upd=SC[shot]()
-S.render.engine='CYCLES'; c=S.cycles; c.samples=SPP; c.use_denoising=True; c.denoising_input_passes='RGB_ALBEDO_NORMAL'; c.use_adaptive_sampling=True; c.adaptive_threshold=.04; c.max_bounces=5; c.diffuse_bounces=2; c.transparent_max_bounces=12; c.caustics_reflective=False; c.caustics_refractive=False; c.sample_clamp_indirect=3; c.seed=1
+S.render.engine='CYCLES'; c=S.cycles; c.samples=SPP; c.denoising_quality='FAST'; c.denoising_prefilter='FAST'; c.adaptive_min_samples=2; c.use_denoising=True; c.denoising_input_passes='RGB_ALBEDO_NORMAL'; c.use_adaptive_sampling=True; c.adaptive_threshold=.06; c.max_bounces=4; c.diffuse_bounces=1; c.glossy_bounces=2; c.transparent_max_bounces=12; c.use_light_tree=False; c.caustics_reflective=False; c.caustics_refractive=False; c.sample_clamp_indirect=3; c.seed=1
 if '--un' in A: S.render.threads_mode='FIXED'; S.render.threads=1
-S.render.use_persistent_data=True; S.render.resolution_y=RES; S.render.resolution_x=RES*9//16//2*2; S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - Medium High Contrast'; S.view_settings.exposure=.25; S.render.image_settings.file_format='JPEG'; S.render.image_settings.quality=95
+S.render.use_persistent_data=True; S.render.resolution_y=RES; S.render.resolution_x=RES*9//16//2*2; S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - Medium High Contrast'; S.view_settings.exposure=.45; S.render.image_settings.file_format='JPEG'; S.render.image_settings.quality=95
 import time
 for f in (range(fr[0],fr[1]) if '--range' in A else fr):
     p=f'{out}{shot}_{f:04d}.jpg'
     if os.path.exists(p) and '--range' in A: continue
-    t0=time.time(); upd(f/FPS); t1=time.time(); S.render.filepath=p; bpy.ops.render.render(write_still=True); print('T',shot,f,round(t1-t0,1),round(time.time()-t1,1),flush=True)
+    t0=time.time(); [(upd(f/FPS),C.view_layer.update()) for _ in range(4)]; t1=time.time(); S.render.filepath=p; bpy.ops.render.render(write_still=True); print('T',shot,f,round(t1-t0,1),round(time.time()-t1,1),flush=True)

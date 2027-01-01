@@ -76,7 +76,7 @@ def D():
         put(eh+mixv((-.10,-.90,.02),(-.05,-.70,-.01),ease(t/13)),eh+V((0,0,-.085)),eh+V((0,-.08,0)))
     return u
 def K():
-    r=cuisine(23,50); a=Acteur('E',(.17,1.02,0),R(-74),7); g0=a.eye(); m=Acteur('M',(-.19,1.02,0),R(74),2); m.rig.location.z=g0.z-m.eye().z+.07; C.view_layer.update(); m.lip=LV['K']; em=m.eye(); lum((-.1,-.3,g0.z+.5),9,WARM,.7,(0,1.0,g0.z)); lum((.42,1.8,g0.z+.4),13,COLD,.8,(0,1.0,g0.z)); put=cam((0,-1,1),(0,1,1),58,2.4); bras(a)
+    r=cuisine(23,50); a=Acteur('E',(.17,1.02,0),R(-74),7); g0=a.eye(); m=Acteur('M',(-.19,1.02,0),R(74),2); m.rig.location.z=g0.z-m.eye().z+.07; C.view_layer.update(); m.lip=LV['K']; em=m.eye(); lum((-.1,-.3,g0.z+.45),17,WARM,.7,(0,1.0,g0.z)); lum((.42,1.8,g0.z+.4),13,COLD,.8,(0,1.0,g0.z)); put=cam((0,-1,1),(0,1,1),58,2.4); bras(a)
     n=a.rig.matrix_world@a.pb['neck01'].head
     def u(t):
         k=smooth(.2,1.6,t); m.hand('R',(-.02,.80,g0.z-.45)); m.hand('L',(.0,.85,g0.z-.45)); m.head(key([(0,8),(2,3),(6,6)],t),0,key([(0,0),(3,5)],t)); a.head(key([(0,10),(2.4,-4),(6,-2)],t),0,key([(0,0),(3,-5)],t))
@@ -84,14 +84,14 @@ def K():
         mid=(e1+e2)/2; put(mid+mixv((.02,-.98,.07),(.02,-.84,.06),ease(t/7)),mid+V((.02,0,.0)),mid); r(t)
     return u
 def F():
-    r=cuisine(23,55,34); plate((0,.36,.785)); lum((0,-1.6,1.9),14,WARM,1.2,(0,.6,1.1)); lum((.42,1.8,1.7),10,COLD,.8,(0,.9,1.2)); m=Acteur('M',(-.36,1.10,-.42),R(20),2); g=Acteur('G',(.36,1.10,-.30),R(-20),5); a=Acteur('E',(0,1.0,.13),0,7); put=cam((0,-1,1),(0,1,1),46,2.8)
+    r=cuisine(23,55,34); plate((0,.36,.785)); lum((0,-1.6,1.9),9,WARM,1.2,(0,.6,1.1)); lum((0,-.9,1.28),9,WARM,1.0,(0,1.0,1.25)); lum((.42,1.8,1.7),10,COLD,.8,(0,.9,1.2)); m=Acteur('M',(-.36,1.10,-.42),R(20),2); g=Acteur('G',(.36,1.10,-.30),R(-20),5); a=Acteur('E',(0,1.0,.13),0,7); put=cam((0,-1,1),(0,1,1),46,2.8)
     for x in(-.2,.2): box((x,.36,.789),(.014,.19,.005),mat('inox',(.7,.7,.72),.25,metal=1))
     for p,x in((m,-.36),(g,.36),(a,0)):
-        for s,q in(('L',.10),('R',-.10)): p.hand(s,(x*.75+q*(.7 if p is a else 1),.74,.86)); p.fingers(s,30)
+        for s,q in(('L',.10),('R',-.10)): p.hand(s,(x*.75+q*(.7 if p is a else 1),.74,.835)); p.fingers(s,30)
     def u(t):
         em,eg,ea=m.eye(),g.eye(),a.eye(); k=smooth(2,3.4,t)
-        m.head(8,key([(0,8),(2,8),(3.4,22)],t),3*sin(t*.8)); g.head(7,key([(0,-8),(4,-8),(5.2,-20)],t),-3*sin(t*.7)); a.head(2+3*sin(t*1.2),key([(0,-16),(2.5,-16),(3.8,14),(7,14)],t),4*sin(t*1.0))
-        m.face(t,{'joie':1.35},mixv(ea,eg,k)); g.face(t,{'joie':1.35},mixv(ea,em,smooth(4,5.2,t))); a.face(t,{'joie':1.35},mixv(em,eg,smooth(2.5,3.8,t)))
+        m.head(key([(0,8),(3,13),(7.5,10)],t),key([(0,16),(2.5,24),(7.5,20)],t),-5+2*sin(t*.8)); g.head(key([(0,10),(3.5,12),(7.5,8)],t),key([(0,-20),(4,-26),(7.5,-22)],t),5-2*sin(t*.7)); a.head(2+3*sin(t*1.2),key([(0,-16),(2.5,-16),(3.8,14),(7,14)],t),4*sin(t*1.0))
+        m.face(t,{'joie':1.2},ea+V((.0,-.22,.02))); g.face(t,{'joie':1.2},ea+V((.0,-.22,.02))); a.face(t,{'joie':1.1},mixv(em+V((.30,-.60,-.16)),eg+V((-.30,-.60,-.16)),smooth(2.5,3.8,t)))
         put(mixv((0,-.62,1.40),(0,-1.15,1.45),ease(t/8)),(0,.8,1.12),(0,.95,1.2)); r(t)
     return u
 def X():

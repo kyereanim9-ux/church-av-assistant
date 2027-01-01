@@ -182,9 +182,19 @@ def plate(l,covered=False,food=True):
             for i in range(n): fs.append((j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n,(j+1)*n+i))
         me=bpy.data.meshes.new('p'); me.from_pydata(vs,[],fs); o=bpy.data.objects.new('p',me); C.collection.objects.link(o); o.location=(l[0],l[1],l[2]+z); return setm(o,WHITE)
     disc(0,.17)
-    if covered: disc(.045,.155,-1.9).location.z=l[2]+.065; 
+    if covered: disc(.045,.155,-1.9).location.z=l[2]+.0275; ell((l[0],l[1],l[2]+.030),(.016,.016,.011),WHITE)
     elif food:
-        ell((l[0]-.035,l[1],l[2]+.018),(.07,.075,.035),RICE); ell((l[0]+.05,l[1]-.01,l[2]+.018),(.055,.065,.03),FOOD)
+        rg=random.Random(5); gr=mat('grain',(.86,.76,.55),.55); pois=mat('pois',(.16,.33,.06),.45); car=mat('carotte',(.80,.27,.04),.45); sa=mat('sauce',(.36,.09,.02),.22,coat=.6,bump=.5,bs=60); po=mat('poulet',(.42,.17,.05),.38,coat=.5,bump=1,bs=45,col2=(.20,.07,.02),cs=8)
+        def inst(n,c,rad,hh,s,m):
+            for k in range(n):
+                q=rg.uniform(0,2*pi); u=rg.random()**.5; z=hh*(1-u*u)**.5; x0,y0=c[0]+rad*u*cos(q),c[1]+rad*u*sin(q)
+                if k==0: bpy.ops.mesh.primitive_uv_sphere_add(segments=10,ring_count=6,radius=1); inst.o=setm(C.object,m); o=inst.o
+                else: o=inst.o.copy(); C.collection.objects.link(o)
+                o.location=(x0,y0,l[2]+.014+z); o.scale=s; o.rotation_euler=(rg.uniform(-.6,.6),rg.uniform(-.6,.6),rg.uniform(0,6.3))
+        ell((l[0]-.045,l[1]+.01,l[2]+.014),(.060,.064,.026),gr); inst(900,(l[0]-.045,l[1]+.01),.062,.028,(.0052,.0017,.0017),gr)
+        ell((l[0]+.045,l[1]+.012,l[2]+.014),(.060,.062,.006),sa)
+        fuse([cap((l[0]+.030,l[1]+.030,l[2]+.034),(l[0]+.062,l[1]-.004,l[2]+.032),.027,.019,po),cap((l[0]+.062,l[1]-.004,l[2]+.032),(l[0]+.090,l[1]-.036,l[2]+.030),.010,.0075,po)],po,vox=.0025,sm=6)
+        inst(26,(l[0]-.010,l[1]-.062),.030,.006,(.0056,.0056,.0056),pois); inst(14,(l[0]+.022,l[1]-.060),.028,.006,(.0075,.0062,.0062),car)
 def clock(l,h,m,r=.17):
     bpy.ops.mesh.primitive_cylinder_add(vertices=64,radius=r,depth=.04,location=l,rotation=(R(90),0,0)); setm(C.object,WOOD)
     bpy.ops.mesh.primitive_cylinder_add(vertices=64,radius=r*.88,depth=.045,location=(l[0],l[1]-.003,l[2]),rotation=(R(90),0,0)); setm(C.object,WHITE)
@@ -247,7 +257,7 @@ def hand(m=SKIN):
     h=fuse(L,m,.0035,5); return h
 def cam(l,t,lens=35,f=2.0,focus=None):
     d=bpy.data.cameras.new('c'); d.lens=lens; d.sensor_fit='VERTICAL'; d.sensor_height=36; o=bpy.data.objects.new('c',d); C.collection.objects.link(o); S.camera=o
-    d.dof.use_dof=True; d.dof.aperture_fstop=f
+    d.dof.use_dof=True; d.dof.aperture_fstop=f*1.8
     def put(l,t,focus=None): o.location=l; o.rotation_euler=(V(t)-V(l)).to_track_quat('-Z','Y').to_euler(); d.dof.focus_distance=(V(focus or t)-V(l)).length
     put(l,t,focus); return put
 ease=lambda x:(lambda x:x*x*(3-2*x))(max(0,min(1,x)))
