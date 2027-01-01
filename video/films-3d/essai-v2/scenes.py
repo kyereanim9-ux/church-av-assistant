@@ -79,9 +79,9 @@ def K():
     r=cuisine(23,50); a=Acteur('E',(.17,1.02,0),R(-74),7); g0=a.eye(); m=Acteur('M',(-.19,1.02,0),R(74),2); m.rig.location.z=g0.z-m.eye().z+.07; C.view_layer.update(); m.lip=LV['K']; em=m.eye(); lum((-.1,-.3,g0.z+.5),9,WARM,.7,(0,1.0,g0.z)); lum((.42,1.8,g0.z+.4),13,COLD,.8,(0,1.0,g0.z)); put=cam((0,-1,1),(0,1,1),58,2.4); bras(a)
     n=a.rig.matrix_world@a.pb['neck01'].head
     def u(t):
-        k=smooth(.2,1.6,t); m.hand('R',(-.02,.80,g0.z-.45)); m.hand('L',mixv((.0,.85,g0.z-.45),n+V((-.055,-.095,-.035)),k)); m.fingers('L',34); m.head(key([(0,8),(2,3),(6,6)],t),0,key([(0,0),(3,5)],t)); a.head(key([(0,10),(2.4,-4),(6,-2)],t),0,key([(0,0),(3,-5)],t))
+        k=smooth(.2,1.6,t); m.hand('R',(-.02,.80,g0.z-.45)); m.hand('L',(.0,.85,g0.z-.45)); m.head(key([(0,8),(2,3),(6,6)],t),0,key([(0,0),(3,5)],t)); a.head(key([(0,10),(2.4,-4),(6,-2)],t),0,key([(0,0),(3,-5)],t))
         e1=m.eye(); e2=a.eye(); m.face(t,{'pleure':.55,'tendre':.7*smooth(1.5,4,t)},e2,tears=2,tstart=1); a.face(t,{'triste':.8*(1-smooth(3.5,5.5,t)),'tendre':.9*smooth(3.5,5.5,t)},mixv(e1+V((.1,-.2,-.3)),e1,smooth(1.2,2.2,t)),tears=1,tstart=2)
-        mid=(e1+e2)/2; put(mid+mixv((.02,-1.22,.06),(.02,-1.08,.05),ease(t/7)),mid+V((.02,0,-.02)),mid); r(t)
+        mid=(e1+e2)/2; put(mid+mixv((.02,-.98,.07),(.02,-.84,.06),ease(t/7)),mid+V((.02,0,.0)),mid); r(t)
     return u
 def F():
     r=cuisine(23,55,34); plate((0,.36,.785)); lum((0,-1.6,1.9),14,WARM,1.2,(0,.6,1.1)); lum((.42,1.8,1.7),10,COLD,.8,(0,.9,1.2)); m=Acteur('M',(-.36,1.10,-.42),R(20),2); g=Acteur('G',(.36,1.10,-.30),R(-20),5); a=Acteur('E',(0,1.0,.13),0,7); put=cam((0,-1,1),(0,1,1),46,2.8)
