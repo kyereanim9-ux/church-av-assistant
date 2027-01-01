@@ -1,5 +1,5 @@
 import sys,os,json,random,numpy as np
-A=sys.argv[:]; exec(open('decor.py').read()); FPS=24
+A=sys.argv[:]; exec(open('decor.py').read()); FPS=24; exec(open('riche.py').read())
 from mathutils import Matrix,Euler,Quaternion
 def smooth(a,b,x): return ease((x-a)/(b-a)) if b!=a else float(x>=a)
 def key(ks,t):   # interpolation fluide : la vitesse ne retombe pas à zéro à chaque clé
@@ -23,8 +23,8 @@ def finition(o,who):
     for m in [m for x in o if x.type=='MESH' for m in x.data.materials if m]:
         n=m.node_tree.nodes; l=m.node_tree.links
         if m.name.startswith('tissu'):
-            tc=[x for x in n if x.type=='TEX_COORD'][0]; w=[x for x in n if x.type=='TEX_WAVE'][0]; no=[x for x in n if x.type=='TEX_NOISE'][0]; mp=n.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(1.5,.45,.75); l.new(tc.outputs['Generated'],mp.inputs[0]); l.new(mp.outputs[0],w.inputs['Vector']); l.new(mp.outputs[0],no.inputs['Vector'])
-            w.inputs['Scale'].default_value=70; no.inputs['Scale'].default_value=420; bp=[x for x in n if x.type=='BUMP'][0]; bp.inputs['Strength'].default_value=.3; bp.inputs['Distance'].default_value=.003
+            b0=[x for x in n if x.type=='BSDF_PRINCIPLED'][0]; col=dict(M=(.10,.24,.66),G=(3.6,3.0,2.3),E=(.55,1.45,2.7),D=(3.4,1.75,.45))[who]
+            pbr(m,'knitted_fleece',TRI,col,1.0,1.,coord='UV',gris=True,plat=True); b0.inputs['Sheen Weight'].default_value=.25
         for g in n:
             if g.type=='GROUP' and 'Pore strength' in g.inputs:
                 g.inputs['Pore strength'].default_value=.38; g.inputs['Pore scale'].default_value=750; gn=g.node_tree.nodes; tc=[x for x in gn if x.type=='TEX_COORD'][0]; nt=[x for x in gn if x.type=='TEX_NOISE'][0]; g.node_tree.links.new(tc.outputs['Generated'],nt.inputs['Vector'])
@@ -44,13 +44,13 @@ def finition(o,who):
             q=v.co-p; k=q.dot(ax); rr=q-ax*k
             if -.12*sc<k<.40*sc and rr.length<.22*sc: ids.append(v.index); v.co=p+ax*k+rr*(1-.20*smooth(.0,.16,k/sc))
     vg.add(ids,1,'REPLACE'); md=c.modifiers.new('m','MASK'); md.vertex_group='manche'; sh=c.modifiers.new('s','DISPLACE'); sh.strength=-.0012; sh.mid_level=0; print('avant-bras',len(ids))
-exec(open('style.py').read())
+exec(open('style.py').read()); exec(open('peau.py').read())
 class Acteur:
     def __init__(s,who,loc,turn,seed=1):
         with bpy.data.libraries.load(os.path.abspath(who+'.blend')) as (a,b): b.objects=list(a.objects)
         s.o=[o for o in b.objects if o]; 
         for o in s.o: C.collection.objects.link(o)
-        stylise(s.o,who); finition(s.o,who); s.rig=[o for o in s.o if o.type=='ARMATURE'][0]; s.body=[o for o in s.o if o.name.startswith(who+'_corps') and o.type=='MESH' and 'jaw' not in o.name and len(o.data.vertices)>15000][0]
+        stylise(s.o,who); peau(s.o,who); finition(s.o,who); s.rig=[o for o in s.o if o.type=='ARMATURE'][0]; s.body=[o for o in s.o if o.name.startswith(who+'_corps') and o.type=='MESH' and 'jaw' not in o.name and len(o.data.vertices)>15000][0]
         s.rig.location=loc; s.rig.rotation_euler=(0,0,turn); C.view_layer.update(); s.k=s.body.data.shape_keys.key_blocks; s.pb=s.rig.pose.bones
         for p in s.pb: p.rotation_mode='XYZ'
         s.rnd=random.Random(seed); s.ph=seed*1.7; s.bl=[]; x=.6+s.rnd.random()
@@ -106,7 +106,7 @@ class Acteur:
                 # point au repos devant le visage, puis suivi de la tête
                 kh=abs(r0.x)/.0325; p0=V((x0+(.006 if side=='L' else -.006)*u*2,-.35,r0.z-(.017+.050*u)*min(1,kh))); M=s.rig.matrix_world@s.pb['head'].matrix@s.rig.data.bones['head'].matrix_local.inverted(); a=inv@(M@p0); d=(inv.to_3x3()@(M.to_3x3()@V((0,1,0)))).normalized()
                 ok,h,nn,_=be.ray_cast(a,d); o.hide_render=not ok
-                if ok: o.location=s.body.matrix_world@h; o.rotation_euler=(s.body.matrix_world.to_3x3()@nn).to_track_quat('Y','Z').to_euler(); g=(1 if i==0 else .55-.03*i)*(1-smooth(.82,1.0,q)+.001); o.scale=(.0017*g,.0006*g,.0025*g if i==0 else .0021)
+                if ok: o.location=s.body.matrix_world@h; o.rotation_euler=(s.body.matrix_world.to_3x3()@nn).to_track_quat('Y','Z').to_euler(); g=(1 if i==0 else .55-.03*i)*(1-smooth(.82,1.0,q)+.001); o.scale=(.0013*g,.0005*g,.0022*g if i==0 else .0021)
 JAW=11; OUV=.55
 def levres(wavid,start,total):
     """lèvres calées sur les mots : (mâchoire, rond, avancé, étiré, fermé, f/v) à 48 images/s"""

@@ -89,7 +89,7 @@ def light(kind,l,e,col,size=1,rot=None,target=None,spot=None):
     o=bpy.data.objects.new('l',d); C.collection.objects.link(o); o.location=l
     if target: o.rotation_euler=(V(target)-V(l)).to_track_quat('-Z','Y').to_euler()
     return o
-WARM=(1,.78,.58); COLD=(.28,.45,1)
+WARM=(1,.86,.72); COLD=(.28,.45,1)
 # ---------- personnages ----------
 TEARS=[]; MOUTH=[]
 def face(c,r,m,smile=True,scale=1,turn=0,eyes='closed',tear=False):
@@ -162,7 +162,7 @@ def corridor(ajar=13):
     box((-.76,2,1.3),(.1,8,2.7),WALL,bev=0); box((.76,2,1.3),(.1,8,2.7),WALL,bev=0); box((0,2,2.65),(1.6,8,.1),WALL,bev=0)
     for s in(-1,1): box((s*.70,1.5,.06),(.02,5,.12),DOOR)
     y=3.6
-    box((-.6,y,1.3),(.36,.12,2.7),WALL,bev=0); box((.6,y,1.3),(.36,.12,2.7),WALL,bev=0); box((0,y,2.4),(1.4,.12,.65),WALL,bev=0)
+    box((-.6,y,1.3),(.36,.12,2.7),WALL,bev=0); box((.6,y,1.3),(.36,.12,2.7),WALL,bev=0); box((0,y-.004,2.4),(1.52,.12,.65),WALL,bev=0)
     for s in(-1,1): box((s*.45,y-.03,1.04),(.07,.12,2.09),DOOR)
     box((0,y-.03,2.11),(.97,.12,.07),DOOR)
     h=empty((-.41,y,0)); D=[box((0,y,1.05),(.81,.045,2.05),DOOR)]+[box((0,y-.025,z),(.55,.012,hh),DOOR,bev=.01) for z,hh in((.55,.7),(1.5,.85))]+[ell((.33,y-.06,1.02),(.028,.028,.028),BRASS)]
@@ -202,7 +202,7 @@ def clock(l,h,m,r=.17):
     for i in range(12): a=i*pi/6; box((l[0]+sin(a)*r*.74,y+.006,l[2]+cos(a)*r*.74),(.008,.004,.026 if i%3 else .04),BLACK,rot=(0,a,0),bev=0)
     for a,L,w in((2*pi*((h%12)+m/60)/12,.5,.013),(2*pi*m/60,.72,.009)): box((l[0]+sin(a)*r*L/2,y,l[2]+cos(a)*r*L/2),(w,.005,r*L),BLACK,rot=(0,a,0),bev=0)
 def rainwin(x,y,z,w,h,openang=0):
-    box((x,y+1.4,z),(w*4,.02,h*3),mat('nuit',(.02,.045,.13),1,emit=.8),bev=0); random.seed(3)
+    box((x,y+1.4,z),(w*4,.02,h*3),mat('nuit',(.016,.032,.085),1,emit=.55),bev=0); random.seed(3)
     for i in range(26):
         c=random.choice([(1,.5,.15),(1,.7,.3),(.4,.6,1),(1,.3,.2)]); rr=random.uniform(.03,.10); ell((x+random.uniform(-1,1)*w*1.1,y+1.3,z+random.uniform(-.55,.25)*h),(rr,.004,rr),mat('b',c,1,emit=random.uniform(.6,2.2)),seg=20)
     fr=[]
@@ -210,8 +210,8 @@ def rainwin(x,y,z,w,h,openang=0):
     box((x,y,z+h/2+.03),(w+.13,.12,.07),DOOR); box((x,y-.03,z-h/2-.04),(w+.2,.2,.06),DOOR)
     fr+=[box((x,y,z),(.035,.04,h),DOOR),box((x,y,z+.12),(w,.04,.03),DOOR)]
     g=mat('goutte',(.6,.75,1),.05,emit=.12); D=[]
-    for i in range(150):
-        o=ell((x+random.uniform(-.5,.5)*w,y-.02,z+random.uniform(-.5,.5)*h),(random.uniform(.003,.007),.004,random.uniform(.006,.022)),g,seg=10); D.append((o,o.location.z,random.uniform(.0,.22) if i%4==0 else 0))
+    for i in range(420):
+        o=ell((x+random.uniform(-.5,.5)*w,y-.02,z+random.uniform(-.5,.5)*h),((lambda k:(.0011,.001,random.uniform(.010,.026)) if i%4==0 else (k,.0016,k*random.uniform(1,1.5)))(random.uniform(.0012,.0030))),g,seg=10); D.append((o,o.location.z,random.uniform(.0,.22) if i%4==0 else 0))
     return D
 def rain_at(D,t,z,h):
     for o,z0,v in D:
