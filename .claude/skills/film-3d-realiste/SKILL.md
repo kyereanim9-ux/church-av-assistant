@@ -60,6 +60,16 @@ Exemple complet : `video/films-3d/essai-v2/` (film « L'assiette »).
   University (CC BY 3.0 : citer la source), plutôt que de tout inventer.
 - Tissus et cheveux : une vraie simulation, même légère.
 
+Ça marche (1er janvier 2027) : `mocap.py` lit les fichiers BVH de l'ACCAD
+(`https://accad.osu.edu/sites/accad.osu.edu/files/Female1_bvh.zip`, `Male1_bvh.zip`,
+`Male2_bvh.zip`, environ 300 mouvements). `vivant.py` les pose sur la petite fille
+de dessin animé, `mocap_rig.py` sur les personnages réalistes.
+- `python mocap.py <nom> <nom>` dessine les mouvements en bâtons pour choisir.
+- Pour un personnage immobile, ajouter les petits mouvements de
+  `Female1_D2_Wait` au lieu de sinus réguliers.
+- Citer dans la légende : « Mouvements : Open Motion Project, ACCAD, The Ohio
+  State University (CC BY 3.0), modifiés ».
+
 ## Caméra et pluie
 
 - Un seul mouvement de caméra par plan : avancer = intimité, reculer = solitude,
