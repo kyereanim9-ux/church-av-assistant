@@ -88,6 +88,16 @@ de dessin animé, `mocap_rig.py` sur les personnages réalistes.
 - Dessin complet : environ 45 secondes par image avec 4 dessins en parallèle,
   donc plusieurs heures pour 1 min 45. Toujours pouvoir reprendre après un arrêt.
 
+## Retour du 1er janvier 2027 : ce qui faisait encore « faux »
+
+- **Pixels qui bougent** : 3 échantillons par image + débruitage image par image = grain qui scintille. Au moins 4 échantillons, lumière indirecte limitée (`sample_clamp_indirect=2`), puis `stable.py` : chaque image est moyennée avec ses voisines recalées sur le mouvement (scintillement divisé par 3 sur l'essai, sans flou visible).
+- **Fenêtre plate comme une photo** : jamais un simple panneau derrière un cadre. Percer le mur, donner de l'épaisseur, et construire le dehors pour de vrai (maisons, sapins, neige, lune au loin) : il glisse alors quand la caméra bouge.
+- **Accroupi bizarre** : un geste doit avoir un but. Choisir une capture avec une action (marcher vers un objet, le ramasser, le serrer), pas juste « s'asseoir ».
+- **Sourire collé** : sourire petit et fermé ; les joues montent, les paupières suivent. `perso.py` déforme la tête avec le sourire.
+- **Un seul plan = pas un film** : cinq plans courts (large, au ras du sol, latéral, gros plan, dehors par la fenêtre), chacun avec un mouvement de caméra lent et une raison.
+- Toujours un brouillon petit format de TOUS les plans, une image sur deux, avant le rendu final : il a montré une caméra qui traversait un mur et un doudou qui quittait les mains.
+- Les positions des bras dans `Vivante` sont relatives au bassin : ajouter `f['hip']` pour placer un objet dans les mains.
+
 ## Contrôle final
 
 Regarder une fois **sans le son**, écouter une fois **sans l'image**, puis

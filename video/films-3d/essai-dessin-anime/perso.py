@@ -76,7 +76,7 @@ class Fille:
     def __init__(s,loc=(0,0,0)):
         s.root=empty(loc); s.hips=empty((0,0,1.02),s.root); s.chest=empty((0,0,.0),s.hips); s.hd=empty((0,0,1.18),s.chest); s.f=empty((0,-.02,.86),s.hd); f=s.f
         # peau avec joues roses
-        h=sphere(H,SKIN,180,120,'tete'); h.parent=f; me=h.data; at=me.color_attributes.new('joues','FLOAT_COLOR','POINT')
+        h=sphere(H,SKIN,180,120,'tete'); h.parent=f; me=h.data; s.tm=me; s.t0=np.array([v.co for v in me.vertices]); s.tn=s.t0/np.linalg.norm(s.t0,axis=1,keepdims=True); s.kj=sum(np.exp(-(np.linalg.norm(s.t0-np.array(P(sg*.56,-.36)),axis=1)/.21)**2) for sg in(-1,1)); s.km=np.exp(-((s.t0[:,2]+.66)/.22)**2)*(s.t0[:,1]<0); at=me.color_attributes.new('joues','FLOAT_COLOR','POINT')
         for i,v in enumerate(me.vertices):
             q=V(v.co); k=sum(exp(-((q-P(sg*.62,-.33)).length/.20)**2) for sg in(-1,1))*.62; at.data[i].color=(k,k,k,1)
         n=SKIN.node_tree.nodes; l=SKIN.node_tree.links; a=n.new('ShaderNodeVertexColor'); a.layer_name='joues'; mx=n.new('ShaderNodeMix'); mx.data_type='RGBA'; mx.inputs[6].default_value=(*SKC,1); mx.inputs[7].default_value=(.62,.13,.09,1); l.new(a.outputs[0],mx.inputs[0]); l.new(mx.outputs[2],n['Principled BSDF'].inputs['Base Color'])
@@ -168,6 +168,7 @@ class Fille:
             gaze.rotation_euler=(R(-gz),0,R(gx)); up=lerp(40+16*wide-7*cheek-lidu,-36,blink); lo=lerp(-50+24*cheek,-38,blink); U.rotation_euler=(R(-up),0,0); L.rotation_euler=(R(-lo),0,0)
         for b,sg in zip(s.br,(-1,1)):
             base=.425+.05*wide; zi=base+bin*.11; zo=base-.05+bout*.10; pts=[P(sg*ax,lerp(zi,zo,k)+.055*sin(pi*min(1,k*1.05)),.035-.01*k) for k,ax in zip((0,.25,.5,.75,1),(.17,.28,.40,.52,.66))]; setp(b,pts,[.014,.046,.050,.038,.010])
+        jo=max(0,smile)*.060+cheek*.02; s.tm.vertices.foreach_set('co',(s.t0+s.tn*(s.kj*jo)[:,None]+np.array([0,0,1.])*(s.kj*jo*.6-s.km*open_*.05)[:,None]).ravel()); s.tm.update()
         xs=np.linspace(-1,1,s.NX); cz=-.47; cn=lambda x:cz+smile*.13*(x*x-.35)   # commissures
         up=lambda x:cn(x)+open_*.075*(1-x*x)**.6*(1-.9*max(0,smile)); lo=lambda x:cn(x)-open_*.26*(1-x*x)**.55
         W=wid*(1+.18*smile-.0*open_); pt=lambda x,z,o:P(x*W,z,o)
