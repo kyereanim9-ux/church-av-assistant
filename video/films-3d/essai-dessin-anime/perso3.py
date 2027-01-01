@@ -1,4 +1,4 @@
-TETE=.76; ECH=.62
+TETE=.76; ECH=.46
 import bpy,sys,os,math,random,time,numpy as np
 from math import sin,cos,pi,radians as R,exp
 from mathutils import Vector as V,Matrix,Euler
