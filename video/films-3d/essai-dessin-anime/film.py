@@ -42,10 +42,14 @@ ell((1.75,2.115,2.39),(.04,.02,.03),PUP,n=14)
 clef=light((-3.2,-4.6,5.2),330,(1,.84,.68),2.2,(0,0,2.8)); lune=light((-3.4,2.6,4.6),260,(.42,.60,1),1.6,(0,0,2.7)); contre=light((3.0,2.2,4.8),170,(1,.60,.30),1.2,(0,0,2.9)); face=light((.5,-7,2.6),42,(.80,.86,1),3,(0,0,2.9)); mur=light((1.5,1.0,5.5),90,(1,.62,.32),1.5,(1.2,Y,3)); porte=light((5.2,-2.6,3.2),0,(1,.72,.42),1.6,(0,0,2.6))
 setup(W,W*16//9,Q); S.world.node_tree.nodes['Background'].inputs[1].default_value=.18
 BL=[.55,2.9,4.55,6.9,9.1]; CL=[(b,.20) for b in BL]
+# petits mouvements mesurés sur une vraie personne qui attend debout (ACCAD) : tête, balancement, respiration
+from mocap import lire,lisse
+_P,_Q=lire('Female1_D2_Wait'); _a=int(6*24); _n=int(18*24); _h=_Q['Head'][_a:_a+_n]; _r=np.degrees(np.array([Matrix(m@_h[0].T).to_euler('XYZ')[:] for m in _h])); _r=3.5*np.tanh((lisse(_r,1.2)-lisse(_r,60))*.4/3.5); _b=_P['Hips'][_a:_a+_n]; _b=lisse(_b,1.5)-lisse(_b,90); _c=_P['Spine1'][_a:_a+_n]; _c=lisse(_c,1.5)-lisse(_c,90); print('VIE',_r.std(0).round(2),_b.std(0).round(4),_c.std(0).round(4))
+def vie(x,t): u=max(0,min(_n-2,t*24)); i=int(u); return x[i]*(1-u+i)+x[i+1]*(u-i)
 def tete(t):
     e,_=voix(t); k=smooth(TP,TP+.55,t); k2=smooth(TP+.9,TP+1.6,t)
     p=key([(0,10),(.9,-5),(3.2,-7),(5.2,8),(5.9,10),(6.5,-4),(9.2,2),(FIN2,13),(TP,13),(TP+.5,-5),(TP+1.5,0)],t); y=key([(0,0),(1,5),(3.4,-7),(5.5,4),(7.5,-6),(9.5,3),(TP,2),(TP+.15,-3),(TP+.6,24),(TP+1.7,14)],t); r=key([(0,3),(1.4,-5),(4,5),(6,-3),(8.5,6),(TP,0),(TP+.6,4),(TP+1.6,-9)],t)
-    return V((p+2.0*sin(t*1.3)-3*e*(1-k),y,r+1.2*sin(t*.9+1)))
+    v=vie(_r,t); return V((p+v[0]-3*e*(1-k),y+v[2],r+v[1]))
 # regard naturel : petits sauts rapides puis pauses (jamais un glissement lent), les yeux partent avant la tête
 SC=[(0,0,-9),(.72,3,12),(1.9,-2,14),(2.55,1,11),(3.6,-4,13),(4.4,2,9),(5.95,1,12),(6.9,4,8),(7.7,3,-5),(8.8,-2,6),(9.7,2,10),(10.4,0,-4),(TP+.02,20,2),(TP+.75,16,5),(TP+1.45,9,0),(TP+2.2,12,2)]
 def saut_(t,i):
@@ -55,10 +59,10 @@ def saut_(t,i):
 def upd(t):
     e,z=voix(t); e0=voix(t)[0]; k=smooth(TP+.05,TP+.45,t); j=smooth(TP+.55,TP+1.25,t); h=tete(t); v=(tete(t)-tete(t-.10)); v2=(tete(t-.10)-tete(t-.24)); lag=(-v.x*.9-v2.x*.6,-v.z*.8-v2.z*.5,-v.y*.5-v2.y*.4)
     ant=sin(pi*min(1,max(0,(t-TP)/.28)))*(t<TP+.28); saut=exp(-max(0,t-TP-.35)*4)*sin(max(0,t-TP-.35)*13)*(t>TP+.35)
-    bob=.018*sin(t*2.0)-.05*ant+.07*saut; g_=mele(PRIE,COUCOU,0)
+    vb=vie(_b,t)*.5; vc=vie(_c,t)*.5; bob=.010*sin(t*2.0)+vb[2]-.05*ant+.07*saut; g_=mele(PRIE,COUCOU,0)
     wv=smooth(TP+1.0,TP+1.5,t); dr=COUCOU; o=sin((t-TP-1.2)*13)*wv; cou=((.78+.02*o,-.16,.42),(.98+.07*o,-.34,.98),(.10+.38*o,-.05,1),(0,1,0))
     aR=mele(PRIE,cou,wv) ; aL=mele(PRIE,((.60,-.05,.33),(.34,-.52,.62),(-.75,.10,.55),(.15,1,.1)),wv); aR=tuple(V(x)+V((0,0,.012*sin(t*2.0))) for x in aR); aL=tuple(V(x)+V((0,0,.012*sin(t*2.0))) for x in aL)
-    g.pose(bob=bob,sway=.02*sin(t*.8)+.04*k,lean=2+3*(1-k),head=(h.x,h.y*1.0,h.z),armL=aL,armR=aR,lag=lag)
+    g.pose(bob=bob,sway=vb[0]+.04*k,lean=2+3*(1-k)-60*(vc[1]-vb[1]),head=(h.x,h.y*1.0,h.z),armL=aL,armR=aR,lag=lag)
     bl=max([0]+[1-abs((t-b)/.095) if abs(t-b)<.095 else 0 for b in BL+[TP+.06,TP+2.3]]); bl=ease(bl*1.35)
     ferme=max(smooth(4.95,5.25,t)*(1-smooth(5.85,6.15,t)),smooth(FIN2-.15,FIN2+.2,t)*(1-smooth(TP+.02,TP+.18,t))); bl=max(bl,ferme)
     sad=1-k; surp=smooth(TP+.05,TP+.25,t)*(1-smooth(TP+.45,TP+.8,t)); joy=smooth(TP+.5,TP+1.0,t); trm=.05*sin(t*31)*sad*(e<.15)*(t>3.0)

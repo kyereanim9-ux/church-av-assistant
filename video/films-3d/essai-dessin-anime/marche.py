@@ -1,6 +1,6 @@
 import sys; A=sys.argv[:]; exec(open('vivant.py').read()); voix=None
 scene=A[1]; fr=[int(x) for x in A[2].split(',')]; out=A[3]; W=int(os.environ.get('W','1080')); Q_=int(os.environ.get('Q','3'))
-g=Vivante(); SCN=dict(joie=('Female1_A15_SkipToStand',0,4.25,-14,(.1,-1.5)),triste=('Female1_B24_WalkToCrouch',1.1,7.0,12,(0,-1.0)))[scene]; g.mocap(*SCN)
+g=Vivante(); SCN=dict(joie=('Female1_A15_SkipToStand',0,4.25,-14,(.1,-1.5)),triste=('Female1_B24_WalkToCrouch',1.1,6.3,12,(0,-1.0)))[scene]; g.mocap(*SCN)
 TP=99; exec(open('chambre.py').read().replace('boite((2.0,2.7,.75)','boite((2.75,2.7,.75)').replace('(1.75','(2.45').replace('1.75+e','2.45+e'))
 clef=light((-3.2,-4.6,5.2),330,(1,.84,.68),2.2,(0,0,2.0)); light((-3.4,2.6,4.6),260,(.42,.60,1),1.6,(0,0,2)); light((3.0,2.2,4.8),170,(1,.60,.30),1.2,(0,0,2)); light((.5,-7,2.6),42,(.80,.86,1),3,(0,0,2)); light((1.5,1.0,5.5),90,(1,.62,.32),1.5,(1.2,Y,3))
 setup(W,W*16//9,Q_); S.world.node_tree.nodes['Background'].inputs[1].default_value=.18
