@@ -132,3 +132,13 @@ d'images à côté).
   après le calcul (`col.py`), donc sans bruit.
 - **Regard** : borner les yeux par rapport à la tête. **Luminosité** : regarder l'image finale sur fond clair, éclaircir si besoin.
 - **Service gratuit Kaggle** : conditions = usage non commercial seulement (lu le 1er janvier 2027).
+
+## Style « film animé » des adultes (1er janvier, Daniel et Grace)
+
+- **Ne pas étirer un visage réaliste** pour faire « animé » : le résultat fait peur. Mettre une vraie tête de dessin animé
+  (celle de la petite fille, forme et coiffure adaptées) sur le corps réaliste : `essai-daniel-grace/anime/tete.py`.
+- Barbe et cheveux = une forme nette, jamais des poils collés. Cou = tube recalculé à chaque image entre la tête et le buste.
+- **Pieds** : mesurer le point le plus bas des chaussures à chaque image et poser le personnage dessus (`au_sol`).
+- **Mains qui se touchent** : vérifier en gros plan qu'une main est posée sur l'autre, jamais dedans.
+- Manches et mains des femmes : affiner (bras 0,7, mains 0,8), sinon le pull standard donne des bras d'homme.
+- Finir sur un gros plan du sourire : en plan large, on ne le voit pas.

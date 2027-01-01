@@ -104,7 +104,7 @@ def L1():   # il se lève et va vers elle
         T(6.5+t); pg.appliquer(grace(pg,6.5+t)); k=min(1,t/1.25); b=monter(pd,k,t); w=ease((t-1.10)/.45)
         if w>0: i=min(m.N-1,i0+int(round((t-1.10)*24))); b2={n:x for n,x in mc(i).items() if n in b}; of=V((m.pos[i][0]-m.pos[i0][0],-.50+m.pos[i][1]-m.pos[i0][1],0)); ro=b2['root']; cur=V(m.pos[i]); dr=(d.rig.data.bones['root'].matrix_local.to_3x3().inverted()@(V((of.x,of.y,cur.z))-cur)); ro=Matrix.Translation(dr)@ro; b2['root']=ro; b=melange(b,b2,w)
         q_=ease((t-.5)/.9)
-        for n_,an_ in(('head',20),('neck02',12),('neck01',8)): b[n_]=b[n_]@Matrix.Rotation(R(an_*q_*(1-.45*ease((t-1.3)/.9))),4,'Y')@Matrix.Rotation(R(an_*.62*w),4,'X')
+        for n_,an_ in(('head',20),('neck02',12),('neck01',8)): b[n_]=b[n_]@Matrix.Rotation(R(an_*q_*(1-.45*ease((t-1.3)/.9))),4,'Y')@Matrix.Rotation(R(an_*.70*max(w,q_)),4,'X')
         pd.appliquer(b); d.rig.rotation_euler=(0,0,lerp_(R(-8),R(48),ease((t-.9)/1.1))); au_sol(d,w>0); [doigts(a,s_,c) for a,s_,c in((g,'L',22),(g,'R',18),(d,'L',22),(d,'R',22))]
         C.view_layer.update(); e=d.eye(); d.face(t,{'triste':.35,'tendre':.25},g.eye()); g.face(t,{'triste':.7},(GX+1,-2.2,.35)); q=ease(t/2.3); put((lerp_(.85,1.15,q),lerp_(-3.5,-3.8,q),lerp_(.75,1.0,q)),(lerp_(-.55,-.12,q),0,lerp_(.92,1.20,q)),V((e.x,e.y,e.z-.2)))
     return u
@@ -137,7 +137,13 @@ def F1():   # tous les deux
         T(14+t); k=smooth(.3,1.1,t); pg.appliquer(grace(pg,14+t,tete=(lerp_(16,9,k),-16,4),lat=-2,mains=mains_grace(pg,g,1,t))); pd.appliquer(daniel_genou(pd,d,5+t,1,1)); doigts(g,'L',22); doigts(g,'R',13); doigts(d,'L',22); doigts(d,'R',13)
         face2(g,d,t,smooth(.2,.45,t),smooth(.5,1.5,t)); q=ease(t/3.6); put((lerp_(-1.85,-1.12,q),lerp_(-2.05,-1.62,q),lerp_(1.20,1.30,q)),(GX-.03,lerp_(-.56,-.43,q),lerp_(.90,1.13,q)),g.eye().lerp(d.eye(),.35))
     return u
-SC.update(D1=D1,L1=L1,G1=G1,M1=M1,F1=F1)
+def S1():   # fin : le sourire de Grace, de près
+    T,g,d,pg,pd=prep(1); light('AREA',(-.35,-1.3,1.75),9,(1,.82,.62),.5,target=(GX,0,1.2)); put=cam((0,-1,1),(0,1,1),66,2.2)
+    def u(t_):
+        t=t_+2.1; T(14+t); k=smooth(.3,1.1,t); pg.appliquer(grace(pg,14+t,tete=(lerp_(9,5,ease(t_/1.2)),-15,lerp_(3,7,ease(t_/1.3))),lat=-2,mains=mains_grace(pg,g,1,t))); pd.appliquer(daniel_genou(pd,d,5+t,1,1)); doigts(g,'L',22); doigts(g,'R',13); doigts(d,'L',22); doigts(d,'R',13)
+        face2(g,d,t,1,lerp_(.75,1.15,smooth(0,.8,t_))); e=g.eye(); q=ease(t_/1.6); put((lerp_(-.16,-.08,q),e.y-lerp_(1.62,1.50,q),e.z+.08),(e.x-.05,e.y,e.z-.07),e)
+    return u
+SC.update(S1=S1,D1=D1,L1=L1,G1=G1,M1=M1,F1=F1)
 def portrait(w,plein=False):
     a=Acteur(w,(0,0,0),0,2); H_=a.rig.data.bones['eye.L'].head_local.z
     box((0,2.2,1.5),(7,.1,4),WALL); box((0,0,-.05),(7,7,.1),FLOOR); light('AREA',(-1.6,-2.2,2.5),75,(1,.80,.58),1,target=(0,0,1.4)); light('AREA',(2,1.2,2.2),60,(.5,.65,1),1,target=(0,0,1.4)); light('AREA',(.5,-3,1.6),14,(1,.9,.8),2,target=(0,0,1.3))
