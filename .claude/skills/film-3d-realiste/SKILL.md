@@ -34,6 +34,39 @@ Exemple complet : `video/films-3d/essai-v2/` (film « L'assiette »).
 10. **Son** : chaque grand geste a son bruit, et un moment fort a le silence.
 11. **Étalonnage** : contraste léger, grain discret, en tout dernier.
 
+## Deux styles possibles
+
+- **Réaliste** (`video/films-3d/essai-v2/`) : vrais corps humains, longues heures
+  de dessin, le moindre défaut se voit.
+- **Dessin animé 3D** (`video/films-3d/essai-dessin-anime/`) : formes rondes, grandes
+  émotions, plus facile à rendre vivant. Personnages toujours **inventés**,
+  jamais copiés d'un autre créateur.
+
+## Des yeux qui ne font pas peur
+
+- Peu de blanc autour de l'iris : iris large, paupière posée dessus.
+- Un grand reflet et un petit, pas plus. Pas de reflet carré de lampe.
+- Iris plus clair en bas qu'en haut, avec de fines fibres.
+- Le regard **saute** en moins d'un dixième de seconde puis se pose. Il ne
+  glisse jamais lentement. Les yeux partent avant la tête.
+
+## Un mouvement qui n'est pas robotique
+
+- Préparation (petit recul), geste, dépassement léger, retour au calme.
+- Rien ne bouge en même temps : yeux, tête, corps, puis cheveux et tissu.
+- Pieds fixés au sol ; quand l'épaule avance, la hanche opposée recule.
+- Pour marcher, s'asseoir ou porter : partir de **mouvements de vraies
+  personnes** (captation de mouvement), par exemple ACCAD, Ohio State
+  University (CC BY 3.0 : citer la source), plutôt que de tout inventer.
+- Tissus et cheveux : une vraie simulation, même légère.
+
+## Caméra et pluie
+
+- Un seul mouvement de caméra par plan : avancer = intimité, reculer = solitude,
+  par-dessus l'épaule = dialogue, mise au point qui change = révélation.
+- Pluie crédible : sol mouillé plus foncé, flaques, ronds dans l'eau, pluie
+  éclairée de derrière, reflets étirés, buée, lumière chaude à l'intérieur.
+
 ## Pièges déjà rencontrés
 
 - **Flou** : dessiner directement en 1080×1920. Ne jamais agrandir.
@@ -57,3 +90,12 @@ nuit), geo_decodes (13 mots-clés), varunmahaan_ (mouvement, lumière, caméra,
 son), un Reel « 8 étapes » Claude + Blender, et nick_saraev (outils gratuits).
 Écarté : Hunyuan3D demande une grosse carte graphique (environ 16 Go), que la
 machine de Claude n'a pas.
+
+Dix-sept autres Reels le même jour, surtout : « Mac » de Mukaram Hussain (dessin
+animé 3D avec Claude et Blender), 15 mots du mouvement (Wukong), mots de la
+pluie, mouvements de caméra, chapter28 (peau, yeux, mains et tissu par le code ;
+vraie captation de mouvement ACCAD ; carte graphique nécessaire).
+Outils payants vus, à ne jamais utiliser sans donner le prix et attendre un
+oui : Higgsfield, Magnific. Skill gratuit vu, à relire avant toute
+installation : `sanskarprajapati/claude-2D-animation` (demande un générateur
+d'images à côté).
