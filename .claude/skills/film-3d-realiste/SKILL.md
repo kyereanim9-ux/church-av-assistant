@@ -119,3 +119,16 @@ Outils payants vus, à ne jamais utiliser sans donner le prix et attendre un
 oui : Higgsfield, Magnific. Skill gratuit vu, à relire avant toute
 installation : `sanskarprajapati/claude-2D-animation` (demande un générateur
 d'images à côté).
+
+## Leçons du 1er janvier au soir (taille, tremblements, lumière)
+
+- **Taille d'un enfant** : mesurer, ne pas juger à l'œil. Enfant de 4 ans = 1,05 m ; porte 2,05 m (deux fois sa taille) ;
+  rebord de fenêtre vers 0,90 m (85 % de sa taille) ; lit 1,90 m de long. Toujours mettre une porte ou un meuble d'adulte
+  dans le plan large, et filmer à hauteur d'adulte : une caméra basse et proche transforme un enfant en géant.
+- **Réduire le personnage, pas la chambre** : un objet vide parent (personnage + accessoires) réduit autour d'un point du sol.
+- **Tremblements** : ils viennent des détails fins (boucles, tricot, mains, rideaux) calculés avec trop peu d'échantillons.
+  `tremble.py` montre où ça bouge. Au moins 16 échantillons, relief du tissu faible, mouvements lissés, puis `stable.py`.
+- **Lumière de contour + halo doux** (Reel Dhc7XVkoCci) : une lampe chaude et une froide derrière le personnage, halo ajouté
+  après le calcul (`col.py`), donc sans bruit.
+- **Regard** : borner les yeux par rapport à la tête. **Luminosité** : regarder l'image finale sur fond clair, éclaircir si besoin.
+- **Service gratuit Kaggle** : conditions = usage non commercial seulement (lu le 1er janvier 2027).
