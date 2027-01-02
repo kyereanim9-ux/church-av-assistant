@@ -166,3 +166,18 @@ Leçons du jour :
 - **Une seule échelle** : tout en mètres. Mesurer la taille totale du personnage, tête comprise, avant de le poser dans un décor.
 - **Cadrage** : repérer les visages à cinq moments du plan avant le calcul ; un cadrage refait à chaque image tremble.
 - **Enfant à côté de ses parents** : la tête de l'enfant doit être à peine plus large que celle des adultes, sinon il a l'air d'un géant, même à la bonne taille (retour du 2 janvier). Toujours vérifier l'enfant ET les parents dans la même image.
+
+## Un enfant doit ressembler à un enfant (pas à une grand-mère)
+
+- Ce qui vieillit un personnage : buste plus large que la tête, ventre en cloche, gros cou, gros bras, grandes mains, sourcils épais et bas.
+- Enfant de 3 ans stylisé : buste plus étroit que la tête, épaules étroites et tombantes, cou fin et court, bras et jambes fins, petites mains, environ 3 têtes de haut.
+- Visage jeune : grands yeux placés bas, petit nez, sourcils fins, joues pleines, menton doux, grand front.
+- Marche : varier un peu la durée et la longueur de chaque pas (5 à 10 %), sinon elle paraît mécanique. Recaler ensuite les bruits de pas.
+
+## Les mains ne flottent jamais
+
+- Une main au repos touche toujours quelque chose : cuisse, genou, autre main, accoudoir.
+- Mesurer le contact au lieu de le juger à l'œil : lancer des rayons de la main vers la surface, chercher la position où la paume et chaque doigt sont à 1 ou 2 mm, puis plier chaque doigt jusqu'à ce qu'il touche (`essai-daniel-grace/contact.py`).
+- Enregistrer la main dans le repère de la cuisse : elle suit la jambe quand la personne se lève. Refaire la mesure pour chaque posture (assis, à genoux).
+- Se lever : les mains poussent sur les cuisses, puis glissent vers l'extérieur et pendent le long du corps, sans traverser la jambe.
+- Deux mains qui se tiennent : doigts presque droits et détendus, le pouce se referme en dernier.
