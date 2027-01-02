@@ -43,7 +43,7 @@ def e_base(t,z=1.03,lean=0,tete=(0,0,0),av=0):
 PD=lambda z=.205,y=0,dx=.0:{'Left':((.20+dx,y,z),6,0,(.1,-1,.1)),'Right':((-.20-dx,y,z),-6,0,(-.1,-1,.1))}
 def vers(f,sg,p): return f['CH']@np.array([sg*p[0],p[1],p[2]])
 def bras(f,a,b=None): b=b or a; f['mains']={'Left':(vers(f,1,a[0]),f['CH']@np.array([a[1][0],a[1][1],a[1][2]])),'Right':(vers(f,-1,b[0]),f['CH']@np.array([-b[1][0],b[1][1],b[1][2]]))}; return f
-LONG=((.50,-.14,.02),(1,.3,0)); TEN=((.34,-.72,.86),(1,.1,-.5)); COU=((.20,-.74,.92),(1,.1,-.2)); MAINS=((.085,-.50,.74),(.45,.1,-1)); YEUX=((.25,-.62,1.28),(1,-.1,-.6)); GENOUX=((.24,-.66,.10),(1,.2,.1))
+LONG=((.50,-.14,.02),(1,.3,0)); TEN=((.34,-.72,.86),(1,.1,-.5)); COU=((.20,-.74,.92),(1,.1,-.2)); MAINS=((.125,-.50,.72),(.02,.1,-1)); YEUX=((.25,-.62,1.28),(1,-.1,-.6)); GENOUX=((.24,-.66,.10),(1,.2,.1))
 def mel(a,b,k): return (tuple(x+(y-x)*k for x,y in zip(a[0],b[0])),tuple(x+(y-x)*k for x,y in zip(a[1],b[1])))
 def e_debout(t,D,**o): f=e_base(t,tete=o.get('tete',(0,0,0))); f['pieds']=PD(); return bras(f,LONG)
 def e_assis(t,D,sol=False,**o):
@@ -132,10 +132,10 @@ def jupe_vive(a,m,a_genoux=False,o=None,n=110,m_=54):
     h=lambda b:V(a.pb[b].head); L,R_=h('upperleg01.L'),h('upperleg01.R'); hp=(L+R_)/2; kl,kr,al,ar=h('lowerleg01.L'),h('lowerleg01.R'),h('foot.L'),h('foot.R'); kn,an=(kl+kr)/2,(al+ar)/2; X=(L-R_).normalized(); up=(V(a.pb['spine05'].tail)-hp).normalized() if 'spine05' in a.pb else V((0,0,1)); up=(up+V((0,0,1))).normalized()
     f=(kn-hp).normalized(); g=(an-kn).normalized(); cr_=lambda d:(lambda y:y.normalized())(X.cross(d)*-1); fr=lambda d:(lambda y:y if y.dot(V((0,-1,.25)))>0 else -y)(cr_(d)); ec=lambda u,v,y:abs((u-v).dot(y))/2; la=lambda u,v:abs((u-v).dot(X))/2
     if a_genoux: 
-        c=V((hp.x,(kn.y+an.y)/2-.02,.02)); F=V((0,-1,0)); dp=(an.y-kn.y)/2+.09; S_=[(hp+up*.150,X,fr(-up),.112,.070),(hp+up*.135,X,fr(-up),.143,.104),(hp+up*.07,X,fr(-up),.186,.137),(hp+V((0,0,-.05)),X,F,.195,.145),(hp.lerp(c,.45)+V((0,-.02,0)),X,F,.200,.165),(V((c.x,c.y-.01,.13)),X,F,.215,dp*.92),(V((c.x,c.y,.030)),X,F,.245,dp+.03)]
+        c=V((hp.x,(kn.y+an.y)/2-.02,.02)); F=V((0,-1,0)); dp=(an.y-kn.y)/2+.09; S_=[(hp+up*.150,X,fr(-up),.100,.064),(hp+up*.135,X,fr(-up),.126,.088),(hp+up*.07,X,fr(-up),.166,.122),(hp+V((0,0,-.05)),X,F,.195,.145),(hp.lerp(c,.45)+V((0,-.02,0)),X,F,.200,.165),(V((c.x,c.y-.01,.13)),X,F,.215,dp*.92),(V((c.x,c.y,.030)),X,F,.245,dp+.03)]
     else:
         y1,y2=fr(f),fr(g); ym=(y1+y2).normalized(); y0=(fr(-up)+y1).normalized(); asis=max(0,min(1,(f.dot(V((0,-1,0)))-.2)/.6)); fl=lambda x,y:x+(y-x)*asis
-        S_=[(hp+up*.150,X,fr(-up),.112,.070),(hp+up*.135,X,fr(-up),.143,.104),(hp+up*.07,X,(fr(-up)*2+y1).normalized(),.186,.137),(hp.lerp(kn,.22),X,y0.lerp(y1,.5).normalized(),.192,fl(.145,.118)),(hp.lerp(kn,.55),X,y1,.125+la(kl,kr)*.9,fl(.130,.092)+ec(kl,kr,y1)*.5),(hp.lerp(kn,.88),X,y1,.110+la(kl,kr),fl(.120,.078)+ec(kl,kr,y1)),(kn+ym*.03*asis,X,ym,.105+la(kl,kr),fl(.122,.080)+ec(kl,kr,ym)),(kn.lerp(an,.22)+y2*.03*asis,X,y2,.118+la(kl,kr)*.5+la(al,ar)*.5,fl(.130,.095)+max(ec(kl,kr,y2),ec(al,ar,y2)*.5)),(kn.lerp(an,.46),X,y2,.135+la(al,ar),fl(.145,.125)+ec(al,ar,y2)*.7),(kn.lerp(an,.68),X,y2,.150+la(al,ar),.160+ec(al,ar,y2)*.8)]
+        S_=[(hp+up*.150,X,fr(-up),.100,.064),(hp+up*.135,X,fr(-up),.126,.088),(hp+up*.07,X,(fr(-up)*2+y1).normalized(),.166,.122),(hp.lerp(kn,.22),X,y0.lerp(y1,.5).normalized(),.192,fl(.145,.118)),(hp.lerp(kn,.55),X,y1,.125+la(kl,kr)*.9,fl(.130,.092)+ec(kl,kr,y1)*.5),(hp.lerp(kn,.88),X,y1,.110+la(kl,kr),fl(.120,.078)+ec(kl,kr,y1)),(kn+ym*.03*asis,X,ym,.105+la(kl,kr),fl(.122,.080)+ec(kl,kr,ym)),(kn.lerp(an,.22)+y2*.03*asis,X,y2,.118+la(kl,kr)*.5+la(al,ar)*.5,fl(.130,.095)+max(ec(kl,kr,y2),ec(al,ar,y2)*.5)),(kn.lerp(an,.46),X,y2,.135+la(al,ar),fl(.145,.125)+ec(al,ar,y2)*.7),(kn.lerp(an,.68),X,y2,.150+la(al,ar),.160+ec(al,ar,y2)*.8)]
     K=len(S_); cr=lambda p0,p1,p2,p3,t:p1+(p2-p0)*.5*t+(p0*2-p1*5+p2*4-p3)*.5*t*t+(p1*3-p0-p2*3+p3)*.5*t**3; vs=np.zeros((m_*n,3)); th=2*pi*np.arange(n)/n; ct,st=np.cos(th),np.sin(th); ex=np.sign(ct)*abs(ct)**.8; ey=np.sign(st)*abs(st)**.8
     for j in range(m_):
         u=j/(m_-1)*(K-1); i=min(K-2,int(u)); t=u-i; q=[cr(S_[max(0,i-1)][z],S_[i][z],S_[i+1][z],S_[min(K-1,i+2)][z],t) for z in range(5)]; v=j/(m_-1); x,y=np.array(q[1].normalized()),np.array(q[2].normalized()); pl=(.0025+.020*v**2.2)*np.sin(th*11+1.3*np.sin(th*2)+v*1.2)+.008*v*np.sin(th*5+2); w=np.array(q[0])+x*(ex*(q[3]+pl))[:,None]+y*(ey*(q[4]+pl))[:,None]; w[:,2]=np.maximum(w[:,2],.012+.004*np.sin(th*7)); vs[j*n:(j+1)*n]=w
@@ -143,11 +143,14 @@ def jupe_vive(a,m,a_genoux=False,o=None,n=110,m_=54):
         me=bpy.data.meshes.new('jupe'); me.from_pydata([tuple(v) for v in vs],[],[(j*n+q,j*n+(q+1)%n,(j+1)*n+(q+1)%n,(j+1)*n+q) for j in range(m_-1) for q in range(n)]); me.polygons.foreach_set('use_smooth',[True]*len(me.polygons)); o=bpy.data.objects.new('jupe',me); C.collection.objects.link(o); d=o.modifiers.new('s','SOLIDIFY'); d.thickness=.004; me.materials.append(m); o.parent=a.rig
     else: o.data.vertices.foreach_set('co',vs.ravel()); o.data.update()
     return o
-def rentrer(a,z):   # le gilet rentre sous la ceinture de la jupe
+def rentrer(a,z):   # le gilet tombe par-dessus la ceinture de la jupe
     for x in a.o:
-        if x.type=='MESH' and x is not a.body and ('sweater' in x.name or 'cardigan' in x.name or 'shirt' in x.name or 'top' in x.name) and not x.hide_render:
-            ids=[v.index for v in x.data.vertices if v.co.z<z and abs(v.co.x)<.24]
-            if ids: g=x.vertex_groups.new(name='sousjupe'); g.add(ids,1,'REPLACE'); m=x.modifiers.new('sj','MASK'); m.vertex_group='sousjupe'; m.invert_vertex_group=True
+        if x.type=='MESH' and x is not a.body and ('sweater' in x.name or 'cardigan' in x.name) and not x.hide_render:
+            g=x.vertex_groups.new(name='surjupe')
+            for v in x.data.vertices:
+                k=ease((z+.07-v.co.z)/.07) if abs(v.co.x)<.24 else 0
+                if k>0: g.add([v.index],k,'REPLACE')
+            m=x.modifiers.new('sj','DISPLACE'); m.strength=.030; m.mid_level=0; m.vertex_group='surjupe'; print('gilet',x.name,len(x.data.vertices),flush=True)
 # ---------- visages des adultes, avec larmes ----------
 def visage_adulte(a,t,humeur,cible):
     C.view_layer.update(); _suivre(a); _cou(a); d=a.T.f.matrix_world.inverted()@V(cible); h_=math.degrees(math.atan2(d.x,-d.y)); v_=math.degrees(math.asin(max(-1,min(1,d.z/max(1e-6,d.length))))); c=lambda x,l:l*math.tanh(x/l); b=max([max(0,smooth(x-.09,x,t) if t<x else 1-smooth(x+.03,x+.20,t)) for x in a.bl]+[0]); v={k:0 for k in VIS['neutre']}
