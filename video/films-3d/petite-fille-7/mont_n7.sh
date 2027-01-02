@@ -1,0 +1,3 @@
+cd /tmp/claude-0/s/818852894577/scratchpad/toon; rm -f l7.txt; cv/bin/python neige_tout.py && cv/bin/python neige5.py tout || exit 1
+for f in n7n/P?_*.png; do echo "file '$PWD/$f'"; echo "duration 0.0416667"; done > l7.txt
+ffmpeg -y -v error -f concat -safe 0 -i l7.txt -i son7.wav -vf "fps=24,eq=gamma=1.15:contrast=1.03:saturation=1.05,scale=1080:1920:flags=lanczos:out_color_matrix=bt709:out_range=tv,vignette=PI/8,fade=t=in:d=0.3,fade=t=out:st=14.05:d=0.5,format=yuv420p" -af "volume=9dB,alimiter=limit=0.9" -c:v libx264 -color_range tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -crf 16 -preset slow -c:a aac -b:a 192k -shortest -movflags +faststart le-doudou-essai-6.mp4
