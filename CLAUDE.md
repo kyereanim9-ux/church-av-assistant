@@ -100,5 +100,6 @@ when no `DATABASE_URL` is available in the session.
 - `animate` (`.claude/skills/animate/`): `/animate <idea>` writes the story and prompts for an animated short film.
 - `retention-reels` (`.claude/skills/retention-reels/`): how to keep viewers to the end of a short video; read it before writing or editing any Reel or Short.
 - `film-3d-realiste` (`.claude/skills/film-3d-realiste/`): free step-by-step method for realistic, natural 3D films with Blender; read it before making or improving any 3D film.
+- `sons-earshot` (`.claude/skills/sons-earshot/`): free sound effects for videos (steps, rain, wind, cloth), made locally with Earshot.
 - `hyperframes` plugin (enabled in `.claude/settings.json`): animated videos from HTML, with voice-over and sound effects. Local French voice needs `pip install kokoro-onnx soundfile`.
 - `films/` : films animés HyperFrames (hors application, ne jamais importer depuis `src/`).
