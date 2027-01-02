@@ -5,7 +5,8 @@ import os,sys; sys.path.insert(0,os.getcwd())
 _s=open('jeu4.py').read(); _i=_s.index("shot,fr,out,SPP,RES="); FIN=_s[_i:]; exec(_s[:_i])
 HIST=json.load(open(os.environ['HISTOIRE'])); PL={p['plan']:p for p in HIST['plans']}
 # ---------- la petite fille, chargée dans son propre atelier ----------
-ENF=.302   # 1 unité du modèle = 30 cm ; elle mesure 1,07 m sans les couettes
+ENF=.285   # 1 unité du modèle = 28,5 cm
+TET=.72    # tête de l'enfant : à peine plus large que celle des parents ; elle mesure environ 0,92 m sans les couettes
 NB={'__name__':'enfant'}
 def enfant_atelier():
     if 'Petite' in NB: return NB
@@ -17,7 +18,7 @@ rM=lambda ax,d:np.array(Matrix.Rotation(R(d),3,ax))
 class Enfant:
     """une image = bassin, buste, tête, chevilles, mains ; les cheveux suivent tout seuls"""
     def __init__(s,lieu,turn,images):
-        G=enfant_atelier(); s.G=G; s.q=q=G['Petite']((0,0,0)); s.R=empty(lieu); s.R.scale=(ENF,)*3; s.R.rotation_euler=(0,0,turn); q.root.parent=s.R; q.F=[s.image(**f) for f in images]; q.N=len(q.F); q.suite(q.N); s.N=q.N
+        G=enfant_atelier(); s.G=G; s.q=q=G['Petite']((0,0,0)); s.R=empty(lieu); s.R.scale=(ENF,)*3; s.R.rotation_euler=(0,0,turn); q.root.parent=s.R; q.hd.scale=(TET,)*3; q.F=[s.image(**f) for f in images]; q.N=len(q.F); q.suite(q.N); s.N=q.N
         s.bl=[]; r=random.Random(4); x=.7
         while x<60: s.bl.append(x); x+=r.uniform(2,4.2)
     def image(s,hip,HP,CH,HD,pieds,mains):
@@ -47,8 +48,8 @@ LONG=((.50,-.14,.02),(1,.3,0)); TEN=((.34,-.72,.86),(1,.1,-.5)); COU=((.20,-.74,
 def mel(a,b,k): return (tuple(x+(y-x)*k for x,y in zip(a[0],b[0])),tuple(x+(y-x)*k for x,y in zip(a[1],b[1])))
 def e_debout(t,D,**o): f=e_base(t,tete=o.get('tete',(0,0,0))); f['pieds']=PD(); return bras(f,LONG)
 def e_assis(t,D,sol=False,**o):
-    z=.36 if sol else 1.88; f=e_base(t,z,2,o.get('tete',(4,0,0))); bal=0 if sol else .05*sin(t*2.6)
-    f['pieds']={'Left':((.22,-.80,.24),8,55,(.3,0,1)),'Right':((-.22,-.80,.24),-8,55,(-.3,0,1))} if sol else {'Left':((.22,-.74,1.55+bal),5,5,(.1,-.6,1)),'Right':((-.22,-.74,1.55-bal),-5,5,(-.1,-.6,1))}; return bras(f,GENOUX)
+    z=.36 if sol else .459/ENF+.36; f=e_base(t,z,2,o.get('tete',(4,0,0))); bal=0 if sol else .05*sin(t*2.6)
+    f['pieds']={'Left':((.22,-.80,.24),8,55,(.3,0,1)),'Right':((-.22,-.80,.24),-8,55,(-.3,0,1))} if sol else {'Left':((.22,-.74,z-.33+bal),5,5,(.1,-.6,1)),'Right':((-.22,-.74,z-.33-bal),-5,5,(-.1,-.6,1))}; return bras(f,GENOUX)
 def e_prier(t,D,**o):
     k=sm5(.1,.8,t) if o.get('debut') else 1; f=e_base(t,.68,6,(16*k,0,0)); f['pieds']={'Left':((.20,.42,.20),0,-62,(.1,-1,-.2)),'Right':((-.20,.42,.20),0,-62,(-.1,-1,-.2))}; return bras(f,mel(GENOUX,MAINS,k))
 def e_pleurer(t,D,**o):

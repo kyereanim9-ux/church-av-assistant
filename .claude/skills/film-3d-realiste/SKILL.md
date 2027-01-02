@@ -160,3 +160,4 @@ Leçons du jour :
 - **Jupe** : la recalculer à chaque image d'après les jambes (`jupe_vive`).
 - **Une seule échelle** : tout en mètres. Mesurer la taille totale du personnage, tête comprise, avant de le poser dans un décor.
 - **Cadrage** : repérer les visages à cinq moments du plan avant le calcul ; un cadrage refait à chaque image tremble.
+- **Enfant à côté de ses parents** : la tête de l'enfant doit être à peine plus large que celle des adultes, sinon il a l'air d'un géant, même à la bonne taille (retour du 2 janvier). Toujours vérifier l'enfant ET les parents dans la même image.

@@ -5,7 +5,7 @@ Il n'y a plus de mouvement à recoder pour chaque film.
 
 ## Ce qui existe
 
-- **Personnages** : `Enfant` (petite fille, 1,07 m, toujours en pyjama fermé), `Daniel` (`N`), `Grace` (`R`, jupe qui suit ses jambes).
+- **Personnages** : `Enfant` (petite fille, environ 0,92 m, tête à peine plus large que celle des parents, toujours en pyjama fermé), `Daniel` (`N`), `Grace` (`R`, jupe qui suit ses jambes).
 - **Lieux** : `salon` (soir de pluie), `chambre` (nuit de neige, ramenée en mètres).
 - **Gestes des adultes** : `debout`, `marcher`, `assis`, `lever`, `asseoir`, `prier` (`"options":{"assise":true}` pour assis), `pleurer`, `serrer` (deux adultes), `accueillir` (à genoux, pour l'enfant).
 - **Gestes de l'enfant** : `debout`, `marcher`, `assis` (canapé, ou `"options":{"sol":true}`), `prier`, `pleurer`, `sauter`, `serrer` (court dans les bras du parent).
