@@ -5,8 +5,8 @@ import os,sys; sys.path.insert(0,os.getcwd())
 _s=open('jeu4.py').read(); _i=_s.index("shot,fr,out,SPP,RES="); FIN=_s[_i:]; exec(_s[:_i])
 HIST=json.load(open(os.environ['HISTOIRE'])); PL={p['plan']:p for p in HIST['plans']}
 # ---------- la petite fille, chargée dans son propre atelier ----------
-ENF=.285   # 1 unité du modèle = 28,5 cm
-TET=.72    # tête de l'enfant : à peine plus large que celle des parents ; elle mesure environ 0,92 m sans les couettes
+ENF=.272   # 1 unité du modèle = 27 cm
+TET=.66    # tête de l'enfant : à peine plus large que celle des parents ; elle mesure environ 0,84 m sans les couettes
 NB={'__name__':'enfant'}
 def enfant_atelier():
     if 'Petite' in NB: return NB
@@ -67,7 +67,7 @@ def e_bras(t,D,**o):   # elle court vers le parent à genoux (trois petits pas),
     yh=float(np.mean([np.interp(t+d,[.08,.38,.70,1.05],[rec,.66,.17,-.06]) for d in(-.1,-.05,0,.05,.1)])); m=sm5(.05,.25,t)*(1-sm5(.95,1.2,t)); f=e_base(t,1.03-.03*m+.03*m*abs(sin((t-.1)*pi/.32)),5*m+7*k,(-5*m-4*k,0,15*k),yh); f['pieds']=P_; a=mel(LONG,TEN,sm5(.1,.6,t)); return bras(f,mel(a,COU,k))
 def e_marcher(t,D,dist=1.5,t0=.15,joie=.5,**o):
     """petits pas vifs, pieds plantés ; dist en mètres"""
-    L=dist/ENF; n=max(2,round(L/.56)); pas=L/(n-.4); DT=.37; T=[t0+(k+1)*DT for k in range(n+1)]; X=[pas*(.6+k) for k in range(n)]+[L]; f_={1:[(-9,0)],-1:[(-9,0)]}; sg=1; ev=[]
+    L=dist/ENF; n=max(2,round(L/.47)); pas=L/(n-.4); DT=.31; T=[t0+(k+1)*DT for k in range(n+1)]; X=[pas*(.6+k) for k in range(n)]+[L]; f_={1:[(-9,0)],-1:[(-9,0)]}; sg=1; ev=[]
     for a,x in zip(T,X): f_[sg].append((a,x)); ev.append((sg,a,x)); sg=-sg
     A_=sm5(t0,t0+.3,t)*(1-sm5(T[-1]-.2,T[-1]+.25,t)); P_={}
     for sg,nm in((1,'Left'),(-1,'Right')):
@@ -79,8 +79,8 @@ def e_marcher(t,D,dist=1.5,t0=.15,joie=.5,**o):
             else: u=(t-l)/sw; e=u*u*(3-2*u)*.6+u*.4; x=x+.05+(x2-x-.05)*e; z+=.07*(1-u)*.9+.13*sin(pi*u); pit=-32*(1-u)**1.5+14*sm5(.5,1,u)
         P_[nm]=((sg*.19,-x,z),sg*5,pit,(sg*.1,-1,.15))
     kx=[t0]+[a+.5*DT for _,a,_ in ev[:-1]]+[T[-1]+.05]; ky=[0]+[x for _,_,x in ev[:-1]]+[L]; hx=np.mean([np.interp(t+d,kx,ky) for d in np.linspace(-.17,.17,9)]); i=max([j for j,e_ in enumerate(ev) if e_[1]<=t]+[-1]); sg=ev[i][0] if i>=0 else -1; u=(t-(ev[i][1] if i>=0 else t0))/DT; u=min(1,max(0,u)); c_=sg*cos(pi*u)*A_; lat=np.mean([np.interp(t+d,[t0]+[a+.5*DT for _,a,_ in ev],[0]+[s*.05 for s,_,_ in ev[:-1]]+[0]) for d in(-.1,0,.1)])
-    f=dict(hip=(lat,-hx,1.03-.05*A_-.045*cos(2*pi*u)*A_),HP=rM('Z',-8*c_)@rM('X',3*A_),CH=rM('Z',9*c_)@rM('X',5*A_+2*sin(2*pi*u)*A_),HD=rM('Z',-2*c_)@rM('X',-2.5*cos(2*pi*u)*A_+2)@rM('Y',3*joie*sin(t*5)*A_)); f['pieds']=P_
-    def b(sg): s_=-sg*c_; return ((.50,-.16-.34*s_-.1*A_,.06+.10*max(0,s_)+.05*A_),(1,.5,-.1))
+    f=dict(hip=(lat,-hx,1.03-.05*A_-.045*cos(2*pi*u)*A_),HP=rM('Z',-8*c_)@rM('X',3*A_),CH=rM('Z',5*c_)@rM('X',5*A_+2*sin(2*pi*u)*A_),HD=rM('Z',-2*c_)@rM('X',-2.5*cos(2*pi*u)*A_+2)@rM('Y',3*joie*sin(t*5)*A_)); f['pieds']=P_
+    def b(sg): s_=-sg*c_; return ((.54,-.16-.17*s_-.06*A_,.06+.05*max(0,s_)+.05*A_),(1,.5,-.1))
     return bras(f,b(1),b(-1))
 GE=dict(debout=e_debout,assis=e_assis,prier=e_prier,pleurer=e_pleurer,sauter=e_joie,serrer=e_bras,marcher=e_marcher)
 # ---------- gestes des adultes : f(P,a,t,durée) -> pose ----------

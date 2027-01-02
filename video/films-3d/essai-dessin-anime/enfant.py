@@ -1,7 +1,7 @@
 # Marche d'enfant : petits pas vifs, pieds plantés au sol, accroupissement, câlin (temps en secondes)
 _src=open('vivant3.py').read(); _a=_src.index("        pied=min("); _b=_src.index("    def jouer("); exec("def _suite(s,N):\n"+_src[_a:_b])
 def Rm(ax,d): return np.array(Matrix.Rotation(R(d),3,ax))
-SX,SY,SZ=.94,.29,.29; XF=SX-.66; PAS=.56; DT=.37
+SX,SY,SZ=.94,.29,.29; XF=SX-.66; PAS=.47; DT=.31
 T_ARR=3.05   # dernier appui
 TB0,TB1,TP,TR1=4.45,5.02,5.22,5.95   # descend, en bas, prend, debout
 def sm(a,b,t): x=min(1,max(0,(t-a)/(b-a))); return x*x*x*(x*(6*x-15)+10)
@@ -30,11 +30,11 @@ def enfant(g,N):
     Y=Rm('Z',90); g.F=[]; g.N=N; am=lambda t:1-sm(T_ARR-.25,T_ARR+.22,t)
     def corps(t):
         u,sg=ph(t); A=am(t); b=sm(TB0,TB1,t)-sm(TP,TR1,t); ant=exp(-((t-TB0+.02)/.10)**2)*.0; c=sm(TP+.35,TR1+.25,t)
-        sw=-sg*cos(pi*u)*A    # +1 : pied droit devant -> -1
+        sw=sg*cos(pi*u)*A    # pied gauche devant -> +1 ; le bras droit avance alors
         bal=sin((t-TR1)*2.3)*sm(TR1,TR1+.5,t); joie=sm(3.2,3.45,t)*(1-sm(3.95,4.3,t)); reb=abs(sin((t-3.2)*pi/.30))*joie*.055 if t>3.2 else 0
         x=np.interp(t,_tt,_bx)+.03*joie-.12*b; y=SY+np.interp(t,_tt,_by)+.055*bal; z=.975-.050*cos(2*pi*u)*A+.055*(1-A)+reb-.47*b-.012*abs(bal)
-        r=-sg*sin(pi*u)*4.0*A
-        HP=Y@Rm('Z',8*sw*-1+5*bal)@Rm('Y',r+3*bal)@Rm('X',3*A+16*b); CH=Y@Rm('Z',10*sw+7*bal)@Rm('Y',-r*.6+2.5*bal)@Rm('X',5*A+2*sin(2*pi*u)*A+41*b+7*joie-3*c)
+        r=-sg*sin(pi*u)*5.5*A
+        HP=Y@Rm('Z',8*sw*-1+5*bal)@Rm('Y',r+3*bal)@Rm('X',3*A+16*b); CH=Y@Rm('Z',5*sw+7*bal)@Rm('Y',-r*.75+2.5*bal)@Rm('X',3*A+2*sin(2*pi*u)*A+41*b+7*joie-3*c)
         HD=Y@Rm('Z',3*sw+5*bal)@Rm('Y',r*.8+5*joie*sin(t*4)+c*(9+4*bal))@Rm('X',7*A-2.2*cos(2*pi*u)*A+26*b*(1-.35*sm(TB1,TP,t))+12*(1-A)*(1-sm(TR1-.4,TR1,t))*(1-b)+10*c)
         return np.array([x,y,z]),HP,CH,HD,sw,A,b,c,joie,bal
     def nounours(t,hip,CH):
@@ -50,7 +50,7 @@ def enfant(g,N):
             def vers(w,pole):
                 d=w-sh; l=min(np.linalg.norm(d),.868); ax=nrm(d); pl=nrm(pole-ax*(pole@ax)); return sh+ax*l/2+pl*math.sqrt(max(0,.44**2-(l/2)**2)),sh+ax*l
             # balancé opposé aux jambes, coude souple
-            s_=-sg*swr; al=R(2+27*s_*A+14*joie); fl=al+R(20+12*max(0,s_)*A+40*joie); ou=.34+.10*joie; u_=CH@nrm(np.array([sg*ou,-sin(al),-cos(al)])); v_=CH@nrm(np.array([sg*(ou-.22-.25*joie),-sin(fl),-cos(fl)])); e=sh+u_*.44; w=e+v_*.44
+            s_=-sg*swr; al=R(3+13*s_*A+14*joie); fl=al+R(24+6*max(0,s_)*A+40*joie); ou=.34+.20*A+.10*joie; u_=CH@nrm(np.array([sg*ou,-sin(al),-cos(al)])); v_=CH@nrm(np.array([sg*(ou-.22-.25*joie),-sin(fl),-cos(fl)])); e=sh+u_*.44; w=e+v_*.44
             n,kn=nounours(t,hip,CH); tg=n-hip+np.array([-.03,sg*.215,.02]); 
             if t<TP: tg=np.array([SX-.04,SY+sg*(.215+.16*(1-sm(TB1-.1,TP-.03,t))),SZ+.03+.10*(1-sm(TB1-.15,TP-.05,t))])-hip
             kr=sm(TB0-.02,TB1,t); e2,w2=vers(tg,CH@np.array([sg*1.,.35,-.35])); e=e+(e2-e)*kr; w=w+(w2-w)*kr

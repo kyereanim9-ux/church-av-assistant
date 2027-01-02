@@ -151,7 +151,12 @@ pleurer, sourire, se serrer dans les bras). Une histoire = un fichier `.json`. L
 Leçons du jour :
 
 - **Pas de mouvement d'adulte sur un enfant** : il marche alors « comme une grand-mère ». Petits pas vifs, dos droit,
-  bras qui balancent, genoux qui plient pour s'accroupir.
+  genoux qui plient pour s'accroupir.
+- **Marche d'un petit enfant** (mesurée sur de vraies vidéos envoyées le 2 janvier) : environ 3 pas par seconde, pas courts ;
+  bras presque immobiles, un peu écartés du corps, avec un **petit** balancement ; le corps penche de 2 à 4° vers le pied posé ;
+  tête stable ; talon d'abord, pointe levée ; il s'arrête, regarde, repart. Plus l'enfant est grand, plus les bras balancent.
+- **Bras et jambes opposés** : jambe droite devant = bras gauche devant. Le mesurer (corrélation pied et main du même côté
+  proche de -1), ne pas le juger à l'œil : un signe inversé a fait marcher la petite fille « à l'amble ».
 - **Pied posé = position fixe.** Calculer d'abord où et quand chaque pied se pose, puis faire suivre le bassin. Mélanger deux
   mouvements pendant que le corps tourne fait glisser le pied.
 - **Mains qui se touchent** : mesurer la pénétration (`mains.py`) et chercher la pose par calcul, jamais à l'œil.
