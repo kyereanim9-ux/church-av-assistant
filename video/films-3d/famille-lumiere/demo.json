@@ -1,0 +1,229 @@
+{
+ "titre": "Essais de la famille",
+ "plans": [
+  {
+   "plan": "marche",
+   "lieu": "salon",
+   "duree": 2.8,
+   "gens": {
+    "Grace": {
+     "place": [
+      -1.3,
+      -0.95
+     ],
+     "vers": [
+      0.4,
+      -0.95
+     ],
+     "fait": "marcher",
+     "visage": "sourire",
+     "regarde": [
+      2,
+      -1,
+      1.4
+     ]
+    },
+    "Enfant": {
+     "place": [
+      -0.75,
+      -1.25
+     ],
+     "vers": [
+      0.95,
+      -1.25
+     ],
+     "fait": "marcher",
+     "visage": "joie",
+     "regarde": [
+      2,
+      -1.5,
+      0.9
+     ]
+    }
+   },
+   "camera": {
+    "cadre": "large",
+    "sur": [
+     "Grace",
+     "Enfant"
+    ],
+    "angle": 8
+   }
+  },
+  {
+   "plan": "calin",
+   "lieu": "salon",
+   "duree": 3,
+   "gens": {
+    "Daniel": {
+     "place": [
+      -0.19,
+      -1.1
+     ],
+     "tourne": "Grace",
+     "fait": "serrer",
+     "options": {
+      "autre": "Grace"
+     },
+     "visage": "paisible"
+    },
+    "Grace": {
+     "place": [
+      0.14,
+      -1.1
+     ],
+     "tourne": "Daniel",
+     "fait": "serrer",
+     "options": {
+      "autre": "Daniel"
+     },
+     "visage": "paisible"
+    }
+   },
+   "camera": {
+    "cadre": "moyen",
+    "sur": [
+     "Daniel",
+     "Grace"
+    ],
+    "angle": -10
+   }
+  },
+  {
+   "plan": "bras",
+   "lieu": "salon",
+   "duree": 3,
+   "gens": {
+    "Daniel": {
+     "place": [
+      -0.3,
+      -1.1
+     ],
+     "tourne": "Enfant",
+     "fait": "accueillir",
+     "visage": "tendre",
+     "regarde": "Enfant"
+    },
+    "Enfant": {
+     "place": [
+      0.06,
+      -1.1
+     ],
+     "tourne": "Daniel",
+     "fait": "serrer",
+     "visage": "paisible"
+    }
+   },
+   "camera": {
+    "cadre": "moyen",
+    "sur": [
+     "Daniel",
+     "Enfant"
+    ],
+    "angle": -28
+   }
+  },
+  {
+   "plan": "priere",
+   "lieu": "chambre",
+   "duree": 3,
+   "gens": {
+    "Grace": {
+     "place": [
+      -0.15,
+      0.5
+     ],
+     "tourne": 25,
+     "fait": "prier",
+     "visage": "paisible"
+    },
+    "Enfant": {
+     "place": [
+      0.45,
+      0.35
+     ],
+     "tourne": -15,
+     "fait": "prier",
+     "visage": "paisible"
+    }
+   },
+   "camera": {
+    "cadre": "large",
+    "sur": [
+     "Grace",
+     "Enfant"
+    ],
+    "distance": 2.8
+   }
+  },
+  {
+   "plan": "larmes",
+   "lieu": "salon",
+   "duree": 3,
+   "gens": {
+    "Grace": {
+     "place": "canapé droite",
+     "tourne": -10,
+     "fait": "pleurer",
+     "visage": "pleure",
+     "regarde": [
+      0.6,
+      -1,
+      0.3
+     ]
+    },
+    "Enfant": {
+     "place": [
+      0.22,
+      -0.42
+     ],
+     "tourne": "Grace",
+     "fait": "debout",
+     "visage": "triste",
+     "regarde": "Grace"
+    }
+   },
+   "camera": {
+    "cadre": "moyen",
+    "sur": [
+     "Grace",
+     "Enfant"
+    ],
+    "angle": -8
+   }
+  },
+  {
+   "plan": "assis",
+   "lieu": "salon",
+   "duree": 2,
+   "gens": {
+    "Daniel": {
+     "place": "canapé gauche",
+     "fait": "asseoir",
+     "visage": "sourire",
+     "regarde": "Enfant"
+    },
+    "Enfant": {
+     "place": "canapé milieu",
+     "fait": "assis",
+     "visage": "joie",
+     "regarde": "Daniel"
+    },
+    "Grace": {
+     "place": "canapé droite",
+     "fait": "assis",
+     "visage": "tendre",
+     "regarde": "Enfant"
+    }
+   },
+   "camera": {
+    "cadre": "large",
+    "sur": [
+     "Daniel",
+     "Enfant",
+     "Grace"
+    ]
+   }
+  }
+ ]
+}

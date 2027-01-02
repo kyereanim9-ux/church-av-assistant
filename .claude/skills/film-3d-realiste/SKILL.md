@@ -142,3 +142,21 @@ d'images à côté).
 - **Mains qui se touchent** : vérifier en gros plan qu'une main est posée sur l'autre, jamais dedans.
 - Manches et mains des femmes : affiner (bras 0,7, mains 0,8), sinon le pull standard donne des bras d'homme.
 - Finir sur un gros plan du sourire : en plan large, on ne le voit pas.
+
+## La famille Lumière (2 janvier 2027) : partir de là pour toute nouvelle histoire
+
+`video/films-3d/famille-lumiere/` : petite fille, Daniel, Grace, salon, chambre et gestes prêts (marcher, s'asseoir, prier,
+pleurer, sourire, se serrer dans les bras). Une histoire = un fichier `.json`. Lire `LISEZMOI.md` avant de coder quoi que ce soit.
+
+Leçons du jour :
+
+- **Pas de mouvement d'adulte sur un enfant** : il marche alors « comme une grand-mère ». Petits pas vifs, dos droit,
+  bras qui balancent, genoux qui plient pour s'accroupir.
+- **Pied posé = position fixe.** Calculer d'abord où et quand chaque pied se pose, puis faire suivre le bassin. Mélanger deux
+  mouvements pendant que le corps tourne fait glisser le pied.
+- **Mains qui se touchent** : mesurer la pénétration (`mains.py`) et chercher la pose par calcul, jamais à l'œil.
+- **Un geste commence avant le contact** : partir à distance, faire un petit pas, ouvrir les bras, puis serrer.
+- **Trous entre deux vêtements** : ajouter une couche de la même couleur dessous, ou rentrer le tissu sous la ceinture.
+- **Jupe** : la recalculer à chaque image d'après les jambes (`jupe_vive`).
+- **Une seule échelle** : tout en mètres. Mesurer la taille totale du personnage, tête comprise, avant de le poser dans un décor.
+- **Cadrage** : repérer les visages à cinq moments du plan avant le calcul ; un cadrage refait à chaque image tremble.
